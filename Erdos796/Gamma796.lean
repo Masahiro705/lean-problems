@@ -1,7 +1,6 @@
 module
 
 public import Gamma796.Witness25
-public import Gamma796.Limit
-public import Gamma796.NumericUpper
+public import Gamma796.Bounds
 
 @[expose] public section

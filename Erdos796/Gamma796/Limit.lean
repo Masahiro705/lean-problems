@@ -203,11 +203,11 @@ theorem prefix_le_finiteOptimum_add_reset {J : ℕ} {U : ℕ → Finset ℕ}
     exact mem_positiveIcc.mpr ⟨ha, by omega⟩
   have hx : excess V (J+1) = -(Nat.primeCounting (J+1).sqrt : ℝ) := by
     have hπ := Nat.monotone_primeCounting (Nat.sqrt_le_self (J+1))
-    simp only [excess, excessInt, V, if_neg (Nat.not_succ_le_self J), reset_card]
+    simp only [excess, excessInt, V, ite_eq_right (Nat.not_succ_le_self J), reset_card]
     push_cast [Nat.cast_sub hπ]
     ring
   have he := prefixScore_le_finiteOptimum hv
-  rw [score_succ, head_eq_of_eq (U := V) (V := U) (fun i hi => if_pos hi),
+  rw [score_succ, head_eq_of_eq (U := V) (V := U) (fun i hi => ite_eq_left hi),
     hx, neg_div] at he
   linarith
 
@@ -347,9 +347,9 @@ private theorem square_rep_count {J a b m : ℕ} {A B C D : Finset ℕ}
   rcases square_rep hA hB hp hx hy (hm.trans he.symm) with h | h | h
   · exact Or.inl (Prod.ext h.1 h.2)
   · have hb : b ≠ 1 := fun hb => ho ((h.1.trans hb) ▸ hx)
-    rw [show other = (b,p*p) from if_neg hb]
+    rw [show other = (b,p*p) from ite_eq_right hb]
     exact Or.inr (Prod.ext h.1 h.2)
-  · rw [show other = (p,p) from if_pos h.1]
+  · rw [show other = (p,p) from ite_eq_left h.1]
     exact Or.inr (Prod.ext h.2.1 h.2.2)
 
 private theorem square_preserves {J m : ℕ} {A B C D : Finset ℕ}
@@ -444,7 +444,7 @@ theorem prefixScore_add_squares {J p q : ℕ} {U : ℕ → Finset ℕ}
     · exact fun m => square_preserves hA hA (hw.2 _ _ m)
     · exact fun i _ m => square_preserves hA (hcov i) (hw.2 _ _ m)
   have he : excess W (k+1) + 1 ≤ excess V (k+1) := by
-    have he' : V (k+1) = A := if_neg (Nat.not_succ_le_self k)
+    have he' : V (k+1) = A := ite_eq_right (Nat.not_succ_le_self k)
     simp only [excess, excessInt, he']
     rw [hk]
     push_cast
@@ -456,7 +456,7 @@ theorem prefixScore_add_squares {J p q : ℕ} {U : ℕ → Finset ℕ}
     exact_mod_cast hk.symm
   refine ⟨V, hk ▸ hv, ?_⟩
   rw [← score_extend_all h hJ, ← hk, score_succ, score_succ, hden,
-    head_eq_of_eq (U := V) (V := W) (fun _ hi => if_pos hi)]
+    head_eq_of_eq (U := V) (V := W) (fun _ hi => ite_eq_left hi)]
   rw [add_assoc, ← add_div]
   exact add_le_add le_rfl (div_le_div_of_nonneg_right he (by positivity))
 

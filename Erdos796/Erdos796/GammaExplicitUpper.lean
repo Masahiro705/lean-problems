@@ -133,9 +133,9 @@ theorem index_le_explicitSidonMajorant {j : ℕ} (hj : j < 8) :
 theorem fullSidonMajorant_le_explicitSidonMajorant (j : ℕ) :
     fullSidonMajorant j ≤ explicitSidonMajorant j := by
   by_cases hj : j < 8
-  · rw [fullSidonMajorant, if_pos hj]
+  · rw [fullSidonMajorant, ite_eq_left hj]
     exact index_le_explicitSidonMajorant hj
-  · rw [fullSidonMajorant, if_neg hj]
+  · rw [fullSidonMajorant, ite_eq_right hj]
 
 /-- The sharp majorant is valid at every fibre, including the finitely many
 small fibres. -/

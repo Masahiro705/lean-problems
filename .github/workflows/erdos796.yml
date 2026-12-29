@@ -15,6 +15,8 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    env:
+      LEAN_NUM_THREADS: 2
     defaults:
       run:
         working-directory: Erdos796
@@ -32,3 +34,9 @@ jobs:
           lake exe cache get
       - name: Check the proof
         run: bash audit.sh
+      - name: Cross-check finite data
+        run: |
+          python3 scripts/upper.py
+          cd search
+          python3 -m unittest -v
+          python3 search.py check J*.json --expanded

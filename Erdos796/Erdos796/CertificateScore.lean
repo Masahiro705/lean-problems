@@ -109,7 +109,7 @@ theorem hasSum_certificateFamily_tail :
     HasSum (fun k : ℕ => cofactorTerm certificateFamily (k + 10))
       ((2 : ℝ) / 11) := by
   have h := (hasSum_cofactorTail 10).mul_left (2 : ℝ)
-  convert h using 1 <;> try rfl
+  convert h using 1
   · funext k
     rw [certificateFamily_tail_term_eq]
   · norm_num
@@ -121,7 +121,7 @@ theorem hasSum_certificateFamily :
     (hasSum_nat_add_iff (f := cofactorTerm certificateFamily) 10).mp
       hasSum_certificateFamily_tail
   rw [certificateFamily_head_sum_eq] at hfull
-  convert hfull using 1 <;> try rfl
+  convert hfull using 1
   norm_num
 
 theorem certificateFamily_hasCofactorValue :

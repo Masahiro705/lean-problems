@@ -45,10 +45,10 @@ theorem compatible_excess_le_fullSidonMajorant
     excess U j ≤ fullSidonMajorant j := by
   by_cases hj : 8 ≤ j
   · have hnot : ¬j < 8 := by omega
-    rw [fullSidonMajorant, if_neg hnot]
+    rw [fullSidonMajorant, ite_eq_right hnot]
     exact SidonCardBound.compatible_fiber_excess_le hU hj
   · have hjlt : j < 8 := by omega
-    rw [fullSidonMajorant, if_pos hjlt]
+    rw [fullSidonMajorant, ite_eq_left hjlt]
     exact excess_le_index hU j
 
 theorem explicitSidonMajorant_nonneg (j : ℕ) :
