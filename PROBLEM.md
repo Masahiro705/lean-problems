@@ -1,33 +1,97 @@
-# Problem entry template
+# Problem catalogue
 
-## Source
+[Home](README.md) · [History](history.md) · [Entry guide](#recording-an-entry)
 
-- Stable ID and title
-- Original reference, problem number and precise statement
-- Published status, date last checked and source for that status
-- Credits for the question, mathematical argument and Lean formalization
+| ID | Area | Current result | Evidence |
+|---|---|---|---|
+| [Erdos796](#erdos796) | Multiplicative combinatorics | Improved bounds, effective approximation and attainment of $\Gamma$ | [Lean sources](Erdos796/Gamma796/) · [Audit](Erdos796/Audit.lean) |
 
-## Claim
+## Erdos796
 
-State exactly what this entry establishes. If conditional, list the hypotheses. If partial, state what remains open. If the result is already known, identify the earlier work.
+**Erdős #796 · The second-order constant for multiplicative representations**
 
-## Correspondence
+[Original problem](https://www.erdosproblems.com/796) · [Upstream proof](https://github.com/rishigajjala/erdos-796-lean/tree/37f72e245ffec2bc31326d2388547f05ab02f13c) · [Project](Erdos796/) · [Research notes](Erdos796/RESEARCH.md)
 
-Give the fully qualified Lean declaration. Compare its quantifiers, domains, exceptional cases and hypotheses with the source. Explain why the checked result implies the claim. Link a proof of that implication if one is available.
+### Question and scope
 
-## Verification
+Let $g_3(n)$ be the maximum size of a subset $A$ of $\{1,\ldots,n\}$ such that every positive integer has at most two representations $ab$ with $a,b\in A$ and $a<b$. Erdős asked whether there is a constant $c$ for which
 
-| Check | Evidence |
-| --- | --- |
-| Lean and Mathlib versions | |
-| Commit and Lean source permalink | |
-| Command to reproduce the check | |
-| Statement including explicit assumptions | |
-| Output of `#print axioms` on the target | |
-| Placeholders, extra axioms or native evaluation | |
-| Review of the statement against the source | |
-| Independent verification, if available | |
+$$
+g_3(n)=\frac{n\log\log n}{\log n}+(c+o(1))\frac{n}{\log n}.
+$$
 
-## History
+Rishikesh Gajjala's [formalization](https://github.com/rishigajjala/erdos-796-lean/blob/37f72e245ffec2bc31326d2388547f05ab02f13c/Erdos796/FullProof.lean) gives $c=1+M+\Gamma$, where $M$ is the Meissel–Mertens constant. This entry studies $\Gamma$. It ports 16 of the upstream proof's 75 modules to Lean 4.37.1. The full asymptotic theorem remains in the upstream project.
 
-Record material changes, earlier versions, collaboration, AI assistance and relevant discussions. Keep priority and novelty claims separate from the Lean build result.
+### The formal question
+
+Choose $U_j\subseteq\{1,\ldots,j\}$ for every $j\ge 0$. For all $i,j,m$, require that at most two **ordered pairs** in $U_i\times U_j$ have product $m$. This includes $i=j$ and equal factors. The distinction from the original counting convention matters. For example, $\{1,2,4\}$ fails the cofactor test because the ordered pairs $(1,4),(2,2),(4,1)$ all give 4.
+
+Put $e_j=|U_j|-1-\pi(j)$. The [definition of Γ](Erdos796/Erdos796/Core.lean) takes the supremum of $\sum_{j\ge1}e_j/(j(j+1))$ over compatible families with summable scores. The finite problem freezes the excess after $J$ by appending only new primes. Its optimum is
+
+$$
+L_J=\max_{U_0,\ldots,U_J}\left(\sum_{j=1}^J\frac{e_j}{j(j+1)}+\frac{e_J}{J+1}\right),
+$$
+
+where the same compatibility constraints hold through $J$.
+
+### Results
+
+All declarations below are in the namespace `Erdos796`. The links open their proofs.
+
+| Result | Lean declaration |
+|---|---|
+| A finite check succeeds exactly when the prefix is compatible and the claimed rational score is correct. | [FiniteCertificate.verify_iff](Erdos796/Gamma796/Checker.lean) |
+| The five-parent certificate gives $283/700\le\Gamma$. | [lower25](Erdos796/Gamma796/Witness25.lean) |
+| A 15-parent certificate gives $4043305624291/6378352013250\le\Gamma$. | [lower150](Erdos796/Gamma796/Witness150.lean) |
+| Two fresh prime squares improve any canonical certificate. In particular $L_J<\Gamma$ for every $J$. | [prefixScore_add_squares, finiteOptimum_lt_Gamma](Erdos796/Gamma796/Limit.lean) |
+| The improved interval is $99669818685162109/157219998774599250 < \Gamma < 31/8$. | [Gamma_bounds_improved](Erdos796/Gamma796/Bounds.lean) |
+| $\Gamma=\sum_{k\ge0}(L_{k+2}-L_{k+1})$ with a certified truncation error. | [Enumeration.Gamma_eq_series, series_remainder](Erdos796/Gamma796/Series.lean) |
+| A compatible summable family attains $\Gamma$. Every maximizer takes every nonnegative integer as an excess. | [Gamma_attained, maximizer_excess_hits](Erdos796/Gamma796/Attain.lean) |
+
+**What remains.** The [rational algorithm](Erdos796/Gamma796/Exact.lean) guarantees error below $1/t$ for every positive integer $t$. Its exhaustive enumeration grows as $2^{J(J+1)/2}$ before filtering. A practical evaluation method, a closed form and an explicit maximizing family are still unknown here. The search witnesses carry no claim of finite optimality.
+
+### Verification and provenance
+
+- [Lean 4.37.1](Erdos796/lean-toolchain) · [Mathlib revision](Erdos796/lakefile.toml) · [Reproduction steps](Erdos796/README.md) · [Audited declarations](Erdos796/Audit.lean)
+- [31 axiom reports and test results](Erdos796/VERIFICATION.md) · [Release history](history.md)
+- [Upstream attribution](Erdos796/NOTICE) · [License for the port](Erdos796/LICENSE) · [Exploration and independent arithmetic checks](Erdos796/search/)
+
+The numerical estimates, general checker, effective convergence and structural results were developed with AI assistance. The upstream argument and the later extensions are credited separately. No claim of priority or independent peer review is intended.
+
+---
+
+## Recording an entry
+
+Keep a stable problem ID. A short entry can link directly to a Lean file. A larger one can point to a project with pinned dependencies. Preserve earlier claims through [history.md](history.md) when a statement changes.
+
+<details>
+<summary>Copyable entry outline</summary>
+
+```markdown
+## StableProblemID
+
+**Problem title**
+
+### Question and scope
+
+Give the source, its date or revision, the original statement and prior results.
+Credit the mathematical argument and any earlier formalization.
+
+### The formal question
+
+State the objects, quantifiers, assumptions and boundary conventions.
+Explain the correspondence and identify any gap between the two questions.
+
+### Results
+
+Link each mathematical claim to its fully qualified Lean declaration.
+State which claims remain conjectural or depend on an unverified computation.
+
+### Verification and provenance
+
+Record the toolchain, dependency lock, command, revision and audit output.
+Document extra axioms, placeholders or native evaluation if present.
+Link external checks, contributors, AI assistance and the dated history entry.
+```
+
+</details>
