@@ -10,6 +10,7 @@ public import Gamma796
 #print axioms Erdos796.FiniteCertificate.verify_iff
 #print axioms Erdos796.FiniteCertificate.sound
 #print axioms Erdos796.FiniteCertificate.scan_sound
+#print axioms Erdos796.FiniteCertificate.productRepCount_swap
 #print axioms Erdos796.FiniteCertificate.blocks_compatible
 #print axioms Erdos796.lower25
 #print axioms Erdos796.lower150
@@ -31,6 +32,7 @@ public import Gamma796
 #print axioms Erdos796.Enumeration.series_remainder
 #print axioms Erdos796.Enumeration.eq_Gamma_iff
 #print axioms Erdos796.Gamma_attained_by_limit
+#print axioms Erdos796.Gamma_attained
 #print axioms Erdos796.Gamma_isGreatest
 #print axioms Erdos796.maximizer_card_monotone
 #print axioms Erdos796.maximizer_card_step

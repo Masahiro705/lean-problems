@@ -21,6 +21,10 @@ example : checkBlocks [(3, [1,2,3])] = true := by decide +kernel
 example : checkBlocks [(6, [2,3,6])] = true := by decide +kernel
 example : checkBlocks [(3, [1,2,3]), (6, [2,3,6])] = false := by decide +kernel
 
+-- Reversing the input order or tying the cutoff cannot hide a collision.
+example : checkBlocks [(6, [2,3,6]), (3, [1,2,3])] = false := by decide +kernel
+example : checkBlocks [(6, [1,2,3]), (6, [2,3,6])] = false := by decide +kernel
+
 -- At cutoff zero the forced empty fibre has excess -1.
 example : verify 0 (fun _ => ∅) (-1) = true := by decide +kernel
 example : verify 0 (fun _ => {1}) 0 = false := by decide +kernel

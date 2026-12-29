@@ -27,9 +27,9 @@ public import Gamma796.Fast
 
 @[expose] public section
 
-/-! The search supplies only these integers. Every ordered pair and the
-entire rational score are checked again by the Lean kernel. Splitting the
-rows into declarations keeps the reduction cache bounded. -/
+/-! For each pair of blocks, Lean checks all ordered products in one
+orientation. Swapping coordinates proves the other orientation. Each row
+and the exact rational score are checked separately by the kernel. -/
 
 namespace Erdos796
 
@@ -44,7 +44,7 @@ def blocks : List Block := [{', '.join('p' + str(i) for i in ids)}]
 set_option maxRecDepth 65536
 set_option maxHeartbeats 4000000
 
-def rowOK (b : Block) : Bool := blocks.all fun c => scan 0 0 (b.2 ×ˢ c.2)
+def rowOK : Block → Bool := checkRow blocks
 
 {rows}
 

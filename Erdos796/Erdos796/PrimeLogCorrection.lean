@@ -345,9 +345,9 @@ private theorem primeLogCorrection_abel {n : ℕ} (hn : 4 ≤ n) :
   intro p hp
   simp only [Finset.mem_Icc] at hp
   by_cases hprime : p.Prime
-  · simp only [hprime, if_true]
+  · simp only [hprime, ite_true]
     simp [div_eq_mul_inv, mul_comm, mul_assoc]
-  · simp only [hprime, if_false]
+  · simp only [hprime, ite_false]
     simp
 
 private theorem primeLogError_intervalIntegrable {n : ℕ} (hn : 4 ≤ n) :

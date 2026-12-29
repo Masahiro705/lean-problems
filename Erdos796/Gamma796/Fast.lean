@@ -71,8 +71,21 @@ def fiber (bs : List Block) (j : ℕ) : Finset ℕ :=
   | some b => b.2.toFinset ∩ positiveIcc j
   | none => ∅
 
+/-- Swapping coordinates gives a bijection of the ordered representations. -/
+theorem productRepCount_swap (S T : Finset ℕ) (m : ℕ) :
+    productRepCount S T m = productRepCount T S m := by
+  unfold productRepCount
+  apply Finset.card_equiv (Equiv.prodComm ℕ ℕ)
+  rintro ⟨x, y⟩
+  simp [Nat.mul_comm, and_comm]
+
+/-- Scan the orientation with the smaller cutoff first. Equal cutoffs are always
+checked, including the diagonal. No ordering of the blocks is required. -/
+def checkRow (bs : List Block) (b : Block) : Bool :=
+  bs.all fun c => decide (c.1 < b.1) || scan 0 0 (b.2 ×ˢ c.2)
+
 def checkBlocks (bs : List Block) : Bool :=
-  bs.all fun b => bs.all fun c => scan 0 0 (b.2 ×ˢ c.2)
+  bs.all (checkRow bs)
 
 theorem blocks_compatible {bs : List Block} (h : checkBlocks bs = true)
     (J : ℕ) : CompatiblePrefix J (fiber bs) := by
@@ -83,14 +96,20 @@ theorem blocks_compatible {bs : List Block} (h : checkBlocks bs = true)
     · exact Finset.inter_subset_right
     · exact Finset.empty_subset _
   · intro i _ j _ m
-    simp only [checkBlocks, List.all_eq_true] at h
+    simp only [checkBlocks, checkRow, List.all_eq_true, Bool.or_eq_true, decide_eq_true_eq] at h
     unfold fiber
     split
     · rename_i b hb
       split
       · rename_i c hc
-        exact scan_sound Finset.inter_subset_left Finset.inter_subset_left
-          (h b (List.mem_of_find?_eq_some hb) c (List.mem_of_find?_eq_some hc)) m
+        have hb' := List.mem_of_find?_eq_some hb
+        have hc' := List.mem_of_find?_eq_some hc
+        rcases le_total b.1 c.1 with hbc | hcb
+        · exact scan_sound Finset.inter_subset_left Finset.inter_subset_left
+            ((h b hb' c hc').resolve_left (not_lt_of_ge hbc)) m
+        · rw [productRepCount_swap]
+          exact scan_sound Finset.inter_subset_left Finset.inter_subset_left
+            ((h c hc' b hb').resolve_left (not_lt_of_ge hcb)) m
       · simp [productRepCount]
     · simp [productRepCount]
 

@@ -6,6 +6,7 @@ import PrimeNumberTheoremAnd.MediumPNT
 #print axioms MediumPNT
 #print axioms Erdos796.primeNumberTheorem
 #print axioms Erdos796.theta_sub_id_isBigO_log_sq
+#print axioms Erdos796.primeCounting_sub_main_isBigO
 #print axioms Erdos796.meisselMertensConstant
 #print axioms Erdos796.semiprimeAsymptotic
 #print axioms Erdos796.baselineAsymptotic
