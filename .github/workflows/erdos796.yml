@@ -34,14 +34,24 @@ jobs:
         run: |
           lean --version
           lake exe cache get
-      - name: Check the proof
-        run: bash audit.sh
+      - name: Check the import graph and source policy
+        run: python3 scripts/check_sources.py
+      - name: Build and audit Gamma796
+        run: bash audit.sh Gamma796
+      - name: Build and audit Erdos796.FullProof
+        run: bash audit.sh Erdos796.FullProof
+      - name: Build and audit Erdos796.ImprovedProof
+        run: |
+          bash audit.sh Erdos796.ImprovedProof
+          lake build
       - name: Cross-check finite data
         run: |
           python3 scripts/upper.py
           python3 search/emit_lean.py search/J150.json | diff -u Gamma796/Witness150.lean -
-          python3 search/emit_lean.py search/J055.json > Candidate.lean
-          lake env lean --trust=0 Candidate.lean
+          tempdir="$(mktemp -d "$PWD/GeneratedXXXXXX")"
+          trap 'rm -f "$tempdir/Candidate.lean"; rmdir "$tempdir"' EXIT
+          python3 search/emit_lean.py search/J055.json > "$tempdir/Candidate.lean"
+          lake env lean --trust=0 "$tempdir/Candidate.lean"
           cd search
           python3 -m unittest -v
           python3 search.py check J*.json --expanded

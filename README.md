@@ -10,18 +10,25 @@ This collection follows mathematical problems through successive proofs, computa
 
 [![Lean 4.37.1](https://github.com/Masahiro705/lean-problems/actions/workflows/erdos796.yml/badge.svg?branch=main)](https://github.com/Masahiro705/lean-problems/actions/workflows/erdos796.yml)
 
-How much can a finite construction tell us about an infinite optimum? In the cofactor model for Erdős #796, **every finite certificate admits a strict improvement**, yet an infinite compatible family attains the optimum.
-
-The current bounds on the variational constant are
+Let $g_3(n)$ be the largest size of a subset of $\{1,\ldots,n\}$ in which every integer has at most two factorizations $ab$ with $a<b$. This project proves the corrected second-order asymptotic and gives an explicit interval for its unique constant.
 
 $$
+g_3(n)=\frac{n\log\log n}{\log n}+(c+o(1))\frac{n}{\log n},
+\qquad \frac{17}{10}<c<\frac{27}{5}.
+$$
+
+The [full proof](Erdos796/Erdos796/FullProof.lean) ports Rishikesh Gajjala's argument to Lean 4.37.1. It identifies $c=1+M+\Gamma$, where $M$ is the Meissel–Mertens constant. The [strengthened proof](Erdos796/Erdos796/ImprovedProof.lean) combines new bounds for both terms.
+
+$$
+\frac{7}{100}\le M<\frac{21}{40},
+\qquad
 \frac{99669818685162109}{157219998774599250}
 < \Gamma < \frac{31}{8}.
 $$
 
-The lower endpoint is about 0.6339512750. The upper endpoint is 3.875. The proof also gives a series of computable nonnegative rational terms and a bound on the remainder. Finding a practical way to evaluate the constant to high precision remains open in this project.
+Every finite certificate for $\Gamma$ can be improved, yet an infinite compatible family attains the optimum. A series of computable rational terms determines $\Gamma$ with a proved error bound. Efficient high-precision evaluation remains open here.
 
-[Mathematical statement](PROBLEM.md#erdos796) · [Lean theorems](Erdos796/Gamma796/Bounds.lean) · [Verification record](Erdos796/VERIFICATION.md) · [Proof notes in Japanese](Erdos796/RESEARCH.md) · [Search data](Erdos796/search/) · [Version history](history.md)
+[Mathematical statement](PROBLEM.md#erdos796) · [Bounds on Γ](Erdos796/Gamma796/Bounds.lean) · [Verification record](Erdos796/VERIFICATION.md) · [Proof notes in Japanese](Erdos796/RESEARCH.md) · [Search data](Erdos796/search/) · [Version history](history.md)
 
 ## Reproduce the result
 
@@ -33,7 +40,7 @@ lake exe cache get
 bash audit.sh
 ```
 
-The project pins Lean and Mathlib separately. Its [audit](Erdos796/Audit.lean) lists the declarations checked for axiom dependencies. To start with the short certificate, build `Gamma796.Witness25` on its own.
+To build one result, use `lake build Gamma796`, `lake build Erdos796.FullProof` or `lake build Erdos796.ImprovedProof`. The [project guide](Erdos796/README.md) lists the matching audit commands. The pinned Mathlib dependency and its own dependencies are the only external Lean packages needed.
 
 ## Reading the collection
 

@@ -1,6 +1,6 @@
-name = "gamma796"
-version = "0.1.0"
-defaultTargets = ["Gamma796"]
+name = "erdos796"
+version = "0.2.0"
+defaultTargets = ["Erdos796.ImprovedProof"]
 
 [[require]]
 name = "mathlib"
@@ -12,3 +12,6 @@ name = "Erdos796"
 
 [[lean_lib]]
 name = "Gamma796"
+
+[[lean_lib]]
+name = "PrimeNumberTheoremAnd"

@@ -1,0 +1,14 @@
+module
+
+import Erdos796.ImprovedProof
+
+#print axioms Erdos796.seven_hundredths_le_mertensM
+#print axioms Erdos796.mertensM_lt_of_savings
+#print axioms Erdos796.mertensM_lt_twenty_one_fortieths
+#print axioms Erdos796.hasSecondOrderConstant_iff
+#print axioms Erdos796.hasSecondOrderConstant_series
+#print axioms Erdos796.hasSecondOrderConstant_iff_approximations
+#print axioms Erdos796.secondOrderConstant_bounds
+#print axioms Erdos796.secondOrderConstant_rational_bounds
+#print axioms Erdos796.erdosProblem796_improved
+#print axioms Erdos796.g3_eventually_between

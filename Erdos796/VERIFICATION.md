@@ -1,31 +1,58 @@
 # Verification record · Erdős #796
 
-[Source at the audited revision](https://github.com/Masahiro705/lean-problems/tree/6a65592aa19ce75b66862769bbccf302654b4d1b/Erdos796) · [GitHub Actions run](https://github.com/Masahiro705/lean-problems/actions/runs/52570081566) · [Workflow](../.github/workflows/erdos796.yml)
+[Audited source](https://github.com/Masahiro705/lean-problems/tree/f8f7c7b3a837316befd6d0f0f1035b79d1f57e5c/Erdos796) · [GitHub Actions](https://github.com/Masahiro705/lean-problems/actions/runs/52576959661) · [Workflow](../.github/workflows/erdos796.yml)
 
-The run completed on December 30, 2026 (JST). It built the Γ project and [regression tests](Gamma796/Tests.lean), checked the declarations in [Audit.lean](Audit.lean), compared the generated 150-index witness with the committed source, and checked a generated 55-index witness using Lean. The five Python tests passed. The independent arithmetic checker replayed all five JSON files with expanded fibres.
+All three builds passed on December 30, 2026 (JST). The audit checked **61 declarations**. No report contained an assumption outside `propext`, `Classical.choice` and `Quot.sound`.
 
-| Item | Observed value |
-|---|---|
-| Git revision | `6a65592aa19ce75b66862769bbccf302654b4d1b` |
-| Lean | `Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)` |
-| Mathlib | [v4.37.1](https://github.com/leanprover-community/mathlib4/commit/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf) |
-| Build | `lake build Gamma796 Gamma796.Tests` |
-| Declaration audit | `lake env lean --trust=0 Audit.lean` |
-| Axiom reports | 31 of 31 passed |
-| Upstream scope | 16 modules ported from [Gajjala's development](https://github.com/rishigajjala/erdos-796-lean/tree/37f72e245ffec2bc31326d2388547f05ab02f13c/Erdos796) |
+| Target | Local proof modules including the target | Audit file | Reports |
+|---|---:|---|---:|
+| `Gamma796` | 30 | [Audit.lean](Audit.lean) | 34 |
+| `Erdos796.FullProof` | 90 | [AuditFull.lean](AuditFull.lean) | 17 |
+| `Erdos796.ImprovedProof` | 106 | [AuditImproved.lean](AuditImproved.lean) | 10 |
 
-This record covers the files and commands above. The remaining 59 upstream modules are outside this build. No independent external proof checker or peer review is claimed.
+## Environment and coverage
 
-## Output from the declaration audit
+- The audited revision is `f8f7c7b3a837316befd6d0f0f1035b79d1f57e5c`.
+- The runner reported `Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)`.
+- Mathlib is pinned to [58f6e1a](https://github.com/leanprover-community/mathlib4/commit/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf). The [manifest](lake-manifest.json) fixes transitive dependencies.
+- The full proof reaches all 75 module names from [Gajjala's project](https://github.com/rishigajjala/erdos-796-lean/tree/37f72e245ffec2bc31326d2388547f05ab02f13c/Erdos796), two shared or adapted local modules and 13 modules from [PrimeNumberTheoremAnd](PrimeNumberTheoremAnd/). The improved proof also reaches the entire Γ target and the sharper estimates for both constants.
+- [Source checks](scripts/check_sources.py) inspect 110 Lean files, including the tests and audit entry points. They check imports and reject proof placeholders, added axioms and native evaluation shortcuts. [The audit script](audit.sh) runs `lake env lean --trust=0` on each audit file. [Report validation](scripts/check_axioms.py) compares every requested declaration with its Lean output.
+- The declarative results below include transitive proof dependencies. No separate kernel implementation or independent peer review was used.
 
-The following lines are taken from the job log with timestamps removed.
+## Regression and arithmetic tests
+
+The [Lean tests](Gamma796/Tests.lean) cover ordering, diagonal products, equal cutoffs, invalid families, signed scores at zero and a small exact optimum. CI regenerated the 150-index witness byte for byte, checked the 55-index example in Lean, ran five Python tests and checked all five JSON witnesses with expanded fibres. The [upper-bound calculation](scripts/upper.py) independently recomputes the finite arithmetic.
+
+## Reproduce
+
+From the repository root with elan and Python 3.10 or later, run
+
+```sh
+cd Erdos796
+lake exe cache get
+bash audit.sh
+lake build
+python3 scripts/upper.py
+python3 search/emit_lean.py search/J150.json | diff -u Gamma796/Witness150.lean -
+(cd search && python3 -m unittest -v && python3 search.py check J*.json --expanded)
+```
+
+The [project guide](README.md) lists individual build and audit commands. The [search guide](search/README.md) includes the generated 55-index example.
+
+## Lean output
+
+The following reports are taken from the job log with timestamps removed.
+
+### Gamma796
 
 ```text
+'Erdos796.hasSum_cofactorTerm_canonicalExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos796.prefixScore_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos796.prefixScore_le_Gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos796.FiniteCertificate.verify_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos796.FiniteCertificate.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos796.FiniteCertificate.scan_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos796.FiniteCertificate.productRepCount_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos796.FiniteCertificate.blocks_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos796.lower25' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos796.lower150' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -47,6 +74,7 @@ The following lines are taken from the job log with timestamps removed.
 'Erdos796.Enumeration.series_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos796.Enumeration.eq_Gamma_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos796.Gamma_attained_by_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos796.Gamma_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos796.Gamma_isGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos796.maximizer_card_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos796.maximizer_card_step' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -54,17 +82,39 @@ The following lines are taken from the job log with timestamps removed.
 'Erdos796.maximizer_excess_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-## Reproduce the checks
+### Erdos796.FullProof
 
-From the repository root, with elan and Python 3.10 or later installed, run the following commands.
-
-```sh
-cd Erdos796
-lake exe cache get
-bash audit.sh
-python3 scripts/upper.py
-python3 search/emit_lean.py search/J150.json | diff -u Gamma796/Witness150.lean -
-(cd search && python3 -m unittest -v && python3 search.py check J*.json --expanded)
+```text
+'MediumPNT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos796.primeNumberTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos796.theta_sub_id_isBigO_log_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos796.primeCounting_sub_main_isBigO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos796.meisselMertensConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos796.semiprimeAsymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos796.baselineAsymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos796.StructuralFiniteBound.structuralReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos796.cofactorModelLimit_of_primeNumberTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos796.finite_cutoff_100_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos796.finite_cutoff_100_combined_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos796.mertensM_lt_933_div_1000' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos796.MertensM_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos796.Gamma_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos796.secondOrderConstant_lt_fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos796.hasSecondOrderConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos796.erdosProblem796' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-See [the project guide](README.md) to run a generated witness separately.
+### Erdos796.ImprovedProof
+
+```text
+'Erdos796.seven_hundredths_le_mertensM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos796.mertensM_lt_of_savings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos796.mertensM_lt_twenty_one_fortieths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos796.hasSecondOrderConstant_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos796.hasSecondOrderConstant_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos796.hasSecondOrderConstant_iff_approximations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos796.secondOrderConstant_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos796.secondOrderConstant_rational_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos796.erdosProblem796_improved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos796.g3_eventually_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+```

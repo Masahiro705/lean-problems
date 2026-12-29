@@ -6,6 +6,22 @@ Dates use Japan Standard Time. Each entry links to the version it describes. Cor
 
 ## December 30, 2026
 
+### [Erdős #796](PROBLEM.md#erdos796) · The complete asymptotic
+
+The limit for $g_3(n)$ and the improved estimate now build together in one checkout. The project includes the remaining 59 modules of Rishikesh Gajjala's argument, a local proof of the quantitative prime number theorem used for semiprimes and the elementary Mertens estimates.
+
+The original estimate $c<15$ becomes
+
+$$
+\frac{17}{10}<c=1+M+\Gamma<\frac{27}{5}.
+$$
+
+The lower bound on $M$ comes from comparing an Euler product with a harmonic sum. The upper bound uses proper prime powers in the tail beyond the original cutoff. Uniqueness of the limit transfers the approximation theorem for $\Gamma$ to $c-1-M$.
+
+The certificate proof, the original asymptotic and their combination have separate build targets. All three share the exact canonical extension formula. For the 150-index certificate, a coordinate swap removes 88,954 repeated product checks while retaining the diagonal.
+
+[Full proof](https://github.com/Masahiro705/lean-problems/blob/f8f7c7b3a837316befd6d0f0f1035b79d1f57e5c/Erdos796/Erdos796/FullProof.lean) · [Improved proof](https://github.com/Masahiro705/lean-problems/blob/f8f7c7b3a837316befd6d0f0f1035b79d1f57e5c/Erdos796/Erdos796/ImprovedProof.lean) · [Three builds and axiom audits](https://github.com/Masahiro705/lean-problems/actions/runs/52576959661)
+
 ### [Erdős #796](PROBLEM.md#erdos796) · The cofactor constant
 
 **Attainment and exact approximation**
@@ -14,7 +30,7 @@ An infinite compatible family attains $\Gamma$. Every finite prefix of one such 
 
 The finite optima $L_J$ give a series with nonnegative rational terms. After $n^6$ terms the error is at most $6/n+9/(2n^2)+1/n^3$. This specifies the real number to arbitrary precision by finite operations. The exhaustive algorithm remains too large for high-precision evaluation.
 
-[Attainment proof](https://github.com/Masahiro705/lean-problems/blob/6a65592aa19ce75b66862769bbccf302654b4d1b/Erdos796/Gamma796/Attain.lean) · [Series and uniqueness](https://github.com/Masahiro705/lean-problems/blob/6a65592aa19ce75b66862769bbccf302654b4d1b/Erdos796/Gamma796/Series.lean) · [31 axiom reports](Erdos796/VERIFICATION.md) · [Build and tests](https://github.com/Masahiro705/lean-problems/actions/runs/52570081566)
+[Attainment proof](https://github.com/Masahiro705/lean-problems/blob/6a65592aa19ce75b66862769bbccf302654b4d1b/Erdos796/Gamma796/Attain.lean) · [Series and uniqueness](https://github.com/Masahiro705/lean-problems/blob/6a65592aa19ce75b66862769bbccf302654b4d1b/Erdos796/Gamma796/Series.lean) · [31 axiom reports](https://github.com/Masahiro705/lean-problems/blob/c9fbe7e6386d576fdccaedf92dd46fc4ceb08c54/Erdos796/VERIFICATION.md) · [Build and tests](https://github.com/Masahiro705/lean-problems/actions/runs/52570081566)
 
 **Improved bounds**
 

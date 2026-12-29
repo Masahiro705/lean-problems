@@ -1,0 +1,20 @@
+module
+
+-- Adapted from PrimeNumberTheoremAnd (Apache 2.0, see NOTICE).
+-- Blueprint annotations removed. Ported to Lean 4.37.1.
+
+public import Mathlib.Algebra.Notation.Support
+
+public section
+
+namespace Function
+
+variable {α : Type*} [Zero α]
+
+theorem support_id : support (id : α → α) = {0}ᶜ := by
+  ext; simp
+
+theorem support_id' {α : Type*} [Zero α] : support (fun x : α ↦ x) = {0}ᶜ :=
+  support_id
+
+end Function

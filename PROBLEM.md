@@ -4,7 +4,7 @@
 
 | ID | Area | Current result | Evidence |
 |---|---|---|---|
-| [Erdos796](#erdos796) | Multiplicative combinatorics | Improved bounds, effective approximation and attainment of $\Gamma$ | [Lean sources](Erdos796/Gamma796/) · [Audit](Erdos796/Audit.lean) |
+| [Erdos796](#erdos796) | Multiplicative combinatorics | Second-order asymptotic with $17/10<c<27/5$ | [Proof](Erdos796/Erdos796/ImprovedProof.lean) · [Audit](Erdos796/VERIFICATION.md) |
 
 ## Erdos796
 
@@ -20,9 +20,11 @@ $$
 g_3(n)=\frac{n\log\log n}{\log n}+(c+o(1))\frac{n}{\log n}.
 $$
 
-Rishikesh Gajjala's [formalization](https://github.com/rishigajjala/erdos-796-lean/blob/37f72e245ffec2bc31326d2388547f05ab02f13c/Erdos796/FullProof.lean) gives $c=1+M+\Gamma$, where $M$ is the Meissel–Mertens constant. This entry studies $\Gamma$. It ports 16 of the upstream proof's 75 modules to Lean 4.37.1. The full asymptotic theorem remains in the upstream project.
+Rishikesh Gajjala's [formalization](https://github.com/rishigajjala/erdos-796-lean/blob/37f72e245ffec2bc31326d2388547f05ab02f13c/Erdos796/FullProof.lean) gives $c=1+M+\Gamma$, where $M$ is the Meissel–Mertens constant. This repository includes the arguments from all 75 modules of the original development. The [full target](Erdos796/Erdos796/FullProof.lean) proves the limit. The [improved target](Erdos796/Erdos796/ImprovedProof.lean) identifies its unique value by finite approximations to $\Gamma$ and bounds both $M$ and $\Gamma$.
 
 ### The formal question
+
+[Core.lean](Erdos796/Erdos796/Core.lean) takes the maximum over the filtered power set of $[1,n]$. [Statement.lean](Erdos796/Erdos796/Statement.lean) defines `HasSecondOrderConstant c` as convergence of $(g_3(n)-n\log\log n/\log n)/(n/\log n)$ to $c$ as $n\to\infty$. The conclusion is unaffected by values at $n=0,1$.
 
 Choose $U_j\subseteq\{1,\ldots,j\}$ for every $j\ge 0$. For all $i,j,m$, require that at most two **ordered pairs** in $U_i\times U_j$ have product $m$. This includes $i=j$ and equal factors. The distinction from the original counting convention matters. For example, $\{1,2,4\}$ fails the cofactor test because the ordered pairs $(1,4),(2,2),(4,1)$ all give 4.
 
@@ -40,6 +42,10 @@ All declarations below are in the namespace `Erdos796`. The links open their pro
 
 | Result | Lean declaration |
 |---|---|
+| The normalized error converges to $1+M+\Gamma$, proving the existential statement. | [hasSecondOrderConstant, erdosProblem796](Erdos796/Erdos796/FullProof.lean) |
+| $7/100\le M<21/40$. | [seven_hundredths_le_mertensM](Erdos796/Erdos796/MertensLower.lean) · [mertensM_lt_twenty_one_fortieths](Erdos796/Erdos796/MertensSharper.lean) |
+| There is a unique second-order constant and $17/10<c<27/5$. The corresponding strict inequalities for $g_3(n)$ hold eventually. | [hasSecondOrderConstant_iff, erdosProblem796_improved, g3_eventually_between](Erdos796/Erdos796/ImprovedProof.lean) |
+| Approximations to $c-1-M$ characterize the limit, with error below $1/t$ for each $t\ge1$. | [hasSecondOrderConstant_iff_approximations](Erdos796/Erdos796/ImprovedProof.lean) |
 | A finite check succeeds exactly when the prefix is compatible and the claimed rational score is correct. | [FiniteCertificate.verify_iff](Erdos796/Gamma796/Checker.lean) |
 | The five-parent certificate gives $283/700\le\Gamma$. | [lower25](Erdos796/Gamma796/Witness25.lean) |
 | A 15-parent certificate gives $4043305624291/6378352013250\le\Gamma$. | [lower150](Erdos796/Gamma796/Witness150.lean) |
@@ -52,8 +58,8 @@ All declarations below are in the namespace `Erdos796`. The links open their pro
 
 ### Verification and provenance
 
-- [Lean 4.37.1](Erdos796/lean-toolchain) · [Mathlib revision](Erdos796/lakefile.toml) · [Reproduction steps](Erdos796/README.md) · [Audited declarations](Erdos796/Audit.lean)
-- [31 axiom reports and test results](Erdos796/VERIFICATION.md) · [Release history](history.md)
+- [Lean 4.37.1](Erdos796/lean-toolchain) · [Mathlib revision](Erdos796/lakefile.toml) · [Reproduction steps](Erdos796/README.md)
+- [All three declaration audits and test results](Erdos796/VERIFICATION.md) · [Release history](history.md)
 - [Upstream attribution](Erdos796/NOTICE) · [License for the port](Erdos796/LICENSE) · [Exploration and independent arithmetic checks](Erdos796/search/)
 
 The numerical estimates, general checker, effective convergence and structural results were developed with AI assistance. The upstream argument and the later extensions are credited separately. No claim of priority or independent peer review is intended.

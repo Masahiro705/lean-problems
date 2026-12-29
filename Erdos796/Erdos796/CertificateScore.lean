@@ -2,7 +2,7 @@ module
 
 -- Ported from Gajjala (see NOTICE). Modified for Lean/Mathlib compatibility.
 public import Erdos796.Certificate
-public import Erdos796.CanonicalCompatibility
+public import Erdos796.CanonicalScore
 
 @[expose] public section
 
@@ -49,18 +49,9 @@ theorem certificateFamily_head_term_eq (k : ℕ) (hk : k < 10) :
     cofactorTerm certificateFamily k =
       (((Certificate.prefixExcess ⟨k, hk⟩ : ℚ) *
           Certificate.cofactorWeight (k + 1) : ℚ) : ℝ) := by
-  have hle : k + 1 ≤ 10 := by omega
-  have hexcess :
-      excessInt certificateFamily (k + 1) =
-        Certificate.prefixExcess ⟨k, hk⟩ := by
-    have hfiber :
-        certificateFamily (k + 1) = Certificate.certificatePrefix (k + 1) := by
-      exact canonicalExtension_of_le hle
-    rw [excessInt, hfiber]
-    exact (Certificate.prefixExcess_eq_core_excessInt ⟨k, hk⟩).symm
-  rw [cofactorTerm, excess, hexcess, cofactorWeight_eq_ratCast]
-  norm_cast
-  ring
+  rw [certificateFamily, cofactorTerm_canonicalExtension_of_lt hk, cofactorTerm, excess,
+    cofactorWeight_eq_ratCast, Certificate.prefixExcess_eq_core_excessInt]
+  simp only [Rat.cast_mul, Rat.cast_intCast, mul_comm]
 
 /-- The head of the real cofactor series is exactly the rationally checked
 value `14 / 165`. -/
@@ -90,39 +81,29 @@ cofactor weight. -/
 theorem certificateFamily_tail_term_eq (k : ℕ) :
     cofactorTerm certificateFamily (k + 10) =
       2 * cofactorWeight (10 + 1 + k) := by
-  have hgt : 10 < k + 10 + 1 := by omega
-  have hsubset :
-      Certificate.certificatePrefix 10 ⊆ positiveIcc 10 :=
-    Certificate.certificatePrefix_compatible.1 10 le_rfl
-  rw [cofactorTerm]
-  change cofactorWeight (k + 10 + 1) *
-      excess (canonicalExtension 10 Certificate.certificatePrefix) (k + 10 + 1) = _
-  rw [excess_canonicalExtension hgt hsubset, excess]
-  rw [certificatePrefix_excessInt_ten]
+  rw [certificateFamily,
+    cofactorTerm_canonicalExtension_tail Certificate.certificatePrefix_compatible,
+    excess, certificatePrefix_excessInt_ten]
   norm_num
-  rw [show k + 10 + 1 = 10 + 1 + k by omega]
-  ring
 
 /-- The cofactor-series tail after the first ten terms has exact sum
 `2 / 11`. -/
 theorem hasSum_certificateFamily_tail :
     HasSum (fun k : ℕ => cofactorTerm certificateFamily (k + 10))
       ((2 : ℝ) / 11) := by
-  have h := (hasSum_cofactorTail 10).mul_left (2 : ℝ)
-  convert h using 1
-  · funext k
-    rw [certificateFamily_tail_term_eq]
-  · norm_num
+  have h := hasSum_cofactorTerm_canonicalExtension_tail Certificate.certificatePrefix_compatible
+  rw [excess, certificatePrefix_excessInt_ten] at h
+  norm_num at h
+  exact h
 
 /-- The full cofactor series of the certificate family sums to `4 / 15`. -/
 theorem hasSum_certificateFamily :
     HasSum (cofactorTerm certificateFamily) ((4 : ℝ) / 15) := by
-  have hfull :=
-    (hasSum_nat_add_iff (f := cofactorTerm certificateFamily) 10).mp
-      hasSum_certificateFamily_tail
-  rw [certificateFamily_head_sum_eq] at hfull
-  convert hfull using 1
-  norm_num
+  have h := hasSum_cofactorTerm_canonicalExtension Certificate.certificatePrefix_compatible
+  rw [← prefixCofactorSum_canonicalExtension, prefixCofactorSum, ← certificateFamily,
+    certificateFamily_head_sum_eq, excess, certificatePrefix_excessInt_ten] at h
+  norm_num at h
+  exact h
 
 theorem certificateFamily_hasCofactorValue :
     HasCofactorValue certificateFamily :=

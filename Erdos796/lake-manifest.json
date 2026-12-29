@@ -111,7 +111,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "gamma796",
+  "name": "erdos796",
   "lakeDir": ".lake",
   "fixedToolchain": true
 }

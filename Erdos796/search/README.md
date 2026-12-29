@@ -10,7 +10,7 @@ A good candidate improves the lower bound on $\Gamma$. Proving that it is optima
 |---|---:|---:|---|
 | [25](J025.json) | 5 | $283/700$ | [Lean](../Gamma796/Witness25.lean) and Python |
 | [35](J035.json) | 6 | $2599/5600$ | Python |
-| [55](J055.json) | 8 | $2792641/5405400$ | [Generated Lean witness](https://github.com/Masahiro705/lean-problems/actions/runs/52570081566) and Python |
+| [55](J055.json) | 8 | $2792641/5405400$ | [Generated Lean witness](https://github.com/Masahiro705/lean-problems/actions/runs/52576959661) and Python |
 | [149](J149.json) | 14 | $146258220493877/231282018717750$ | Python |
 | [150](J150.json) | 15 | $4043305624291/6378352013250$ | [Lean](../Gamma796/Witness150.lean) and Python |
 
@@ -30,7 +30,7 @@ python3 search.py check candidate55.json candidate150.json --expanded
 
 Each JSON row `[r, B]` identifies a parent set. From the previous endpoint plus one through $r$, take $U_j=B\cap[1,j]$. The first interval begins at 1 and $U_0$ is empty. Use one row per index to encode an arbitrary finite family. Each parent is a sorted list of distinct integers in $[1,r]$.
 
-The checker counts ordered products including self-pairs. Passing the test for all parents suffices because restricting sets cannot increase product multiplicities. A failed parent test may reject an otherwise valid restricted family. Splitting into one row per index eliminates that source of rejection. With `--expanded`, the checker also tests all actual fibre pairs.
+The checker counts ordered products including self-pairs. For distinct cutoffs the Lean proof reuses the reverse orientation by swapping coordinates. Equal cutoffs and the diagonal are always checked. Passing the test for all parents suffices because restricting sets cannot increase product multiplicities. A failed parent test may reject an otherwise valid restricted family. Splitting into one row per index eliminates that source of rejection. With `--expanded`, the checker also tests all actual fibre pairs.
 
 For $e_j=|U_j|-1-\pi(j)$, the script computes both sides of
 
@@ -47,8 +47,11 @@ From the parent directory `Erdos796/`, after fetching the Mathlib cache, run
 
 ```sh
 lake build Gamma796.Fast
-python3 search/emit_lean.py search/J055.json > Candidate.lean
-lake env lean --trust=0 Candidate.lean
+tempdir="$(mktemp -d "$PWD/GeneratedXXXXXX")"
+python3 search/emit_lean.py search/J055.json > "$tempdir/Candidate.lean"
+lake env lean --trust=0 "$tempdir/Candidate.lean"
+rm "$tempdir/Candidate.lean"
+rmdir "$tempdir"
 ```
 
 The [generator](emit_lean.py) checks the input and emits the parent lists, one kernel computation per row, the rational score and a theorem bounding the original $\Gamma$. The committed [150-index witness](../Gamma796/Witness150.lean) can be reproduced byte for byte.
