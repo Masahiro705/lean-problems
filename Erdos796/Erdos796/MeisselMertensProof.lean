@@ -150,7 +150,7 @@ theorem integ_div_mul_log_sq_clean {x : ℝ} (c : ℝ)
     · grind
     simp
     grind
-  · simpa only [div_eq_mul_inv, mul_zero] using
+  · simpa only [Pi.inv_apply, div_eq_mul_inv, mul_zero] using
       tendsto_log_atTop.inv_tendsto_atTop.const_mul (-c)
 
 theorem E₂p_eq_clean {x : ℝ} (hx : 2 ≤ x) :

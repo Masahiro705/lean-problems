@@ -73,7 +73,7 @@ private theorem properPowers_lower :
   have h7 := log_le_log (by norm_num : (0 : ℝ) < 2 * 3) (by norm_num : (2 : ℝ) * 3 ≤ 7)
   rw [log_mul (by norm_num) (by norm_num)] at h7
   norm_num [properPowers, weight, vonMangoldt_apply]
-  simp (disch := decide +kernel) only [if_pos]
+  simp (disch := decide +kernel) only [ite_eq_left]
   linarith [log_two_gt_d9, log_three_gt_d9, log_five_gt_d9]
 
 private theorem properPowers_contribution (x : ℝ) (hx : 100 ≤ x) :
@@ -99,8 +99,5 @@ theorem mertensM_lt_twenty_one_fortieths : Mertens.M < (21 : ℝ) / 40 := by
     linarith [log_hundred_bounds.2]
   linarith [mertensM_lt_of_savings (95 / 100) (53 / 100)
     sum_log_le_of_hundred properPowers_contribution]
-
-theorem mertensM_lt_three_fifths : Mertens.M < (3 : ℝ) / 5 :=
-  mertensM_lt_twenty_one_fortieths.trans (by norm_num)
 
 end Erdos796
