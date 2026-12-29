@@ -1,5 +1,10 @@
-import Mathlib.NumberTheory.PrimeCounting
-import Mathlib.Analysis.PSeries
+module
+
+-- Ported from Gajjala (see NOTICE). Updated for Lean 4.37.1 modules.
+public import Mathlib.NumberTheory.PrimeCounting
+public import Mathlib.Analysis.PSeries
+
+@[expose] public section
 
 /-!
 # Erdős's multiplicative representation problem

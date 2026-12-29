@@ -1,4 +1,8 @@
-import Erdos796.GammaFinite
+module
+
+public import Erdos796.GammaFinite
+
+@[expose] public section
 
 /-! Exact finite certificates for the original variational constant. -/
 

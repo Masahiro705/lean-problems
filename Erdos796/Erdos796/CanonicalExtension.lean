@@ -1,4 +1,9 @@
-import Erdos796.Core
+module
+
+-- Ported from Gajjala (see NOTICE). Updated for Lean 4.37.1 modules.
+public import Erdos796.Core
+
+@[expose] public section
 
 /-!
 # Canonical extension of a compatible prefix

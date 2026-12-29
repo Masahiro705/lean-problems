@@ -1,6 +1,11 @@
-import Erdos796.GammaFinite
-import Mathlib.Analysis.SumIntegralComparisons
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+module
+
+-- Ported from Gajjala (see NOTICE). Updated for Lean 4.37.1 modules.
+public import Erdos796.GammaFinite
+public import Mathlib.Analysis.SumIntegralComparisons
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+
+@[expose] public section
 
 /-!
 # An explicit upper bound for the cofactor constant

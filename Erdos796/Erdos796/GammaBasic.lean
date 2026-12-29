@@ -1,5 +1,9 @@
+module
+
 -- Ported from Gajjala (see NOTICE). Modified for Lean/Mathlib compatibility.
-import Erdos796.CanonicalCompatibility
+public import Erdos796.CanonicalCompatibility
+
+@[expose] public section
 
 /-!
 # Elementary facts about the variational constant

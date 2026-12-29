@@ -1,6 +1,10 @@
+module
+
 -- Ported from Gajjala (see NOTICE). Modified for Lean/Mathlib compatibility.
-import Erdos796.Certificate
-import Erdos796.CanonicalCompatibility
+public import Erdos796.Certificate
+public import Erdos796.CanonicalCompatibility
+
+@[expose] public section
 
 /-!
 # The certificate as an admissible cofactor score

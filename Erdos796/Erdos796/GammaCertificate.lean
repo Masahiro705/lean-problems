@@ -1,5 +1,10 @@
-import Erdos796.CertificateScore
-import Erdos796.CofactorFunctional
+module
+
+-- Ported from Gajjala (see NOTICE). Updated for Lean 4.37.1 modules.
+public import Erdos796.CertificateScore
+public import Erdos796.CofactorFunctional
+
+@[expose] public section
 
 /-!
 # The certified lower bound for `Gamma`

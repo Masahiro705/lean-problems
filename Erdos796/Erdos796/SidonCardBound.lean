@@ -1,10 +1,15 @@
-import Erdos796.GammaBound
-import Erdos796.MultiplicativeSidon
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Finset.CastCard
-import Mathlib.Data.Nat.Factors
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic
+module
+
+-- Ported from Gajjala (see NOTICE). Updated for Lean 4.37.1 modules.
+public import Erdos796.GammaBound
+public import Erdos796.MultiplicativeSidon
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Finset.CastCard
+public import Mathlib.Data.Nat.Factors
+public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # A factor-graph cardinal bound for multiplicative Sidon sets
@@ -54,7 +59,7 @@ theorem exists_divisor_gt_le_sq {a : ℕ} {t : ℝ}
     (hprime : ∀ p : ℕ, p.Prime → p ∣ a → (p : ℝ) ≤ t) :
     ∃ d : ℕ, d ∣ a ∧ t < d ∧ (d : ℝ) ≤ t ^ 2 := by
   induction a using Nat.strong_induction_on with
-  | h a ih =>
+  | ind a ih =>
       by_cases hasmall : (a : ℝ) ≤ t ^ 2
       · exact ⟨a, dvd_rfl, hat, hasmall⟩
       · have ha1 : a ≠ 1 := by
@@ -221,7 +226,7 @@ noncomputable def largePrime (N a : ℕ) : ℕ :=
 theorem largePrime_spec {N a : ℕ} (h : HasLargePrimeFactor N a) :
     (largePrime N a).Prime ∧ largePrime N a ∣ a ∧
       twoThirdScale N < largePrime N a := by
-  rw [largePrime, dif_pos h]
+  rw [largePrime, dite_eq_left h]
   exact Classical.choose_spec h
 
 /-- The chosen edge for an element in the large-prime part. -/
@@ -262,7 +267,7 @@ theorem balancedEdge_spec {N a : ℕ} (hN : 8 ≤ N) (haPos : 0 < a)
       1 ≤ (balancedEdge N a hN).2 ∧
       ((balancedEdge N a hN).1 : ℝ) ≤ halfScale N ∧
       ((balancedEdge N a hN).2 : ℝ) ≤ twoThirdScale N := by
-  rw [balancedEdge, dif_pos ⟨haPos, haN, hnot⟩]
+  rw [balancedEdge, dite_eq_left ⟨haPos, haN, hnot⟩]
   exact (balancedFactorSubtype hN haPos haN hnot).2
 
 theorem balancedEdge_product {N a : ℕ} (hN : 8 ≤ N) (haPos : 0 < a)

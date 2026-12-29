@@ -1,12 +1,16 @@
+module
+
 -- Ported from Gajjala (see NOTICE). Modified for Lean/Mathlib compatibility.
-import Erdos796.C4Free
-import Mathlib.Combinatorics.Enumerative.DoubleCounting
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Nat.Choose.Cast
-import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.Data.Real.Basic
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.Linarith
+public import Erdos796.C4Free
+public import Mathlib.Combinatorics.Enumerative.DoubleCounting
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Data.Nat.Choose.Cast
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-!
 # The elementary `C₄`-free double count

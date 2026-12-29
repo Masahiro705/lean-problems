@@ -1,8 +1,13 @@
-import Erdos796.MultiplicativeSidon
-import Erdos796.GammaBasic
-import Erdos796.KST
-import Mathlib.Data.Finset.Card
-import Mathlib.Tactic
+module
+
+-- Ported from Gajjala (see NOTICE). Updated for Lean 4.37.1 modules.
+public import Erdos796.MultiplicativeSidon
+public import Erdos796.GammaBasic
+public import Erdos796.KST
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # A uniform upper bound for the cofactor functional

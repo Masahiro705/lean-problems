@@ -1,4 +1,9 @@
-import Mathlib.Data.Finset.Card
+module
+
+-- Ported from Gajjala (see NOTICE). Updated for Lean 4.37.1 modules.
+public import Mathlib.Data.Finset.Card
+
+@[expose] public section
 
 /-!
 # Finite bipartite graphs without a four-cycle

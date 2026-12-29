@@ -1,5 +1,9 @@
+module
+
 -- Ported from Gajjala (see NOTICE). Modified for Lean/Mathlib compatibility.
-import Erdos796.Core
+public import Erdos796.Core
+
+@[expose] public section
 
 /-!
 # The finite certificate for Erdős Problem 796

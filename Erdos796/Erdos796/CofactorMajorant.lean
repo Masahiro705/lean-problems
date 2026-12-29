@@ -1,5 +1,10 @@
-import Erdos796.CofactorFunctional
-import Mathlib.Analysis.PSeries
+module
+
+-- Ported from Gajjala (see NOTICE). Updated for Lean 4.37.1 modules.
+public import Erdos796.CofactorFunctional
+public import Mathlib.Analysis.PSeries
+
+@[expose] public section
 
 /-!
 # A summable `j^(5/6)` cofactor majorant

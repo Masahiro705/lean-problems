@@ -1,6 +1,11 @@
-import Erdos796.SidonCardBound
-import Erdos796.CofactorMajorant
-import Erdos796.GammaCertificate
+module
+
+-- Ported from Gajjala (see NOTICE). Updated for Lean 4.37.1 modules.
+public import Erdos796.SidonCardBound
+public import Erdos796.CofactorMajorant
+public import Erdos796.GammaCertificate
+
+@[expose] public section
 
 /-!
 # Unconditional finiteness of the cofactor variational constant
