@@ -72,35 +72,15 @@ theorem primeCounting_sub_main_isBigO :
     (fun x : ℝ =>
       (Nat.primeCounting ⌊x⌋₊ : ℝ) - x / Real.log x) =O[atTop]
       (fun x : ℝ => x / Real.log x ^ 2) := by
-  have hinvLog :
-      (fun x : ℝ => (Real.log x)⁻¹) =O[atTop]
-        (fun _x : ℝ => (1 : ℝ)) := by
-    apply IsBigO.of_bound 1
-    filter_upwards [eventually_ge_atTop (Real.exp 1)] with x hx
-    have hxpos : 0 < x := (Real.exp_pos 1).trans_le hx
-    have hlog : 1 ≤ Real.log x := by
-      exact (Real.le_log_iff_exp_le hxpos).2 hx
-    have hlog0 : 0 ≤ Real.log x := by linarith
-    simp only [Real.norm_eq_abs, norm_one, mul_one, abs_inv]
-    rw [abs_of_nonneg hlog0]
-    exact (inv_le_one₀ (by linarith)).2 hlog
-  have hfirst :
-      (fun x : ℝ =>
-        (Chebyshev.theta x - x) / Real.log x) =O[atTop]
-        (fun x : ℝ => x / Real.log x ^ 2) := by
-    have hmul := theta_sub_id_isBigO_log_sq.mul hinvLog
-    apply hmul.congr'
-    · filter_upwards with x
-      simp only [Pi.sub_apply, id_eq]
-      rw [div_eq_mul_inv]
-    · filter_upwards with x
-      simp only [mul_one]
-  have hsum := hfirst.add Chebyshev.integral_theta_div_log_sq_isBigO
-  apply hsum.congr'
-  · filter_upwards [eventually_ge_atTop 2] with x hx
-    rw [Chebyshev.primeCounting_eq_theta_div_log_add_integral hx]
-    ring
-  · exact Eventually.of_forall fun _ => rfl
+  have hθ : (fun x : ℝ => (Chebyshev.theta x - x) / Real.log x) =O[atTop]
+      (fun x : ℝ => x / Real.log x ^ 2) := by
+    have hinv : (fun x : ℝ => (Real.log x)⁻¹) =O[atTop] (fun _ => (1 : ℝ)) :=
+      ((isLittleO_one_iff ℝ).2 Real.tendsto_log_atTop.inv_tendsto_atTop).isBigO
+    simpa only [Pi.sub_apply, id_eq, div_eq_mul_inv, mul_one] using
+      theta_sub_id_isBigO_log_sq.mul hinv
+  apply (Chebyshev.primeCounting_sub_theta_div_log_isBigO.add hθ).congr' _ (by rfl)
+  filter_upwards with x
+  rw [sub_div, sub_add_sub_cancel]
 
 /-- The accumulated error made by replacing each `pi(n / p)` by its
 logarithmic main term.  The latter is evaluated at the real quotient; the
