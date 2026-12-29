@@ -12,3 +12,6 @@ name = "Erdos796"
 
 [[lean_lib]]
 name = "Gamma796"
+
+[[lean_lib]]
+name = "PrimeNumberTheoremAnd"

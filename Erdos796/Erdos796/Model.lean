@@ -2,7 +2,7 @@ module
 
 -- Ported from Gajjala (see NOTICE). Updated for Lean 4.37.1 modules.
 public import Erdos796.Core
-public import Mathlib.Data.Nat.Lattice
+public import Mathlib.Order.Lattice.Nat
 
 @[expose] public section
 

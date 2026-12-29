@@ -102,8 +102,7 @@ theorem representationMap_mem
   have hv := mem_cofactorFiber.mp hmem.2
   apply strictOrder_mem_strict_product hu.2 hv.2
   · exact prime_mul_cofactor_ne hq hQ hneq hqR hu.1 hv.1
-  · dsimp [representationMap]
-    calc
+  · calc
       (q * uv.1) * (Q * uv.2) = q * Q * (uv.1 * uv.2) := by ring
       _ = q * Q * m := by rw [huv'.2]
 

@@ -3,6 +3,7 @@ module
 -- Ported from Gajjala (see NOTICE). Updated for Lean 4.37.1 modules.
 public import Erdos796.BaselineAsymptotic
 public import Erdos796.Mertens
+public import Mathlib.Analysis.Complex.ExponentialBounds
 
 @[expose] public section
 

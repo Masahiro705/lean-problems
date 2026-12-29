@@ -218,8 +218,7 @@ theorem edgeCount_le_card_product_add_sqrt_pairMass
   have hsqrt_sq : Real.sqrt (2 * b * s) ^ 2 = 2 * b * s :=
     Real.sq_sqrt hrad
   by_cases heb : e ≤ b
-  · dsimp [e, b, s]
-    dsimp [e, b, s] at heb hsqrt
+  · dsimp [e, b, s] at heb hsqrt
     linarith
   · have hbe : b ≤ e := (lt_of_not_ge heb).le
     have hshift : 0 ≤ e - b := sub_nonneg.mpr hbe

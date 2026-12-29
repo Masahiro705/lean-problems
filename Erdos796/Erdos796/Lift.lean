@@ -402,7 +402,7 @@ theorem orientedCofactors_mem {n m : ℕ} {U : ℕ → Finset ℕ}
       · apply (cofactor_product_eq
           (mem_largePrimes.mp hbL.1).2.2.pos
           (mem_largePrimes.mp hbR.1).2.2.pos ?_).symm
-        simpa [hleft, hsame.2] using hprod
+        rw [hleft, hsame.2] at hprod; exact hprod
     · exact False.elim <| hne (hleft.symm.trans hswap.1)
   · rw [orientedCofactors, ite_eq_right hleft]
     rcases horient with hsame | hswap
@@ -420,7 +420,7 @@ theorem orientedCofactors_mem {n m : ℕ} {U : ℕ → Finset ℕ}
       · apply (cofactor_product_eq_swap
           (mem_largePrimes.mp hbL.1).2.2.pos
           (mem_largePrimes.mp hbR.1).2.2.pos ?_).symm
-        simpa [hswap.1, hswap.2] using hprod
+        rw [hswap.1, hswap.2] at hprod; exact hprod
 
 theorem liftRepresentation_primes_of_left_eq {n m : ℕ} {U : ℕ → Finset ℕ}
     (hU : Compatible U) (b r : LiftRepresentation n U m)
@@ -826,3 +826,4 @@ theorem model_lower (n : ℕ) : G n ≤ g3 n := by
 alias G_le_g3 := model_lower
 
 end Erdos796
+

@@ -3,6 +3,7 @@ module
 -- Ported from Gajjala (see NOTICE). Updated for Lean 4.37.1 modules.
 public import Erdos796.MeisselMertensProof
 public import Erdos796.MertensCutoffCertificate
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 
 @[expose] public section
 
@@ -37,9 +38,8 @@ private theorem E₁Λ_le_psi_div {x : ℝ} (hx : 1 ≤ x) :
           ring_nf
     _ ≤ ∑ d ∈ Ioc 0 ⌊x⌋₊,
         vonMangoldt d * (⌊x / d⌋₊ + 1) := by
-          gcongr
-          · exact vonMangoldt_nonneg
-          · exact Nat.lt_floor_add_one _ |>.le
+          exact Finset.sum_le_sum fun d _ =>
+            mul_le_mul_of_nonneg_left (Nat.lt_floor_add_one _).le vonMangoldt_nonneg
     _ = (∑ d ∈ Ioc 0 ⌊x⌋₊, log d) +
         ∑ d ∈ Ioc 0 ⌊x⌋₊, vonMangoldt d := by
           simp_rw [mul_add, mul_one]
