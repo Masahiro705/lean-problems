@@ -4,6 +4,7 @@ public import Gamma796
 
 @[expose] public section
 
+#print axioms Erdos796.hasSum_cofactorTerm_canonicalExtension
 #print axioms Erdos796.prefixScore_hasSum
 #print axioms Erdos796.prefixScore_le_Gamma
 #print axioms Erdos796.FiniteCertificate.verify_iff

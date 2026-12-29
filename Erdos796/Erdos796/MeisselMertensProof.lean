@@ -10,7 +10,7 @@ public import Erdos796.Mertens
 # The Meissel--Mertens constant
 
 This module transports the prime reciprocal-sum theorem from the
-`PrimeNumberTheoremAnd` development to the natural-variable formulation used
+local Mertens estimates to the natural-variable formulation used
 by this project.
 -/
 
@@ -150,8 +150,8 @@ theorem integ_div_mul_log_sq_clean {x : ℝ} (c : ℝ)
     · grind
     simp
     grind
-  · convert tendsto_log_atTop.inv_tendsto_atTop.const_mul (-c) using 1
-    simp
+  · simpa only [div_eq_mul_inv, mul_zero] using
+      tendsto_log_atTop.inv_tendsto_atTop.const_mul (-c)
 
 theorem E₂p_eq_clean {x : ℝ} (hx : 2 ≤ x) :
     Mertens.E₂p x = Mertens.E₁p x / log x -
@@ -249,8 +249,7 @@ private theorem E₂p_abs_le_clean {x : ℝ} (hx : 2 ≤ x) :
 
 private theorem E₂p_bound_clean :
     Mertens.E₂p =O[atTop] (fun x => 1 / log x) := by
-  simp only [one_div, isBigO_iff, norm_eq_abs, norm_inv, eventually_atTop,
-    ge_iff_le]
+  simp only [one_div, isBigO_iff, norm_eq_abs, norm_inv, eventually_atTop]
   use log 4 + 6 + Mertens.E₁, 2
   intro x hx
   convert E₂p_abs_le_clean hx using 1

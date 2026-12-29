@@ -141,7 +141,7 @@ theorem conv_le_two_of_unorderedProductUnique {A : Finset ℕ}
   let S := (A ×ˢ A).filter fun uv => uv.1 * uv.2 = m
   by_cases hS : S = ∅
   · simp [S, hS]
-  · obtain ⟨p, hp⟩ := Finset.nonempty_iff_ne_empty.mpr hS
+  · obtain ⟨p, hp⟩ := Finset.ne_empty_iff_nonempty.mp hS
     have hpdata : p.1 ∈ A ∧ p.2 ∈ A ∧ p.1 * p.2 = m := by
       have hp' := Finset.mem_filter.mp hp
       have hpA := Finset.mem_product.mp hp'.1

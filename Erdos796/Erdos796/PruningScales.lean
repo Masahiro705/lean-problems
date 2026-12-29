@@ -91,7 +91,7 @@ theorem logScale_pow_div_nat_tendsto_zero (k : ℕ) :
       atTop (nhds 0) := by
     have h := (Real.tendsto_pow_log_div_mul_add_atTop 1 0 k one_ne_zero).comp
       tendsto_natCast_atTop_atTop
-    simpa using h
+    simpa [Function.comp_def] using h
   have hupper : Tendsto
       (fun n : ℕ => logComparisonConstant ^ k *
         (Real.log (n : ℝ) ^ k / (n : ℝ)))
@@ -131,7 +131,7 @@ theorem logScale_pow_div_secondOrder_tendsto_zero (k : ℕ) :
     have h :=
       (Real.tendsto_pow_log_div_mul_add_atTop 1 0 (k + 1) one_ne_zero).comp
         tendsto_natCast_atTop_atTop
-    simpa using h
+    simpa [Function.comp_def] using h
   have hupper : Tendsto
       (fun n : ℕ => logComparisonConstant ^ k *
         (Real.log (n : ℝ) ^ (k + 1) / (n : ℝ)))
@@ -181,7 +181,7 @@ theorem logScale_pow_mul_sqrt_div_secondOrder_tendsto_zero (k : ℕ) :
     have h :=
       (Real.tendsto_pow_log_div_mul_add_atTop 1 0 (k + 1) one_ne_zero).comp
         tendsto_natSqrtCast_atTop
-    simpa using h
+    simpa [Function.comp_def] using h
   let C : ℝ := logComparisonConstant ^ k * 3 ^ (k + 1)
   have hC : 0 ≤ C := by
     dsimp [C]

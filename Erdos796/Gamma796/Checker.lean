@@ -1,5 +1,6 @@
 module
 
+public import Erdos796.CanonicalScore
 public import Erdos796.GammaFinite
 
 @[expose] public section
@@ -15,28 +16,8 @@ noncomputable def prefixScore (J : ℕ) (U : ℕ → Finset ℕ) : ℝ :=
 /-- The entire infinite value of a canonical extension is finite arithmetic. -/
 theorem prefixScore_hasSum {J : ℕ} {U : ℕ → Finset ℕ} (hU : CompatiblePrefix J U) :
     HasSum (cofactorTerm (canonicalExtension J U)) (prefixScore J U) := by
-  have tail :
-      (fun k => cofactorTerm (canonicalExtension J U) (k + J)) =
-        fun k => cofactorWeight (J + 1 + k) * excess U J := by
-    funext k
-    rw [cofactorTerm, excess_canonicalExtension (by omega) (hU.1 J le_rfl)]
-    rw [show k + J + 1 = J + 1 + k by omega]
-  have htail : HasSum (fun k => cofactorTerm (canonicalExtension J U) (k + J))
-      (excess U J / ((J : ℝ) + 1)) := by
-    rw [tail]
-    simpa only [Nat.cast_add, Nat.cast_one, one_div, div_eq_mul_inv, one_mul, mul_comm]
-      using (hasSum_cofactorTail J).mul_right (excess U J)
-  have head :
-      (∑ k ∈ Finset.range J, cofactorTerm (canonicalExtension J U) k) =
-        ∑ k ∈ Finset.range J, cofactorTerm U k := by
-    apply Finset.sum_congr rfl
-    intro k hk
-    have h : k + 1 ≤ J := Finset.mem_range.mp hk
-    rw [cofactorTerm, cofactorTerm, excess, excess, excessInt, excessInt,
-      canonicalExtension_of_le h]
-  have h := (hasSum_nat_add_iff (f := cofactorTerm (canonicalExtension J U)) J).mp htail
-  rw [head, add_comm] at h
-  exact h
+  simpa only [prefixScore, prefixCofactorSum, Nat.cast_add, Nat.cast_one] using
+    hasSum_cofactorTerm_canonicalExtension hU
 
 theorem prefixScore_mem_gammaScores {J : ℕ} {U : ℕ → Finset ℕ}
     (hU : CompatiblePrefix J U) : prefixScore J U ∈ gammaScores :=

@@ -131,10 +131,8 @@ theorem canonicalCorrection_tendsto_zero
     have h := div_le_div_of_nonneg_right
       (neg_one_add_primeCounting_le_excess U J) hden
     change -primePrefixError J ≤ excess U J / (J + 1 : ℕ)
-    rw [primePrefixError]
-    convert h using 1
-    push_cast
-    ring
+    rw [primePrefixError, ← neg_div]
+    exact h
   · filter_upwards [eventually_ge_atTop 8] with J hJ
     have hexcess : excess U J ≤ sidonMajorant J :=
       (SidonCardBound.compatible_fiber_excess_le hU hJ).trans

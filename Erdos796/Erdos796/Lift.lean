@@ -792,7 +792,7 @@ theorem liftRepresentation_card_le_two {n m : ℕ} {U : ℕ → Finset ℕ}
   classical
   by_cases hempty : liftRepresentationFinset n U m = ∅
   · simp [hempty]
-  · obtain ⟨ab, hab⟩ := Finset.nonempty_iff_ne_empty.mpr hempty
+  · obtain ⟨ab, hab⟩ := Finset.ne_empty_iff_nonempty.mp hempty
     let b : LiftRepresentation n U m := ⟨ab, hab⟩
     by_cases hne : (leftLiftParameter b).1 ≠ (rightLiftParameter b).1
     · exact liftRepresentation_card_le_two_of_distinct hU b hne
