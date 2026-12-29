@@ -7,7 +7,7 @@ if grep -nE '(^|[^[:alnum:]_])(sorry|admit|axiom|unsafe|native_decide|interval_d
   echo 'Forbidden token in the Lean sources' >&2
   exit 1
 fi
-lake build Gamma796
+lake build Gamma796 Gamma796.Tests
 log="$(mktemp)"
 trap 'rm -f "$log"' EXIT
 lake env lean --trust=0 Audit.lean | tee "$log"

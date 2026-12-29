@@ -26,3 +26,12 @@ public import Gamma796
 #print axioms Erdos796.Gamma_lt_31_div_8
 #print axioms Erdos796.lower_improved
 #print axioms Erdos796.Gamma_bounds_improved
+#print axioms Erdos796.Enumeration.Gamma_eq_series
+#print axioms Erdos796.Enumeration.series_remainder
+#print axioms Erdos796.Enumeration.eq_Gamma_iff
+#print axioms Erdos796.Gamma_attained_by_limit
+#print axioms Erdos796.Gamma_isGreatest
+#print axioms Erdos796.maximizer_card_monotone
+#print axioms Erdos796.maximizer_card_step
+#print axioms Erdos796.maximizer_excess_unbounded
+#print axioms Erdos796.maximizer_excess_hits
