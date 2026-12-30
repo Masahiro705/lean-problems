@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
+# --replay includes the build and axiom reports. CI splits these from replay.
+mode=audit
+case "${1:-}" in
+  --replay) mode=all; shift ;;
+  --only-replay) mode=replay; shift ;;
+esac
 lean --version | grep -F 'version 4.37.1,'
 if (( $# == 0 )); then
   python3 scripts/check_sources.py
@@ -15,10 +21,15 @@ for target in "$@"; do
     Erdos796.ImprovedProof) audit=AuditImproved.lean ;;
     *) echo "Unknown target $target" >&2; exit 2 ;;
   esac
-  lake build "$target"
-  if [[ $target == Gamma796 ]]; then
-    lake build Gamma796.Tests
+  if [[ $mode != replay ]]; then
+    lake build "$target"
+    if [[ $target == Gamma796 ]]; then
+      lake build Gamma796.Tests
+    fi
+    lake env lean --trust=0 "$audit" | tee "$log"
+    python3 scripts/check_axioms.py "$audit" "$log"
   fi
-  lake env lean --trust=0 "$audit" | tee "$log"
-  python3 scripts/check_axioms.py "$audit" "$log"
+  if [[ $mode != audit ]]; then
+    lake env python3 scripts/replay.py "$target" "$audit"
+  fi
 done

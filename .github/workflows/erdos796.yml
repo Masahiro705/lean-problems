@@ -15,13 +15,20 @@ permissions:
   contents: read
 jobs:
   check:
+    name: ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [Gamma796, Erdos796.FullProof, Erdos796.ImprovedProof]
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
       LEAN_NUM_THREADS: 2
+      TARGET: ${{ matrix.target }}
     defaults:
       run:
         working-directory: Erdos796
+        shell: bash
     steps:
       - uses: actions/checkout@v6
         with:
@@ -30,21 +37,37 @@ jobs:
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Fetch Mathlib cache
+      - name: Fetch Mathlib cache and verify locked package revisions
         run: |
+          test ! -e .lake
           lean --version
           lake exe cache get
+          git diff --exit-code HEAD -- lake-manifest.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import subprocess
+
+          lock = json.loads(Path("lake-manifest.json").read_text())
+          for pkg in lock["packages"]:
+              path = Path(lock["packagesDir"]) / pkg["name"]
+              rev = subprocess.check_output(["git", "-C", path, "rev-parse", "HEAD"], text=True).strip()
+              if rev != pkg["rev"]:
+                  raise SystemExit(f"{path} is at {rev}, expected {pkg['rev']}")
+              print(path, rev)
+          PY
+
       - name: Check the import graph and source policy
         run: python3 scripts/check_sources.py
-      - name: Build and audit Gamma796
-        run: bash audit.sh Gamma796
-      - name: Build and audit Erdos796.FullProof
-        run: bash audit.sh Erdos796.FullProof
-      - name: Build and audit Erdos796.ImprovedProof
-        run: |
-          bash audit.sh Erdos796.ImprovedProof
-          lake build
+      - name: Build target and check axiom reports
+        run: bash audit.sh "$TARGET"
+      - name: Replay audited declarations with con-leche in verified mode
+        run: bash audit.sh --only-replay "$TARGET"
+      - name: Check the default build
+        if: matrix.target == 'Erdos796.ImprovedProof'
+        run: lake build
       - name: Cross-check finite data
+        if: matrix.target == 'Gamma796'
         run: |
           python3 scripts/upper.py
           python3 search/emit_lean.py search/J150.json | diff -u Gamma796/Witness150.lean -

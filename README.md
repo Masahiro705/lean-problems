@@ -59,10 +59,10 @@ With [elan](https://github.com/leanprover/elan) and Python 3.10 or later install
 ```sh
 cd Erdos796
 lake exe cache get
-bash audit.sh
+bash audit.sh --replay
 ```
 
-To build one result, use `lake build Gamma796`, `lake build Erdos796.FullProof` or `lake build Erdos796.ImprovedProof`. The [project guide](Erdos796/README.md) lists the matching audit commands. The pinned Mathlib dependency and its own dependencies are the only external Lean packages needed.
+To build one result, use `lake build Gamma796`, `lake build Erdos796.FullProof` or `lake build Erdos796.ImprovedProof`. The [project guide](Erdos796/README.md) lists the matching audit commands. CI builds each target on its own runner and replays its audited declarations with `con-leche`. The pinned Mathlib dependency and its own dependencies are the only external Lean packages needed.
 
 ## Reading the collection
 

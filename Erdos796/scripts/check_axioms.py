@@ -6,10 +6,15 @@ import sys
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
-def check(source, log):
+def audit_names(source):
     expected = re.findall(r"^#print axioms (\S+)", source, re.M)
     if not expected or len(expected) != len(set(expected)):
         raise ValueError("Empty or duplicate audit requests")
+    return expected
+
+
+def check(source, log):
+    expected = audit_names(source)
     reports = re.findall(
         r"'([^'\n]+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", log
     )

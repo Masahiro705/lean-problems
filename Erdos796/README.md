@@ -15,13 +15,15 @@ The proof identifies the unique constant $c=1+M+\Gamma$. The first two terms com
 
 From this directory, run `lake exe cache get` once to fetch precompiled Mathlib files. The pinned toolchain is Lean 4.37.1. Each target can be built directly after a fresh checkout.
 
-| Scope | Build | Build and audit |
+| Scope | Build | Build, audit and replay |
 |---|---|---|
-| Certificates, bounds, series and attainment for $\Gamma$ | `lake build Gamma796` | `bash audit.sh Gamma796` |
-| Complete corrected asymptotic, with the original estimates | `lake build Erdos796.FullProof` | `bash audit.sh Erdos796.FullProof` |
-| Full proof with the sharper constants and their consequences | `lake build Erdos796.ImprovedProof` | `bash audit.sh Erdos796.ImprovedProof` |
+| Certificates, bounds, series and attainment for $\Gamma$ | `lake build Gamma796` | `bash audit.sh --replay Gamma796` |
+| Complete corrected asymptotic, with the original estimates | `lake build Erdos796.FullProof` | `bash audit.sh --replay Erdos796.FullProof` |
+| Full proof with the sharper constants and their consequences | `lake build Erdos796.ImprovedProof` | `bash audit.sh --replay Erdos796.ImprovedProof` |
 
-The default `lake build` selects the improved proof. Run `bash audit.sh` for all three builds, the import checks and the axiom reports. The audit also needs Python 3.10 or newer. For a small first example, run `lake build Gamma796.Witness25`.
+The default `lake build` selects the improved proof. Run `bash audit.sh --replay` to check the import graph and run all three builds, axiom audits and independent replays. Omit `--replay` to skip the independent checker. The audit also needs Python 3.10 or newer. For a small first example, run `lake build Gamma796.Witness25`.
+
+[CI](../.github/workflows/erdos796.yml) runs each target on a fresh runner. For each one, the bundled `con-leche` checks every declaration named by its axiom audit and all their transitive dependencies in verified mode. The [verification record](VERIFICATION.md) explains how the three sets of declarations are selected.
 
 The first two targets share definitions and [one proof of the exact canonical tail](Erdos796/CanonicalScore.lean). The first avoids the analytic number theory modules. The second uses none of the new `Gamma796` results. The third imports both, so Lake can reuse their compiled modules. The [source check](scripts/check_sources.py) verifies this separation and reports any unbuilt proof files.
 

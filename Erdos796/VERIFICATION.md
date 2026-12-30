@@ -1,5 +1,21 @@
 # Verification record · Erdős #796
 
+## Continuous verification
+
+The [workflow](../.github/workflows/erdos796.yml) uses a separate fresh runner for each target. Each job verifies the package revisions against the manifest, checks the import graph and source policy, builds the target, checks its axiom reports and runs an independent replay. The three jobs can finish independently. All must pass for the [workflow badge](https://github.com/Masahiro705/lean-problems/actions/workflows/erdos796.yml) to be green.
+
+| Target | Audit file | Replay roots |
+|---|---|---:|
+| `Gamma796` | [Audit.lean](Audit.lean) | 34 |
+| `Erdos796.FullProof` | [AuditFull.lean](AuditFull.lean) | 17 |
+| `Erdos796.ImprovedProof` | [AuditImproved.lean](AuditImproved.lean) | 10 |
+
+The [axiom checker](scripts/check_axioms.py) and [replay script](scripts/replay.py) read the same `#print axioms` lines. Both reject an empty list or duplicate names. The replay passes each name as a separate `--constant` argument to `con-leche --verified --olean`, with the target module and Lake’s search path. The checker verifies the union of the declarations and their transitive dependencies, including dependencies outside the project. Counts can overlap between jobs. The import graph check separately measures local module coverage.
+
+For a local run, follow the [target commands](README.md#choose-a-build). CI separates the build and audit from the replay with `bash audit.sh TARGET` followed by `bash audit.sh --only-replay TARGET` on the same runner. Use `bash audit.sh --replay TARGET` to run both together. The Γ job also checks the finite data, and the improved proof job checks the default build.
+
+## Earlier build and axiom audit
+
 [Audited source](https://github.com/Masahiro705/lean-problems/tree/f8f7c7b3a837316befd6d0f0f1035b79d1f57e5c/Erdos796) · [GitHub Actions](https://github.com/Masahiro705/lean-problems/actions/runs/52576959661) · [Workflow](../.github/workflows/erdos796.yml)
 
 All three builds passed on December 30, 2026 (JST). The audit checked **61 declarations**. No report contained an assumption outside `propext`, `Classical.choice` and `Quot.sound`.
@@ -17,20 +33,20 @@ All three builds passed on December 30, 2026 (JST). The audit checked **61 decla
 - Mathlib is pinned to [58f6e1a](https://github.com/leanprover-community/mathlib4/commit/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf). The [manifest](lake-manifest.json) fixes transitive dependencies.
 - The full proof reaches all 75 module names from [Gajjala's project](https://github.com/rishigajjala/erdos-796-lean/tree/37f72e245ffec2bc31326d2388547f05ab02f13c/Erdos796), two shared or adapted local modules and 13 modules from [PrimeNumberTheoremAnd](PrimeNumberTheoremAnd/). The improved proof also reaches the entire Γ target and the sharper estimates for both constants.
 - [Source checks](scripts/check_sources.py) inspect 110 Lean files, including the tests and audit entry points. They check imports and reject proof placeholders, added axioms and native evaluation shortcuts. [The audit script](audit.sh) runs `lake env lean --trust=0` on each audit file. [Report validation](scripts/check_axioms.py) compares every requested declaration with its Lean output.
-- The declarative results below include transitive proof dependencies. No separate kernel implementation or independent peer review was used.
+- The declarative results below include transitive proof dependencies. That earlier run predates the independent replay. Neither check constitutes peer review.
 
 ## Regression and arithmetic tests
 
 The [Lean tests](Gamma796/Tests.lean) cover ordering, diagonal products, equal cutoffs, invalid families, signed scores at zero and a small exact optimum. CI regenerated the 150-index witness byte for byte, checked the 55-index example in Lean, ran five Python tests and checked all five JSON witnesses with expanded fibres. The [upper-bound calculation](scripts/upper.py) independently recomputes the finite arithmetic.
 
-## Reproduce
+## Reproduce the current checks
 
 From the repository root with elan and Python 3.10 or later, run
 
 ```sh
 cd Erdos796
 lake exe cache get
-bash audit.sh
+bash audit.sh --replay
 lake build
 python3 scripts/upper.py
 python3 search/emit_lean.py search/J150.json | diff -u Gamma796/Witness150.lean -
@@ -39,7 +55,7 @@ python3 search/emit_lean.py search/J150.json | diff -u Gamma796/Witness150.lean 
 
 The [project guide](README.md) lists individual build and audit commands. The [search guide](search/README.md) includes the generated 55-index example.
 
-## Lean output
+## Lean output from the earlier axiom audit
 
 The following reports are taken from the job log with timestamps removed.
 
