@@ -6,6 +6,12 @@ Dates use Japan Standard Time. Each entry links to the version it describes. Cor
 
 ## December 30, 2026
 
+### [FLT](PROBLEM.md#flt) · A direct ATG proof
+
+The [Lean project](FLT/) specializes the ATG argument from [FLTspeedrun, proof-lines](https://github.com/AndrewVSutherland2/FLTspeedrun/tree/80ee2f267a0a1feeb003d9f4048b68bd951fedc9/proof-lines) to Fermat’s equation. The proof replaces the common $2^{75}$ bound by thresholds of $2^{70}$, $2^{47}$ and $2^{40}$. A parity argument covers every odd exponent from seven onward. Fifth powers use congruences at 101.
+
+The project separates the [main theorem](FLT/FLT.lean) from [optimality within the chosen parameter family](FLT/FLT/Optimality.lean). The [verification record](FLT/VERIFICATION.md) describes the checks on the reorganized proof.
+
 ### [Erdős #796](PROBLEM.md#erdos796) · The complete asymptotic
 
 The limit for $g_3(n)$ and the improved estimate now build together in one checkout. The project includes the remaining 59 modules of Rishikesh Gajjala's argument, a local proof of the quantitative prime number theorem used for semiprimes and the elementary Mertens estimates.

@@ -4,7 +4,20 @@
 
 | ID | Area | Current result | Evidence |
 |---|---|---|---|
+| [FLT](#flt) | Diophantine equations | Fermat’s Last Theorem for every $n\ge 3$ | [Proof](FLT/FLT.lean) · [Audit](FLT/VERIFICATION.md) |
 | [Erdos796](#erdos796) | Multiplicative combinatorics | Second-order asymptotic with $17/10<c<27/5$ | [Proof](Erdos796/Erdos796/ImprovedProof.lean) · [Audit](Erdos796/VERIFICATION.md) |
+
+## FLT
+
+**Fermat’s Last Theorem · Arithmetic tensor geometry**
+
+[Project](FLT/) · [Proof notes](FLT/RESEARCH.md) · [Verification](FLT/VERIFICATION.md) · [Earlier Lean proof](https://github.com/AndrewVSutherland2/FLTspeedrun/tree/80ee2f267a0a1feeb003d9f4048b68bd951fedc9/proof-lines)
+
+For all natural numbers $n\ge3$ and positive integers $x,y,z$, one has $x^n+y^n\ne z^n$. The [root declaration](FLT/FLT.lean) is `fermatLastTheorem : FermatLastTheorem`. Mathlib states the condition on the bases as nonvanishing in $\mathbb N$. [Audit.lean](FLT/Audit.lean) checks the explicit formulation using positivity as well.
+
+The [spectral inequality](FLT/FLT/ATG/Spectral/Bounds/Inequality.lean) and [diagonal argument](FLT/FLT/Obstruction.lean) are part of the project. The [reduction](FLT/FLT/Reduction.lean) proves the theorem using those results and the elementary cases. No Beal or abc conjecture is assumed.
+
+An additional [optimality theorem](FLT/FLT/Optimality.lean), `OAI.NumberTheory.Beal.Cyclic.Fiber.optimal_bits`, minimizes integer cutoff exponents within the specified family of local estimates. This result concerns the height bounds, with no claim about the length or running time of all FLT proofs.
 
 ## Erdos796
 

@@ -6,6 +6,12 @@ This collection follows mathematical problems through successive proofs, computa
 
 ## December 30, 2026
 
+### [Fermat’s Last Theorem · Arithmetic tensor geometry](FLT/)
+
+The [proof](FLT/FLT.lean) establishes Mathlib’s `FermatLastTheorem` for every natural exponent $n\ge 3$. Its tensor and spectral arguments live in this repository. For odd exponents at least seven, a sharper height estimate when the right-hand base is even lets one parity argument cover the full range. For fifth powers, a single auxiliary prime, 101, suffices.
+
+[Statement](PROBLEM.md#flt) · [Build and audit](FLT/README.md#build) · [Verification](FLT/VERIFICATION.md) · [Proof notes in Japanese](FLT/RESEARCH.md)
+
 ### [Erdős #796 · Multiplicative representations](Erdos796/)
 
 [![Lean 4.37.1](https://github.com/Masahiro705/lean-problems/actions/workflows/erdos796.yml/badge.svg?branch=main)](https://github.com/Masahiro705/lean-problems/actions/workflows/erdos796.yml)
@@ -30,7 +36,17 @@ Every finite certificate for $\Gamma$ can be improved, yet an infinite compatibl
 
 [Mathematical statement](PROBLEM.md#erdos796) · [Bounds on Γ](Erdos796/Gamma796/Bounds.lean) · [Verification record](Erdos796/VERIFICATION.md) · [Proof notes in Japanese](Erdos796/RESEARCH.md) · [Search data](Erdos796/search/) · [Version history](history.md)
 
-## Reproduce the result
+## Reproduce the results
+
+For [Fermat’s Last Theorem](FLT/), run the following from the repository root.
+
+```sh
+cd FLT
+lake exe cache get
+bash audit.sh
+```
+
+### Erdős #796
 
 With [elan](https://github.com/leanprover/elan) and Python 3.10 or later installed, run these commands from the repository root.
 
