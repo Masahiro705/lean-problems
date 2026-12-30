@@ -10,7 +10,9 @@ The [workflow](../.github/workflows/erdos796.yml) uses a separate fresh runner f
 | `Erdos796.FullProof` | [AuditFull.lean](AuditFull.lean) | 17 |
 | `Erdos796.ImprovedProof` | [AuditImproved.lean](AuditImproved.lean) | 10 |
 
-The [axiom checker](scripts/check_axioms.py) and [replay script](scripts/replay.py) read the same `#print axioms` lines. Both reject an empty list or duplicate names. The replay passes each name as a separate `--constant` argument to `con-leche --verified --olean`, with the target module and Lake’s search path. The checker verifies the union of the declarations and their transitive dependencies, including dependencies outside the project. Counts can overlap between jobs. The import graph check separately measures local module coverage.
+The [axiom checker](scripts/check_axioms.py) and [replay script](scripts/replay.py) read the same `#print axioms` lines. Both reject an empty list or duplicate names. Lean 4.37.1 produces version 4 `.olean` files. The bundled `con-leche` reads version 2 directly, so the replay uses the same toolchain’s [leanexport](https://github.com/leanprover/lean4/blob/v4.37.1/src/LeanExport.lean) to write a temporary NDJSON file. The command `leanexport TARGET -- NAME ...` exports the selected theorems together with their transitive dependencies, including those outside the project.
+
+The script checks that every requested name appears as a theorem with a proof in that file. It then runs `con-leche --verified` on the complete, unmodified export and deletes the temporary file. A failed export, missing root or checker error fails the job. Counts can overlap between jobs. The import graph check separately measures local module coverage.
 
 For a local run, follow the [target commands](README.md#choose-a-build). CI separates the build and audit from the replay with `bash audit.sh TARGET` followed by `bash audit.sh --only-replay TARGET` on the same runner. Use `bash audit.sh --replay TARGET` to run both together. The Γ job also checks the finite data, and the improved proof job checks the default build.
 
