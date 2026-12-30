@@ -1,5 +1,7 @@
 # Fermat’s Last Theorem via arithmetic tensor geometry
 
+[![FLT](https://github.com/Masahiro705/lean-problems/actions/workflows/flt.yml/badge.svg?branch=main)](https://github.com/Masahiro705/lean-problems/actions/workflows/flt.yml)
+
 [Catalogue](../PROBLEM.md#flt) · [Japanese proof notes](RESEARCH.md) · [Checks](VERIFICATION.md) · [Module correspondence](SOURCES.tsv) · [Source credits](NOTICE)
 
 The public entry point is [FLT.lean](FLT.lean). The theorem uses Mathlib’s definition of Fermat’s Last Theorem over the natural numbers. It has no hypotheses.
@@ -21,13 +23,12 @@ Run these commands from the repository root with [elan](https://github.com/leanp
 ```sh
 cd FLT
 lake exe cache get
-lake build
-bash audit.sh
+bash audit.sh --replay
 ```
 
 Both Lean and Mathlib are pinned to `v4.38.0-rc2`. [Mathlib](https://github.com/leanprover-community/mathlib4/tree/3b556f815b813d7d43e156c4ffc2c07abb413ce0) is the only direct package dependency. Lake resolves its own dependencies from [the lockfile](lake-manifest.json). All ATG sources are in this directory. The build needs no separate ATG project, proof download, generator, Python script or precompiled FLT files.
 
-For a smaller machine, set `export LEAN_NUM_THREADS=2` before building. The standard build also checks the optional optimality theorem. Use `lake build +FLT` for the main theorem alone. Run `bash audit.sh --replay` to check the two theorems and their dependencies with the bundled `con-leche` checker.
+For a smaller machine, set `export LEAN_NUM_THREADS=2` before building. The standard build also checks the optional optimality theorem. Use `lake build +FLT` for the main theorem alone. The command above runs the full CI audit, including independent replay of both theorems and their dependencies with the bundled `con-leche` checker. Use `bash audit.sh` for a local run without replay.
 
 ## Start with the contradiction
 

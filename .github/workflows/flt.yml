@@ -1,0 +1,68 @@
+name: FLT
+on:
+  push:
+    paths:
+      - 'FLT/**'
+      - '!FLT/**.md'
+      - '.github/workflows/flt.yml'
+  pull_request:
+    paths:
+      - 'FLT/**'
+      - '!FLT/**.md'
+      - '.github/workflows/flt.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      LEAN_NUM_THREADS: 2
+    defaults:
+      run:
+        working-directory: FLT
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib cache and verify locked package revisions
+        run: |
+          test ! -e .lake
+          lean --version
+          lake exe cache get
+          git diff --exit-code HEAD -- lake-manifest.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import subprocess
+
+          lock = json.loads(Path("lake-manifest.json").read_text())
+          for pkg in lock["packages"]:
+              path = Path(lock["packagesDir"]) / pkg["name"]
+              rev = subprocess.check_output(["git", "-C", path, "rev-parse", "HEAD"], text=True).strip()
+              if rev != pkg["rev"]:
+                  raise SystemExit(f"{path} is at {rev}, expected {pkg['rev']}")
+              print(path, rev)
+          PY
+
+      - name: Build FLT and FLT.Optimality from source
+        run: lake build
+
+      - name: Check statements and audit axioms
+        run: bash audit.sh --only axioms
+
+      - name: Check proof dependencies and source coverage
+        run: bash audit.sh --only dependencies
+
+      - name: Replay both proof roots with con-leche in verified mode
+        run: bash audit.sh --only replay

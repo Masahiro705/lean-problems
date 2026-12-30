@@ -2,7 +2,18 @@
 
 [Project](README.md) · [Proof notes](RESEARCH.md) · [Source correspondence](SOURCES.tsv)
 
-## Checked on 30 December 2026 (JST)
+## Continuous verification
+
+The [FLT workflow](../.github/workflows/flt.yml) starts from a fresh checkout, fetches the Mathlib cache and checks each package revision against `lake-manifest.json`. It uses no local package overrides or restored FLT build products. The [run logs](https://github.com/Masahiro705/lean-problems/actions/workflows/flt.yml) show four required steps in the same workspace.
+
+1. `lake build` builds the main proof and `FLT.Optimality`.
+2. `bash audit.sh --only axioms` checks the statements and nine axiom reports.
+3. `bash audit.sh --only dependencies` checks proof reachability and source coverage.
+4. `bash audit.sh --only replay` runs the independent checker on both roots in verified mode.
+
+Use `bash audit.sh --replay` to run the same sequence locally. The `--only` commands expect the build from step 1.
+
+## Local checks on 30 December 2026 (JST)
 
 | Check | Observed result |
 |---|---|
@@ -38,6 +49,6 @@ The replay uses the checker shipped with the pinned toolchain, with `--verified 
 
 [Lean](lean-toolchain) and [Mathlib](lakefile.toml) are pinned to v4.38.0-rc2. The Mathlib revision is [3b556f81](https://github.com/leanprover-community/mathlib4/commit/3b556f815b813d7d43e156c4ffc2c07abb413ce0). Mathlib is the only direct Lake dependency. Its eight inherited packages are recorded in [lake-manifest.json](lake-manifest.json). All ATG proof sources are included.
 
-For this run Lake used a local `--packages` override pointing to extracted sources. The archive commit IDs of all nine packages matched the lockfile. This exercised compilation of the local proof sources against those versions. Fetching packages via a fresh Git clone was not tested in this environment. The override and the build products are outside the published project.
+For the local run on 30 December 2026, Lake used a local `--packages` override pointing to extracted sources. The archive commit IDs of all nine packages matched the lockfile. This exercised compilation of the local proof sources against those versions. Fetching packages via a fresh Git clone was not tested in that local run. The workflow above checks a clean installation separately. The override and the build products are outside the published project.
 
 The build sets `autoImplicit = false` and `meta.restrict = true`. The ATG code passes local instances explicitly between construction steps, so the project disables the `concreteInstances` and `style.haveILetI` linters. The axiom reports and replay are separate checks. No `sorry`, `admit`, `native_decide` or new axiom is used in the proof sources.

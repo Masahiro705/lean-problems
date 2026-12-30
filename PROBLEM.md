@@ -83,6 +83,12 @@ The numerical estimates, general checker, effective convergence and structural r
 
 Keep a stable problem ID. A short entry can link directly to a Lean file. A larger one can point to a project with pinned dependencies. Preserve earlier claims through [history.md](history.md) when a statement changes.
 
+Every problem has an independent CI workflow and a live status badge in the [root README](README.md). When adding an entry, follow the [FLT workflow](.github/workflows/flt.yml) or the [Erdős #796 workflow](.github/workflows/erdos796.yml).
+
+- Scope pushes and pull requests to the problem’s sources, build inputs and workflow file. Allow manual runs. Keep unrelated projects independent.
+- Build from a clean checkout with pinned dependencies. Check the statement, axioms and proof dependencies. Include any project-specific checks such as certificate tests or independent replay. A failed check must fail the workflow.
+- Link the workflow’s `badge.svg?branch=main` image to its Actions page under the problem heading. Document the commands that reproduce the checks locally.
+
 <details>
 <summary>Copyable entry outline</summary>
 

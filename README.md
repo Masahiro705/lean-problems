@@ -8,6 +8,8 @@ This collection follows mathematical problems through successive proofs, computa
 
 ### [Fermat’s Last Theorem · Arithmetic tensor geometry](FLT/)
 
+[![FLT](https://github.com/Masahiro705/lean-problems/actions/workflows/flt.yml/badge.svg?branch=main)](https://github.com/Masahiro705/lean-problems/actions/workflows/flt.yml)
+
 The [proof](FLT/FLT.lean) establishes Mathlib’s `FermatLastTheorem` for every natural exponent $n\ge 3$. Its tensor and spectral arguments live in this repository. For odd exponents at least seven, a sharper height estimate when the right-hand base is even lets one parity argument cover the full range. For fifth powers, a single auxiliary prime, 101, suffices.
 
 [Statement](PROBLEM.md#flt) · [Build and audit](FLT/README.md#build) · [Verification](FLT/VERIFICATION.md) · [Proof notes in Japanese](FLT/RESEARCH.md)
@@ -38,12 +40,16 @@ Every finite certificate for $\Gamma$ can be improved, yet an infinite compatibl
 
 ## Reproduce the results
 
+Each problem has its own GitHub Actions workflow and a badge showing its most recent result on `main`. Click a badge to inspect the runs. The [entry guide](PROBLEM.md#recording-an-entry) explains how to add a problem.
+
+### Fermat’s Last Theorem
+
 For [Fermat’s Last Theorem](FLT/), run the following from the repository root.
 
 ```sh
 cd FLT
 lake exe cache get
-bash audit.sh
+bash audit.sh --replay
 ```
 
 ### Erdős #796
