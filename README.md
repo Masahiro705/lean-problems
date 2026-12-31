@@ -6,6 +6,14 @@ This collection follows mathematical problems through successive proofs, computa
 
 ## December 31, 2026
 
+### [Quadratic reciprocity · Gauss’s second proof](GaussSecond/)
+
+[![GaussSecond](https://github.com/Masahiro705/lean-problems/actions/workflows/gauss-second.yml/badge.svg?branch=main)](https://github.com/Masahiro705/lean-problems/actions/workflows/gauss-second.yml)
+
+For distinct odd primes, the two Legendre symbols disagree exactly when both primes are congruent to three modulo four. The proof follows Gauss’s passage from binary quadratic forms to genus characters. Its audit traces the proof through Mathlib, including private declarations, and checks that no existing reciprocity law is used.
+
+[Statement](PROBLEM.md#gausssecond) · [Lean theorem](GaussSecond/GaussSecond/Reciprocity.lean) · [Verification](GaussSecond/VERIFICATION.md) · [Proof in Japanese](GaussSecond/RESEARCH.md)
+
 ### [Fourth-power divisor sums · Non-injectivity](Sigma4/)
 
 [![Sigma4](https://github.com/Masahiro705/lean-problems/actions/workflows/sigma4.yml/badge.svg?branch=main)](https://github.com/Masahiro705/lean-problems/actions/workflows/sigma4.yml)
@@ -51,6 +59,16 @@ Every finite certificate for $\Gamma$ can be improved, yet an infinite compatibl
 ## Reproduce the results
 
 Each problem has its own GitHub Actions workflow and a badge showing its most recent result on `main`. Click a badge to inspect the runs. The [entry guide](PROBLEM.md#recording-an-entry) explains how to add a problem.
+
+### Quadratic reciprocity
+
+Run the following after installing the [pinned independent checker](GaussSecond/README.md#build) on the executable search path.
+
+```sh
+cd GaussSecond
+lake exe cache get
+bash audit.sh --replay
+```
 
 ### Fourth-power divisor sums
 

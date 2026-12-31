@@ -6,6 +6,10 @@ Dates use Japan Standard Time. Each entry links to the version it describes. Cor
 
 ## December 31, 2026
 
+### [GaussSecond](PROBLEM.md#gausssecond) · Reading reciprocity from three forms
+
+The [reconstruction](GaussSecond/RESEARCH.md) formalizes composition, proper equivalence and the passage from a power represented by the principal form to the character restrictions required in art. 262. It proves the signed and product formulations together with the three supplements. The [audit](GaussSecond/VERIFICATION.md) checks the actual transitive dependencies of the proof and independently replays the public theorems.
+
 ### [Sigma4](PROBLEM.md#sigma4) · A second-moment proof
 
 [The formalization](Sigma4/) reuses [magna’s forest and certificate](https://github.com/magna2645/sigma4-noninjectivity/tree/9c7f0b21626408b94371b42453cdb8e48aa37bdc). The [flip identity](Sigma4/S4Lean/Moment2.lean) and an [integer-weight estimate](Sigma4/S4Lean/Quadratic.lean) replace the distribution calculation. The [verification record](Sigma4/VERIFICATION.md) separates independent replay from the compiled evaluation of the input.
