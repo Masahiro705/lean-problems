@@ -24,3 +24,8 @@ https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
 revision b47896b36cc6e36559189281330930ecf25fae7a (Apache 2.0).
 Copyright the PrimeNumberTheoremAnd contributors. Blueprint metadata has
 been removed and proofs adapted to the pinned Lean and Mathlib toolchain.
+
+Erdos796/MertensIdentity.lean adapts the von Mangoldt-form second Mertens
+theorem and Euler-product identity from the same PNT+ revision, with
+Mathlib's Gamma integral identity and the local clean error estimates.
+The rational enclosure and approximation modules are AI-assisted additions.

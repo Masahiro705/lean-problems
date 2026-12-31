@@ -3,6 +3,7 @@ module
 public import Erdos796.FullProof
 public import Erdos796.MertensLower
 public import Erdos796.MertensSharper
+public import Erdos796.MertensApprox
 public import Gamma796
 
 @[expose] public section
@@ -87,6 +88,56 @@ theorem g3_eventually_between :
   have hscale : 0 < secondOrderScale n := div_pos (by positivity) hlog
   exact ⟨by linarith only [(lt_div_iff₀ hscale).mp lo],
     by linarith only [(div_lt_iff₀ hscale).mp hi]⟩
+
+/-- A rational enclosure of the full second-order constant, using the
+certified series for the Meissel--Mertens constant. -/
+theorem secondOrderConstant_certified_bounds :
+    (189495 : ℝ)/100000 < 1 + Mertens.M + Gamma ∧
+    1 + Mertens.M + Gamma < 5137/1000 := by
+  constructor
+  · linarith only [mertens_certified_bounds.1, secondOrderConstant_bounds.1]
+  · linarith only [mertens_certified_bounds.2, secondOrderConstant_bounds.2]
+
+theorem erdosProblem796_certified :
+    ∃! c : ℝ, HasSecondOrderConstant c ∧ 189495/100000 < c ∧ c < 5137/1000 := by
+  refine ⟨1 + Mertens.M + Gamma, ⟨hasSecondOrderConstant,
+    secondOrderConstant_certified_bounds⟩, ?_⟩
+  exact fun c hc => (hasSecondOrderConstant_iff c).mp hc.1
+
+theorem g3_eventually_between_certified :
+    ∀ᶠ n : ℕ in atTop,
+      leadingTerm n + 189495 / 100000 * secondOrderScale n < (g3 n : ℝ) ∧
+      (g3 n : ℝ) < leadingTerm n + 5137 / 1000 * secondOrderScale n := by
+  have h := hasSecondOrderConstant
+  unfold HasSecondOrderConstant at h
+  filter_upwards [eventually_ge_atTop 2,
+    h.eventually_const_lt secondOrderConstant_certified_bounds.1,
+    h.eventually_lt_const secondOrderConstant_certified_bounds.2] with n hn lo hi
+  have hlog := Real.log_pos (show (1 : ℝ) < n by exact_mod_cast hn)
+  have hscale : 0 < secondOrderScale n := div_pos (by positivity) hlog
+  exact ⟨by linarith only [(lt_div_iff₀ hscale).mp lo],
+    by linarith only [(div_lt_iff₀ hscale).mp hi]⟩
+
+/-- A rational approximation of the full constant, with no real constants
+in the algorithm. The large finite optima need not be efficient to compute. -/
+def secondOrderApprox (t : ℕ) : ℚ :=
+  1 + MertensNumerics.mertensApprox (8*t) + Enumeration.approx (2*t)
+
+theorem secondOrderApprox_spec {t : ℕ} (ht : 0 < t) :
+    |(secondOrderApprox t : ℝ) - (1 + Mertens.M + Gamma)| < 1 / (t:ℝ) := by
+  have hm := MertensNumerics.mertensApprox_error (8*t) (by omega)
+  have hg := Enumeration.approx_spec (t:=2*t) (by omega)
+  have ht' : 0 < (t:ℝ) := by exact_mod_cast ht
+  have he : (4:ℝ) / ((8*t:ℕ):ℝ) = 1/(2*(t:ℝ)) := by push_cast; ring
+  rw [he] at hm
+  push_cast at hg
+  unfold secondOrderApprox
+  push_cast
+  rw [abs_lt]
+  have hhalf : (1:ℝ)/(2*(t:ℝ)) < 1/(t:ℝ) := by
+    apply one_div_lt_one_div_of_lt ht'
+    linarith
+  constructor <;> linarith [hm.1,hm.2,hg.1,hg.2]
 
 end Erdos796
 

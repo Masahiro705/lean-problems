@@ -40,19 +40,19 @@ Let $g_3(n)$ be the largest size of a subset of $\{1,\ldots,n\}$ in which every 
 
 $$
 g_3(n)=\frac{n\log\log n}{\log n}+(c+o(1))\frac{n}{\log n},
-\qquad \frac{17}{10}<c<\frac{27}{5}.
+\qquad \frac{189495}{100000}<c<\frac{5137}{1000}.
 $$
 
 The [full proof](Erdos796/Erdos796/FullProof.lean) ports Rishikesh Gajjala's argument to Lean 4.37.1. It identifies $c=1+M+\Gamma$, where $M$ is the Meissel–Mertens constant. The [strengthened proof](Erdos796/Erdos796/ImprovedProof.lean) combines new bounds for both terms.
 
 $$
-\frac{7}{100}\le M<\frac{21}{40},
+\frac{261}{1000}<M<\frac{262}{1000},
 \qquad
 \frac{99669818685162109}{157219998774599250}
 < \Gamma < \frac{31}{8}.
 $$
 
-Every finite certificate for $\Gamma$ can be improved, yet an infinite compatible family attains the optimum. A series of computable rational terms determines $\Gamma$ with a proved error bound. Efficient high-precision evaluation remains open here.
+Every finite certificate for $\Gamma$ can be improved, yet an infinite compatible family attains the optimum. A series of computable rational terms determines $\Gamma$ with a proved error bound. The [certified Mertens series](Erdos796/Erdos796/MertensCertified.lean) now also makes $c$ itself rationally approximable to any prescribed positive accuracy; efficient high-precision evaluation remains open.
 
 [Mathematical statement](PROBLEM.md#erdos796) · [Bounds on Γ](Erdos796/Gamma796/Bounds.lean) · [Verification record](Erdos796/VERIFICATION.md) · [Proof notes in Japanese](Erdos796/RESEARCH.md) · [Search data](Erdos796/search/) · [Version history](history.md)
 

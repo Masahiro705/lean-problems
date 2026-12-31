@@ -152,3 +152,39 @@ $$
 | 4 | 閉形式または実用的な精度保証 | 上下の証明書を同じカットオフで組み合わせ、幅の縮小を記録する | まず保証区間の幅を 1 未満にし、次いで小数桁を確定する |
 
 候補を一つ改良すること、有限最大値を求めること、無限最適化を解くことはそれぞれ別の主張である。各更新ではどの主張を Lean で検証したかを記録する。
+
+
+## 7. メイセル–メルテンス定数も有理数で指定する
+
+従来の $M$ の粗い両側評価を保ちながら、[MertensIdentity](Erdos796/MertensIdentity.lean) で
+
+$$
+M=\gamma-\sum_{p\ \mathrm{prime}}\left(-\log(1-1/p)-1/p\right)
+=\gamma-\sum_{p\ \mathrm{prime}}\sum_{k\ge2}\frac1{kp^k}
+$$
+
+の対数表示を形式化し、[MertensCertified](Erdos796/MertensCertified.lean) の `mertens_eq_prime_power_series` が右端の級数表示まで証明する。恒等式は上流の PNT+ にある von Mangoldt 形の第二メルテンス定理とオイラー積の議論を、既存の局所的な無条件の誤差評価と Mathlib のガンマ関数の積分表示で再構成したもので、上流の定理名を仮定として追加していない。
+
+各素数に対し $R_p=-\log(1-1/p)-1/p$ とする。$k=2,\ldots,K$ だけを足した剰余は
+
+$$
+0\le R_p-\sum_{k=2}^K\frac{1}{kp^k}\le \frac{1}{(K+1)p^K(p-1)}.
+$$
+
+特に $R_p\le1/(2p(p-1))$ だから、$P$ より大きい素数の寄与は全整数の望遠和で $1/(2P)$ 以下である。γ の評価は $H_N-\log(N+1)<\gamma<H_N-\log N$ で行う。$N=4096,P=2048,K=20$ とし、各有理数の分子・分母を $10^{15}$ 倍の整数の上下丸めで検査する。有限素数リストは 309 個で、2 から 45 までの試し割りと合成数の最小素因数の平方評価により範囲内の素数と一致することを証明した。有限算術部分はリストの畳み込みをカーネルで評価し、Finset の和と一致することを別に示す。コンパイラの評価結果は前提にしない。
+
+この結果、[MertensCertified](Erdos796/MertensCertified.lean) および [ImprovedProof](Erdos796/ImprovedProof.lean) に
+
+$$
+0.261<M<0.262,\qquad 1.89495<c<5.137
+$$
+
+を得た。Γ の上下界は変更していない。
+
+さらに、$n>0$ に対して $H_{2^n}$ から $n$ 倍した log 2 の有理数級数の $n$ 項と、$p\le n$、$k=2,\ldots,n+1$ の補正項を引く [MertensApprox](Erdos796/MertensApprox.lean) の有理数 $m_n$ は
+
+$$
+0\le m_n-M\le4/n
+$$
+
+を満たす。従って `secondOrderApprox t` は $1+m_{8t}+\operatorname{approx}(2t)$ を返し、$|\operatorname{secondOrderApprox}(t)-c|<1/t$ を満たす。ここには実数定数の入力も実数の演算もない。ただしこの指定は実用的な高精度評価の高速化を意味しない。特に Γ の有限最適化は依然として巨大である。

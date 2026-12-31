@@ -7,7 +7,7 @@
 | [GaussSecond](#gausssecond) | Binary quadratic forms | Quadratic reciprocity and its three supplementary laws | [Class group](GaussSecond/GaussSecond/Classical/Law.lean) · [Descent](GaussSecond/GaussSecond/Reciprocity.lean) · [Audit](GaussSecond/VERIFICATION.md) |
 | [Sigma4](#sigma4) | Multiplicative number theory | Non-injectivity of $\sigma_4$ on positive integers | [Proof](Sigma4/Sigma4.lean) · [Audit](Sigma4/VERIFICATION.md) |
 | [FLT](#flt) | Diophantine equations | Fermat’s Last Theorem for every $n\ge 3$ | [Proof](FLT/FLT.lean) · [Audit](FLT/VERIFICATION.md) |
-| [Erdos796](#erdos796) | Multiplicative combinatorics | Second-order asymptotic with $17/10<c<27/5$ | [Proof](Erdos796/Erdos796/ImprovedProof.lean) · [Audit](Erdos796/VERIFICATION.md) |
+| [Erdos796](#erdos796) | Multiplicative combinatorics | Second-order asymptotic with $189495/100000<c<5137/1000$ | [Proof](Erdos796/Erdos796/ImprovedProof.lean) · [Audit](Erdos796/VERIFICATION.md) |
 
 ## GaussSecond
 
@@ -61,7 +61,7 @@ $$
 g_3(n)=\frac{n\log\log n}{\log n}+(c+o(1))\frac{n}{\log n}.
 $$
 
-Rishikesh Gajjala's [formalization](https://github.com/rishigajjala/erdos-796-lean/blob/37f72e245ffec2bc31326d2388547f05ab02f13c/Erdos796/FullProof.lean) gives $c=1+M+\Gamma$, where $M$ is the Meissel–Mertens constant. This repository includes the arguments from all 75 modules of the original development. The [full target](Erdos796/Erdos796/FullProof.lean) proves the limit. The [improved target](Erdos796/Erdos796/ImprovedProof.lean) identifies its unique value by finite approximations to $\Gamma$ and bounds both $M$ and $\Gamma$.
+Rishikesh Gajjala's [formalization](https://github.com/rishigajjala/erdos-796-lean/blob/37f72e245ffec2bc31326d2388547f05ab02f13c/Erdos796/FullProof.lean) gives $c=1+M+\Gamma$, where $M$ is the Meissel–Mertens constant. This repository includes the arguments from all 75 modules of the original development. The [full target](Erdos796/Erdos796/FullProof.lean) proves the limit. The [improved target](Erdos796/Erdos796/ImprovedProof.lean) identifies its unique value by finite rational approximations to both $M$ and $\Gamma$. The theorem `secondOrderApprox_spec` bounds the error of the full rational approximation by $1/t$ for every positive integer $t$.
 
 ### The formal question
 
@@ -84,8 +84,9 @@ All declarations below are in the namespace `Erdos796`. The links open their pro
 | Result | Lean declaration |
 |---|---|
 | The normalized error converges to $1+M+\Gamma$, proving the existential statement. | [hasSecondOrderConstant, erdosProblem796](Erdos796/Erdos796/FullProof.lean) |
-| $7/100\le M<21/40$. | [seven_hundredths_le_mertensM](Erdos796/Erdos796/MertensLower.lean) · [mertensM_lt_twenty_one_fortieths](Erdos796/Erdos796/MertensSharper.lean) |
-| There is a unique second-order constant and $17/10<c<27/5$. The corresponding strict inequalities for $g_3(n)$ hold eventually. | [hasSecondOrderConstant_iff, erdosProblem796_improved, g3_eventually_between](Erdos796/Erdos796/ImprovedProof.lean) |
+| $261/1000<M<262/1000$. | [mertens_certified_bounds](Erdos796/Erdos796/MertensCertified.lean) |
+| There is a unique second-order constant and $189495/100000<c<5137/1000$. The corresponding strict inequalities for $g_3(n)$ hold eventually. | [hasSecondOrderConstant_iff, erdosProblem796_certified, g3_eventually_between_certified](Erdos796/Erdos796/ImprovedProof.lean) |
+| A computable rational approximation to the full $c$ has error below $1/t$ for each $t\ge1$. | [secondOrderApprox_spec](Erdos796/Erdos796/ImprovedProof.lean) |
 | Approximations to $c-1-M$ characterize the limit, with error below $1/t$ for each $t\ge1$. | [hasSecondOrderConstant_iff_approximations](Erdos796/Erdos796/ImprovedProof.lean) |
 | A finite check succeeds exactly when the prefix is compatible and the claimed rational score is correct. | [FiniteCertificate.verify_iff](Erdos796/Gamma796/Checker.lean) |
 | The five-parent certificate gives $283/700\le\Gamma$. | [lower25](Erdos796/Gamma796/Witness25.lean) |

@@ -6,7 +6,7 @@ How many integers can we choose from $\{1,\ldots,n\}$ if no product has more tha
 
 $$
 \boxed{g_3(n)=\frac{n\log\log n}{\log n}+(c+o(1))\frac n{\log n},
-\qquad \frac{17}{10}<c<\frac{27}{5}}
+\qquad \frac{189495}{100000}<c<\frac{5137}{1000}}
 $$
 
 The proof identifies the unique constant $c=1+M+\Gamma$. The first two terms come from primes and semiprimes. The third measures how much a compatible family of cofactors can add to this baseline.
@@ -34,7 +34,7 @@ The first two targets share definitions and [one proof of the exact canonical ta
 3. [The prime number theorem](Erdos796/PrimeNumberTheoremProof.lean) gives the contribution $1$. [The semiprime estimate](Erdos796/SemiprimeAsymptoticProof.lean) gives $M$, where $M=\lim_{x\to\infty}(\sum_{p\le x}1/p-\log\log x)$. Controlling accumulated errors requires a quantitative estimate for $\theta(x)-x$. The [local proof](PrimeNumberTheoremAnd/MediumPNT.lean) supplies a rate for $\psi$, and Mathlib bounds the difference $\psi-\theta$.
 4. [FullProof](Erdos796/FullProof.lean) assembles these results with no unproved inputs. [ImprovedProof](Erdos796/ImprovedProof.lean) uses uniqueness of the limit to transfer the new estimates to every possible second-order constant.
 
-The [lower estimate for $M$](Erdos796/MertensLower.lean) compares an Euler product through $m^3$ with the harmonic sum through $m^6$. The [upper estimate](Erdos796/MertensSharper.lean) uses the cutoff at 100 and counts the contributions of proper prime powers. Together they give $7/100\le M<21/40$. The corresponding estimate for the cofactor term is
+The [lower estimate for $M$](Erdos796/MertensLower.lean) compares an Euler product through $m^3$ with the harmonic sum through $m^6$. The [upper estimate](Erdos796/MertensSharper.lean) uses the cutoff at 100 and counts the contributions of proper prime powers. Together they give $7/100\le M<21/40$. The [certified series](Erdos796/MertensCertified.lean) strengthens this to $261/1000<M<262/1000$ and gives a [rational approximation](Erdos796/MertensApprox.lean) with error at most $4/n$. In combination with the cofactor approximation, `secondOrderApprox_spec` gives a rational value within $1/t$ of the full constant for every positive integer $t$. The corresponding estimate for the cofactor term is
 
 $$
 \boxed{\frac{99669818685162109}{157219998774599250}<\Gamma<\frac{31}{8}}
@@ -85,7 +85,7 @@ $$
 0<c-\left(1+M+L_{(12t)^6+1}\right)<1/t.
 $$
 
-This bounds the error in the constant relative to $1+M$. The theorem `g3_eventually_between` bounds $g_3(n)$ between the two curves obtained by substituting $17/10$ and $27/5$ for $c$. It gives no explicit threshold in $n$.
+This bounds the error in the constant relative to $1+M$. The theorem `g3_eventually_between_certified` bounds $g_3(n)$ between the two curves obtained by substituting $189495/100000$ and $5137/1000$ for $c$. It gives no explicit threshold in $n$.
 
 ## Sources and verification
 

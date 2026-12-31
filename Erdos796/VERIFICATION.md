@@ -8,13 +8,35 @@ The [workflow](../.github/workflows/erdos796.yml) uses a separate fresh runner f
 |---|---|---:|
 | `Gamma796` | [Audit.lean](Audit.lean) | 34 |
 | `Erdos796.FullProof` | [AuditFull.lean](AuditFull.lean) | 17 |
-| `Erdos796.ImprovedProof` | [AuditImproved.lean](AuditImproved.lean) | 10 |
+| `Erdos796.ImprovedProof` | [AuditImproved.lean](AuditImproved.lean) | 27 |
 
 The [axiom checker](scripts/check_axioms.py) and [replay script](scripts/replay.py) read the same `#print axioms` lines. Both reject an empty list or duplicate names. Lean 4.37.1 produces version 4 `.olean` files. The bundled `con-leche` reads version 2 directly, so the replay uses the same toolchain’s [leanexport](https://github.com/leanprover/lean4/blob/v4.37.1/src/LeanExport.lean) to write a temporary NDJSON file. The command `leanexport TARGET -- NAME ...` exports the selected theorems together with their transitive dependencies, including those outside the project.
 
 The script checks that every requested name appears as a theorem with a proof in that file. It then runs `con-leche --verified` on the complete, unmodified export and deletes the temporary file. A failed export, missing root or checker error fails the job. Counts can overlap between jobs. The import graph check separately measures local module coverage.
 
 For a local run, follow the [target commands](README.md#choose-a-build). CI separates the build and audit from the replay with `bash audit.sh TARGET` followed by `bash audit.sh --only-replay TARGET` on the same runner. Use `bash audit.sh --replay TARGET` to run both together. The Γ job also checks the finite data, and the improved proof job checks the default build.
+
+## Certified Mertens approximation (31 December 2026 JST)
+
+The complete local `bash audit.sh --replay` run on the pinned Lean 4.37.1
+and Mathlib revisions succeeded for all three targets. The source-policy
+check covered 115 Lean files, 111 in the combined target.
+
+| Target | Lake jobs | Axiom reports | con-leche verified declarations |
+|---|---:|---:|---:|
+| Gamma796 | 7,364 | 34 | 43,791 |
+| Erdos796.FullProof | 8,387 | 17 | 75,577 |
+| Erdos796.ImprovedProof | 8,448 | 27 | 76,835 |
+
+The exact prime list (309 entries through 2048) and five integer
+certificate theorems in `MertensNumericalCertificate` depend on no
+axioms. Every other audited root uses at most the three usual axioms
+`propext`, `Classical.choice`, `Quot.sound`. The mathematical identity,
+prime-power series, error bound, certified interval and full rational
+approximation are all among the verified roots; no compiler-generated
+axiom is used. As an independent arithmetic cross-check, exact Python
+integers reproduced all four scaled sums and the prime count. The
+Lean proof establishes the strict bounds independently of Python.
 
 ## Earlier build and axiom audit
 
