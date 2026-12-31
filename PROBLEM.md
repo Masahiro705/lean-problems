@@ -4,10 +4,30 @@
 
 | ID | Area | Current result | Evidence |
 |---|---|---|---|
+| [26Jyoyakesshyo](#26jyoyakesshyo) | Olympiad mathematics | Six final-round solutions | [Statements and proofs](26Jyoyakesshyo/README.md) · [Audit](26Jyoyakesshyo/Audit.lean) |
 | [GaussSecond](#gausssecond) | Binary quadratic forms | Quadratic reciprocity and its three supplementary laws | [Class group](GaussSecond/GaussSecond/Classical/Law.lean) · [Descent](GaussSecond/GaussSecond/Reciprocity.lean) · [Audit](GaussSecond/VERIFICATION.md) |
 | [Sigma4](#sigma4) | Multiplicative number theory | Non-injectivity of $\sigma_4$ on positive integers | [Proof](Sigma4/Sigma4.lean) · [Audit](Sigma4/VERIFICATION.md) |
 | [FLT](#flt) | Diophantine equations | Fermat’s Last Theorem for every $n\ge 3$ | [Proof](FLT/FLT.lean) · [Audit](FLT/VERIFICATION.md) |
 | [Erdos796](#erdos796) | Multiplicative combinatorics | Second-order asymptotic with $189495/100000<c<5137/1000$ | [Proof](Erdos796/Erdos796/ImprovedProof.lean) · [Audit](Erdos796/VERIFICATION.md) |
+
+## 26Jyoyakesshyo
+
+**2026 Joya finals · Six problems**
+
+[Source post by @1468_math](https://x.com/1468_math/status/2138575897838121407) · [Statements and solutions in Japanese](26Jyoyakesshyo/README.md) · [Diagram](26Jyoyakesshyo/Problem3.svg) · [Audit](26Jyoyakesshyo/Audit.lean)
+
+The statements use the six supplied Japanese questions in order. The public declarations are `Jyoya.Problem1.solution` through `Jyoya.Problem6.solution`.
+
+1. [Divisors](26Jyoyakesshyo/Jyoya/Problem1.lean) characterize the positive products of consecutive integers.
+2. [Cyclic intervals](26Jyoyakesshyo/Jyoya/Problem2.lean) require exactly $n-\gcd(n,k)$ simultaneous intersection/union moves for $1\le k<n$.
+3. [Incenter geometry](26Jyoyakesshyo/Jyoya/Problem3.lean) gives $\angle AHD=\angle AID$ for the stated intersections and projection.
+4. [The functional equation](26Jyoyakesshyo/Jyoya/Problem4.lean) has exactly the reciprocal function on the positive reals.
+5. [The prime pair](26Jyoyakesshyo/Jyoya/Problem5.lean) is uniquely $(17,3)$.
+6. [The polynomial identity](26Jyoyakesshyo/Jyoya/Problem6.lean) has $2^n$ distinct degree-$n$ solutions for $n>0$. The aggregate sum of squared roots, with multiplicity, is $(4n+1)2^{n-1}$.
+
+[Lean 4.33.1 and the dependency lock](26Jyoyakesshyo/lake-manifest.json) · [Build and replay](.github/workflows/26jyoyakesshyo.yml) · [History](history.md)
+
+---
 
 ## GaussSecond
 

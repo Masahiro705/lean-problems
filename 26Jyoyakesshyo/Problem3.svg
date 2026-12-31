@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 660" width="1100" height="660" role="img" aria-labelledby="title desc">
+<title id="title">第3問　内心と垂線の足</title>
+<desc id="desc">三角形 ABC の内心 I と接点 D。直線 AD と AI が外接円に再び交わる点を X と M とし、直線 MX と BC の交点を Y とする。A から IY へ下ろした垂線の足を H とし、角 AHD と角 AID を橙色で示す。</desc>
+<rect width="1100" height="660" fill="white"/>
+<g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="773.830" cy="323.510" r="282.540" fill="none" stroke="#8CA4C2" stroke-width="2"/>
+<circle cx="671.000" cy="397.000" r="113" fill="none" stroke="#83BBB0" stroke-width="2"/>
+<path d="M50.742 510.000 L561.579 510.000" stroke="#162E4C" stroke-width="1.8" stroke-dasharray="8 6"/>
+<path d="M550.024 151.059 L561.579 510.000 L986.081 510.000 L550.024 151.059" stroke="#162E4C" stroke-width="3.2" />
+<path d="M550.024 151.059 L700.070 596.252" stroke="#46679B" stroke-width="2.1" />
+<path d="M550.024 151.059 L773.830 606.050" stroke="#46679B" stroke-width="2.1" />
+<path d="M50.742 510.000 L773.830 606.050" stroke="#46679B" stroke-width="2.1" />
+<path d="M50.742 510.000 L671.000 397.000" stroke="#04746F" stroke-width="2.4" />
+<path d="M550.024 151.059 L597.277 410.431" stroke="#04746F" stroke-width="2.4" />
+<path d="M671.000 397.000 L671.000 510.000" stroke="#04746F" stroke-width="2.4" />
+<path d="M597.277 410.431 L671.000 510.000" stroke="#C84E19" stroke-width="1.9" stroke-dasharray="5 5"/>
+<path d="M671.000 494.000 L687.000 494.000 L687.000 510.000" stroke="#04746F" stroke-width="1.8"/>
+<path d="M594.409 394.690 L578.668 397.558 L581.536 413.299" stroke="#04746F" stroke-width="1.8"/>
+<path d="M592.617 384.852 A26 26 0 0 1 612.748 431.327" stroke="#C84E19" stroke-width="3.6"/>
+<path d="M659.524 373.670 A26 26 0 0 0 671.000 423.000" stroke="#C84E19" stroke-width="3.6"/>
+</g>
+<g font-family="Times New Roman, Liberation Serif, serif" font-size="28" font-style="italic" fill="#162E4C">
+<circle cx="550.024" cy="151.059" r="4.8" fill="#162E4C" stroke="white" stroke-width="1.3"/>
+<text x="532.0" y="136.1">A</text>
+<circle cx="561.579" cy="510.000" r="4.8" fill="#162E4C" stroke="white" stroke-width="1.3"/>
+<text x="541.6" y="542.0">B</text>
+<circle cx="986.081" cy="510.000" r="4.8" fill="#162E4C" stroke="white" stroke-width="1.3"/>
+<text x="1002.1" y="525.0">C</text>
+<circle cx="671.000" cy="510.000" r="4.8" fill="#162E4C" stroke="white" stroke-width="1.3"/>
+<text x="650.0" y="544.0">D</text>
+<circle cx="597.277" cy="410.431" r="4.8" fill="#162E4C" stroke="white" stroke-width="1.3"/>
+<text x="565.3" y="442.4">H</text>
+<circle cx="671.000" cy="397.000" r="4.8" fill="#162E4C" stroke="white" stroke-width="1.3"/>
+<text x="683.0" y="396.0">I</text>
+<circle cx="773.830" cy="606.050" r="4.8" fill="#162E4C" stroke="white" stroke-width="1.3"/>
+<text x="776.8" y="639.0">M</text>
+<circle cx="700.070" cy="596.252" r="4.8" fill="#162E4C" stroke="white" stroke-width="1.3"/>
+<text x="677.1" y="630.3">X</text>
+<circle cx="50.742" cy="510.000" r="4.8" fill="#162E4C" stroke="white" stroke-width="1.3"/>
+<text x="37.7" y="496.0">Y</text>
+</g>
+</svg>

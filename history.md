@@ -6,6 +6,10 @@ Dates use Japan Standard Time. Each entry links to the version it describes. Cor
 
 ## December 31, 2026
 
+### [26Jyoyakesshyo](PROBLEM.md#26jyoyakesshyo) · Six final-round problems
+
+Added the [six proofs](26Jyoyakesshyo/Jyoya.lean), [Japanese statements and diagram](26Jyoyakesshyo/README.md) and [dedicated verification workflow](.github/workflows/26jyoyakesshyo.yml). The [source post](https://x.com/1468_math/status/2138575897838121407) is linked from both READMEs.
+
 ### [Erdos796](PROBLEM.md#erdos796) · A certified rational approximation of the full constant
 
 The [Mertens identity](Erdos796/Erdos796/MertensIdentity.lean) identifies the Meissel–Mertens constant with a convergent Euler-factor correction to Euler's constant. [Kernel-checked rational bounds](Erdos796/Erdos796/MertensCertified.lean) give $0.261<M<0.262$, strengthening the full interval to $1.89495<c<5.137$ without changing the cofactor bounds. [The approximation theorem](Erdos796/Erdos796/ImprovedProof.lean) computes a rational number within $1/t$ of the full constant for each positive integer $t$.

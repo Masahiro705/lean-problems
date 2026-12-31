@@ -6,6 +6,14 @@ This collection follows mathematical problems through successive proofs, computa
 
 ## December 31, 2026
 
+### [2026 Joya finals · Six problems](26Jyoyakesshyo/)
+
+[![26Jyoyakesshyo](https://github.com/Masahiro705/lean-problems/actions/workflows/26jyoyakesshyo.yml/badge.svg?branch=main)](https://github.com/Masahiro705/lean-problems/actions/workflows/26jyoyakesshyo.yml)
+
+[Source post by @1468_math](https://x.com/1468_math/status/2138575897838121407) · [Japanese statements, answers and diagram](26Jyoyakesshyo/README.md) · [Lean statements](26Jyoyakesshyo/Audit.lean) · [Catalogue](PROBLEM.md#26jyoyakesshyo)
+
+The six proofs include a sharp bound of $n-\gcd(n,k)$ operations for cyclic intervals, an incenter angle identity in a Euclidean plane and a sum over all $2^n$ degree-$n$ polynomial solutions.
+
 ### [Quadratic reciprocity · Gauss’s second proof](GaussSecond/)
 
 [![GaussSecond](https://github.com/Masahiro705/lean-problems/actions/workflows/gauss-second.yml/badge.svg?branch=main)](https://github.com/Masahiro705/lean-problems/actions/workflows/gauss-second.yml)
@@ -59,6 +67,16 @@ Every finite certificate for $\Gamma$ can be improved, yet an infinite compatibl
 ## Reproduce the results
 
 Each problem has its own GitHub Actions workflow and a badge showing its most recent result on `main`. Click a badge to inspect the runs. The [entry guide](PROBLEM.md#recording-an-entry) explains how to add a problem.
+
+### 2026 Joya finals
+
+Run the [local checks](26Jyoyakesshyo/README.md) from the repository root. Use `bash audit.sh all` with the [pinned Linux checker](.github/workflows/26jyoyakesshyo.yml) for independent replay.
+
+```sh
+cd 26Jyoyakesshyo
+lake exe cache get $(awk '/^import Mathlib\./ {print $2}' Jyoya/*.lean | sort -u)
+bash audit.sh local
+```
 
 ### Quadratic reciprocity
 
