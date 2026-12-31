@@ -16,11 +16,11 @@
 
 [Source post by @1468_math](https://x.com/1468_math/status/2138575897838121407) · [Statements and solutions in Japanese](26Jyoyakesshyo/README.md) · [Diagram](26Jyoyakesshyo/Problem3.svg) · [Audit](26Jyoyakesshyo/Audit.lean)
 
-The statements use the six supplied Japanese questions in order. The public declarations are `Jyoya.Problem1.solution` through `Jyoya.Problem6.solution`.
+The statements use the six supplied Japanese questions in order. The final statements are `Jyoya.Problem3.full` and `Jyoya.ProblemN.solution` for $N=1,2,4,5,6$. The [semantic checks](26Jyoyakesshyo/Jyoya/Semantics/) are included in the same library and independent replay.
 
 1. [Divisors](26Jyoyakesshyo/Jyoya/Problem1.lean) characterize the positive products of consecutive integers.
 2. [Cyclic intervals](26Jyoyakesshyo/Jyoya/Problem2.lean) require exactly $n-\gcd(n,k)$ simultaneous intersection/union moves for $1\le k<n$.
-3. [Incenter geometry](26Jyoyakesshyo/Jyoya/Problem3.lean) gives $\angle AHD=\angle AID$ for the stated intersections and projection.
+3. [Incenter geometry](26Jyoyakesshyo/Jyoya/Problem3.lean) proves existence and uniqueness of the entire construction, the order $Y,B,D,C$ and $\pi/2<\angle AHD=\angle AID<\pi$ from noncollinearity and $AB<AC$.
 4. [The functional equation](26Jyoyakesshyo/Jyoya/Problem4.lean) has exactly the reciprocal function on the positive reals.
 5. [The prime pair](26Jyoyakesshyo/Jyoya/Problem5.lean) is uniquely $(17,3)$.
 6. [The polynomial identity](26Jyoyakesshyo/Jyoya/Problem6.lean) has $2^n$ distinct degree-$n$ solutions for $n>0$. The aggregate sum of squared roots, with multiplicity, is $(4n+1)2^{n-1}$.

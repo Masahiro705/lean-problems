@@ -12,7 +12,9 @@ This collection follows mathematical problems through successive proofs, computa
 
 [Source post by @1468_math](https://x.com/1468_math/status/2138575897838121407) · [Japanese statements, answers and diagram](26Jyoyakesshyo/README.md) · [Lean statements](26Jyoyakesshyo/Audit.lean) · [Catalogue](PROBLEM.md#26jyoyakesshyo)
 
-The six proofs include a sharp bound of $n-\gcd(n,k)$ operations for cyclic intervals, an incenter angle identity in a Euclidean plane and a sum over all $2^n$ degree-$n$ polynomial solutions.
+The six proofs include a sharp bound of $n-\gcd(n,k)$ operations for cyclic intervals, a unique geometric construction and angle identity in a Euclidean plane and a sum over all $2^n$ degree-$n$ polynomial solutions.
+
+[`Jyoya.Problem3.full`](26Jyoyakesshyo/Jyoya/Problem3.lean) starts from noncollinear vertices with $AB<AC$. The [additional proofs](26Jyoyakesshyo/Jyoya/Semantics/) check the alternate formulations of the other five problems and instantiate the geometry on the real plane.
 
 ### [Quadratic reciprocity · Gauss’s second proof](GaussSecond/)
 
@@ -74,7 +76,7 @@ Run the [local checks](26Jyoyakesshyo/README.md) from the repository root. Use `
 
 ```sh
 cd 26Jyoyakesshyo
-lake exe cache get $(awk '/^import Mathlib\./ {print $2}' Jyoya/*.lean | sort -u)
+lake exe cache get $(find Jyoya -name '*.lean' -exec awk '/^import Mathlib\./ {print $2}' {} + | sort -u)
 bash audit.sh local
 ```
 

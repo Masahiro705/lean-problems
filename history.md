@@ -8,6 +8,8 @@ Dates use Japan Standard Time. Each entry links to the version it describes. Cor
 
 ### [26Jyoyakesshyo](PROBLEM.md#26jyoyakesshyo) · Six final-round problems
 
+Promoted [`Jyoya.Problem3.full`](26Jyoyakesshyo/Jyoya/Problem3.lean) to the final theorem. It constructs both circles and all six points uniquely. The [original conditional theorem](https://github.com/Masahiro705/lean-problems/blob/f6de1a8d1adfcfa30219ea4ba8d163e6c9d05d71/26Jyoyakesshyo/Jyoya/Problem3.lean) remains available as `Jyoya.Problem3.solution`. Integrated [the other equivalences and examples](26Jyoyakesshyo/Jyoya/Semantics/) and expanded the [audit](26Jyoyakesshyo/Audit.lean) and independent replay to all public theorems.
+
 Added the [six proofs](26Jyoyakesshyo/Jyoya.lean), [Japanese statements and diagram](26Jyoyakesshyo/README.md) and [dedicated verification workflow](.github/workflows/26jyoyakesshyo.yml). The [source post](https://x.com/1468_math/status/2138575897838121407) is linked from both READMEs.
 
 ### [Erdos796](PROBLEM.md#erdos796) · A certified rational approximation of the full constant

@@ -149,6 +149,21 @@ theorem length_sq (u : Point) : length u ^ 2 = u.1 ^ 2 + u.2 ^ 2 := by
   rw [Real.sq_sqrt (add_nonneg (mul_self_nonneg _) (mul_self_nonneg _))]
   ring
 
+/-- Common metric consequences of the two bisectors and the strict side inequality. -/
+theorem coordinate_data {b c t h r : ℝ}
+    (hb : 0 < b) (hc : 0 < c) (hh : h ≠ 0) (hr : 0 < r)
+    (hlt : length ((t,h) - (-b,0) : Point) < length ((t,h) - (c,0) : Point))
+    (hB : b*(t+b)+r*h = b*length ((t,h) - (-b,0) : Point))
+    (hC : c*(c-t)+r*h = c*length ((t,h) - (c,0) : Point)) :
+    0 < h ∧ 2*r < h ∧ t < 0 ∧
+      (h-2*r)*(b-c) = 2*r*t ∧ (h-2*r)*(b*c) = h*r^2 := by
+  let p := length ((t,h) - (-b,0) : Point)
+  let q := length ((t,h) - (c,0) : Point)
+  have hp2 : p^2 = (t+b)^2+h^2 := by simp [p, length_sq]
+  have hq2 : q^2 = (t-c)^2+h^2 := by simp [q, length_sq]
+  exact incenter_data (p := p) (q := q) hb hc hh hr
+    (Real.sqrt_nonneg _) hlt hp2 hq2 hB hC
+
 /-- With D at the origin and BC horizontal, the hypotheses are exactly
 the side inequality, incenter dot products, circle, secants and orthogonal foot.
 The circle is written as x²+y²+(b-c)x+dy=bc, so it already contains B,C. -/
@@ -163,18 +178,7 @@ theorem coordinate_solution {b c t h r d y : ℝ} {X M H : Point}
     (hY : onLine M X (y,0)) (hH : onLine (0,r) (y,0) H)
     (hfoot : dot ((t,h) - H) ((y,0) - (0,r)) = 0) :
     angle (t,h) H (0,0) = angle (t,h) (0,r) (0,0) := by
-  let p := length ((t,h) - (-b,0) : Point)
-  let q := length ((t,h) - (c,0) : Point)
-  have hp2 : p^2 = (t+b)^2+h^2 := by
-    unfold p
-    rw [length_sq]
-    simp
-  have hq2 : q^2 = (t-c)^2+h^2 := by
-    unfold q
-    rw [length_sq]
-    simp
-  obtain ⟨hh',hr',ht,he,hf⟩ := incenter_data (p := p) (q := q) hb hc hh hr (Real.sqrt_nonneg _)
-    hlt hp2 hq2 hB hC
+  obtain ⟨hh',hr',ht,he,hf⟩ := coordinate_data hb hc hh hr hlt hB hC
   obtain ⟨α, rfl⟩ := hx'
   obtain ⟨β, rfl⟩ := hm'
   have hα : α ≠ 1 := by intro e; apply hx0; simp [e]

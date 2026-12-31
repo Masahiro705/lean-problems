@@ -3,9 +3,14 @@ set -euo pipefail
 cd "$(dirname "$0")"
 out=.lake/jyoya-audit
 mkdir -p "$out"
+awk '$1=="#print" && $2=="axioms" {print $3}' Audit.lean > "$out/roots.txt"
 names=()
-while read -r name; do names+=("$name"); done < <(awk '/^#print axioms / {print $3}' Audit.lean)
-[[ ${#names[@]} == 6 ]]
+while read -r name; do names+=("$name"); done < "$out/roots.txt"
+finals=(Jyoya.Problem1.solution Jyoya.Problem2.solution Jyoya.Problem3.full
+        Jyoya.Problem4.solution Jyoya.Problem5.solution Jyoya.Problem6.solution)
+[[ "${names[*]:0:6}" == "${finals[*]}" ]] ||
+  { echo 'Expected all six final theorems first in Audit.lean' >&2; exit 1; }
+echo "Auditing ${#names[@]} theorem roots"
 
 axioms() {
   lake env lean --trust=0 -DautoImplicit=false Audit.lean | tee "$out/axioms.log"
@@ -25,7 +30,8 @@ PY
 graph() {
   lake env lean --run scripts/Reachability.lean "${names[@]}" > "$out/reachable.tsv" ||
     { tail -25 "$out/reachable.tsv" >&2; exit 1; }
-  awk -F '\t' '$1=="decl"{n++} $1=="axiom"{print} END{print n, "reachable declarations"}' "$out/reachable.tsv"
+  awk -F '\t' '$1=="decl"{n++} $1=="axiom" || $1=="independent" || $1=="uses"{print}
+    END{print n, "reachable declarations"}' "$out/reachable.tsv"
 }
 
 replay() {
@@ -35,6 +41,7 @@ replay() {
   lake env bash -c 'exec "$1" --verified --jobs="${CHECK_JOBS:-2}" --progress=20% \
     --olean --search-path="$LEAN_PATH" "${@:2}" Jyoya' _ "$checker" \
     "${names[@]/#/--constant=}" 2>&1 | tee "$out/replay.log"
+  grep -Fq "emitting records from ${#names[@]} constants" "$out/replay.log"
   grep -Eq 'accepted [1-9][0-9]* declarations \(--verified\)' "$out/replay.log"
 }
 

@@ -46,36 +46,62 @@ theorem xy_angle (A B C : P) :
   rw [angle, xy_inner, xy_dist, xy_dist, dist_eq_norm_vsub V, dist_eq_norm_vsub V,
     EuclideanGeometry.angle, InnerProductGeometry.angle]
 
-theorem xy_line {A B X : P} (h : X ∈ line[ℝ, A, B]) :
-    onLine (xy e D A) (xy e D B) (xy e D X) := by
-  obtain ⟨k, rfl⟩ := mem_affineSpan_pair_iff_exists_lineMap_eq.mp h
-  refine ⟨k, ?_⟩
+private theorem xy_lineMap (A B : P) (k : ℝ) :
+    xy e D (AffineMap.lineMap A B k) = xy e D A + k • (xy e D B - xy e D A) := by
   rw [AffineMap.lineMap_apply, add_comm]
   ext <;> simp only [xy, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd,
     Prod.fst_sub, Prod.snd_sub, smul_eq_mul, vadd_vsub_assoc, inner_add_right,
     real_inner_smul_right, ← inner_sub_right, vsub_sub_vsub_cancel_right]
 
+theorem xy_line {A B X : P} (h : X ∈ line[ℝ, A, B]) :
+    onLine (xy e D A) (xy e D B) (xy e D X) := by
+  obtain ⟨k, rfl⟩ := mem_affineSpan_pair_iff_exists_lineMap_eq.mp h
+  exact ⟨k, xy_lineMap e D A B k⟩
+
+namespace Audit
+
+theorem line_iff {U W Z : P} :
+    Z ∈ line[ℝ,U,W] ↔ onLine (xy e D U) (xy e D W) (xy e D Z) := by
+  refine ⟨xy_line e D, ?_⟩
+  rintro ⟨k,hk⟩
+  refine mem_affineSpan_pair_iff_exists_lineMap_eq.mpr ⟨k, xy_injective e D ?_⟩
+  rw [hk, xy_lineMap]
+
+theorem circle_iff {B C : P} {b c : ℝ} (hb : 0 < b) (hc : 0 < c)
+    (hB : xy e D B = (-b,0)) (hC : xy e D C = (c,0)) {S : Sphere P}
+    (hBS : B ∈ S) (hCS : C ∈ S) :
+    ∃ d, ∀ Z : P, Z ∈ S ↔ onCircle b c d (xy e D Z) := by
+  let u := (xy e D S.center).1
+  let v := (xy e D S.center).2
+  have hn : 0 ≤ S.radius := (mem_sphere.mp hBS) ▸ dist_nonneg
+  have hdist (Z : P) :
+      ((xy e D Z).1-u)^2 + ((xy e D Z).2-v)^2 = (dist Z S.center)^2 := by
+    rw [← xy_dist e D, length_sq]
+    rfl
+  have h₁ := hdist B
+  have h₂ := hdist C
+  rw [hB, mem_sphere.mp hBS] at h₁
+  rw [hC, mem_sphere.mp hCS] at h₂
+  have hu : 2*u = c-b := by
+    apply mul_left_cancel₀ (show b+c ≠ 0 by positivity)
+    linear_combination h₁ - h₂
+  refine ⟨-2*v, fun Z ↦ ?_⟩
+  rw [mem_sphere, ← sq_eq_sq₀ dist_nonneg hn, ← hdist]
+  unfold onCircle
+  constructor
+  · intro hz
+    linear_combination hz - h₁ + ((xy e D Z).1+b)*hu
+  · intro hz
+    linear_combination hz + h₁ - ((xy e D Z).1+b)*hu
+
+end Audit
+
 theorem xy_circle {B C : P} {b c : ℝ} (hb : 0 < b) (hc : 0 < c)
     (hB : xy e D B = (-b,0)) (hC : xy e D C = (c,0)) {S : Sphere P}
     (hBS : B ∈ S) (hCS : C ∈ S) :
     ∃ d, ∀ Z ∈ S, onCircle b c d (xy e D Z) := by
-  let u := (xy e D S.center).1
-  let v := (xy e D S.center).2
-  have hdist (Z : P) (hz : Z ∈ S) :
-      ((xy e D Z).1-u)^2 + ((xy e D Z).2-v)^2 = S.radius^2 := by
-    have hl := xy_inner e D Z S.center Z S.center
-    rw [real_inner_self_eq_norm_sq, ← dist_eq_norm_vsub, mem_sphere.mp hz] at hl
-    simpa only [dot, Prod.fst_sub, Prod.snd_sub, ← sq] using hl
-  have h₁ := hdist B hBS
-  have h₂ := hdist C hCS
-  rw [hB] at h₁
-  rw [hC] at h₂
-  have hu : 2*u = c-b := by
-    apply mul_left_cancel₀ (show b+c ≠ 0 by positivity)
-    linear_combination h₁ - h₂
-  refine ⟨-2*v, fun Z hz ↦ ?_⟩
-  unfold onCircle
-  linear_combination hdist Z hz - h₁ + ((xy e D Z).1+b)*hu
+  obtain ⟨d, hd⟩ := Audit.circle_iff e D hb hc hB hC hBS hCS
+  exact ⟨d, fun Z hz => (hd Z).mp hz⟩
 
 theorem inner_cos (A B C : P) :
     ⟪A -ᵥ B, C -ᵥ B⟫ = Real.cos (∠ A B C) * (dist A B * dist C B) := by

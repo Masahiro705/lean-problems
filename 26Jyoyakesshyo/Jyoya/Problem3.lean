@@ -1,139 +1,136 @@
-import Jyoya.ThreeFrame
+import Jyoya.ThreeGeometry
+import Jyoya.ThreeCenters
 
 /-!
 # 3. The angle at the foot of the perpendicular
 
-The public theorem is stated in any Euclidean affine plane. Its triangle,
-incenter, contact point, circumcircle, lines, orthogonal projection and
-angles are Mathlib objects. ThreeFrame chooses coordinates based at D,
-and ThreeCore contains the algebra of the two secants.
+`Jyoya.Problem3.full` assumes only noncollinearity and AB < AC in a Euclidean plane.
+`Given` specifies the two circles and six points without assuming uniqueness,
+the position of Y on the line BC, or the target equality.
 -/
-
 noncomputable section
-namespace Jyoya.Problem3
-
-open EuclideanGeometry Affine
+namespace Jyoya.Problem3.Audit
+open EuclideanGeometry Affine Real
 open scoped RealInnerProductSpace
-
 variable {V P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-  [MetricSpace P] [NormedAddTorsor V P]
+    [MetricSpace P] [NormedAddTorsor V P]
 
-private theorem bisect (T : Triangle ℝ P) {i j k : Fin 3}
-    (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) :
-    ∠ T.incenter (T.points i) (T.points k) = ∠ T.incenter (T.points i) (T.touchpoint ∅ k) := by
-  rw [← (T.sbtw_touchpoint_empty hij hik hjk).angle_eq_right T.incenter]
-  apply Affine.Simplex.angle_incenter_touchpoint_eq
-  · apply mem_affineSpan
-    rw [T.range_faceOpposite_points]
-    exact ⟨i, hij, rfl⟩
-  · apply mem_affineSpan
-    rw [T.range_faceOpposite_points]
-    exact ⟨i, hik, rfl⟩
+structure Drawing (P : Type*) [MetricSpace P] where
+  inc : Sphere P
+  circ : Sphere P
+  I : P
+  D : P
+  X : P
+  M : P
+  Y : P
+  H : P
 
-private theorem contact_dot {B I A D : P} (hb : 0 < dist B D)
-    (hp : ⟪B -ᵥ D, I -ᵥ D⟫ = 0)
-    (he : ∠ I B A = ∠ I B D) :
-    ⟪I -ᵥ B, A -ᵥ B⟫ = dist B D * dist A B := by
-  have h₁ : ⟪I -ᵥ B, D -ᵥ B⟫ = dist B D ^ 2 := by
-    rw [← vsub_sub_vsub_cancel_right I B D, ← neg_vsub_eq_vsub_rev B D, inner_neg_right,
-      inner_sub_left, real_inner_comm (B -ᵥ D), hp, real_inner_self_eq_norm_sq, dist_eq_norm_vsub V]
-    ring
-  rw [inner_cos, dist_comm D B] at h₁
-  rw [inner_cos, he]
-  apply mul_left_cancel₀ hb.ne'
-  linear_combination dist A B * h₁
+/-- Only the construction data as given, with line and circle incidence.
+All three sides of the triangle are indexed by their opposite vertices. -/
+def Given (T : Triangle ℝ P) (d : Drawing P) : Prop :=
+  (d.inc.center ∈ T.interior ∧ ∀ i, d.inc.IsTangent (sideLine T i)) ∧
+  (∀ i, T.points i ∈ d.circ) ∧ d.I = d.inc.center ∧
+  (d.D ∈ d.inc ∧ Wbtw ℝ (T.points 1) d.D (T.points 2)) ∧
+  (d.X ∈ d.circ ∧ d.X ∈ line[ℝ,T.points 0,d.D] ∧ d.X ≠ T.points 0) ∧
+  (d.M ∈ d.circ ∧ d.M ∈ line[ℝ,T.points 0,d.I] ∧ d.M ≠ T.points 0) ∧
+  (d.Y ∈ line[ℝ,d.M,d.X] ∧ d.Y ∈ line[ℝ,T.points 1,T.points 2]) ∧
+  (d.H ∈ line[ℝ,d.I,d.Y] ∧ ⟪T.points 0 -ᵥ d.H, d.Y -ᵥ d.I⟫ = 0)
+
+def Canonical (T : Triangle ℝ P) (d : Drawing P) : Prop :=
+  d.inc = T.insphere ∧ d.circ = T.circumsphere ∧ d.I = T.incenter ∧
+  d.D = T.touchpoint ∅ 0 ∧ Second T (T.touchpoint ∅ 0) d.X ∧
+  Second T T.incenter d.M ∧ Cross T d.X d.M d.Y ∧ Foot T d.Y d.H
 
 variable [Fact (Module.finrank ℝ V = 2)]
 
-private theorem radius_iff (T : Triangle ℝ P) (Z : P) :
-    ⟪Z -ᵥ T.touchpoint ∅ 0, T.incenter -ᵥ T.touchpoint ∅ 0⟫ = 0 ↔
-    Z ∈ line[ℝ, T.points 1, T.points 2] := by
-  rw [T.affineSpan_pair_eq_orthRadius_insphere (i₁ := 0) (by decide) (by decide) (by decide),
-    Sphere.mem_orthRadius_iff_inner_left, T.insphere_center, ← neg_vsub_eq_vsub_rev T.incenter,
-    inner_neg_right, neg_eq_zero]
+theorem normalize (T : Triangle ℝ P) (d : Drawing P) : Given T d ↔ Canonical T d := by
+  unfold Given Canonical
+  rw [incircle_iff T, circumcircle_iff T]
+  refine and_congr_right fun hi => and_congr_right fun ho => ?_
+  rw [hi, ho, T.insphere_center, (contact T).2]
+  refine and_congr_right fun hI => and_congr_right fun hD => ?_
+  rw [hI, hD]
+  rfl
 
-private theorem vertex_off (T : Triangle ℝ P) :
-    T.points 0 ∉ line[ℝ, T.points 1, T.points 2] := by
-  have h := T.points_notMem_affineSpan_faceOpposite 0
-  rw [T.affineSpan_faceOpposite_eq_orthRadius_insphere] at h
-  rw [T.affineSpan_pair_eq_orthRadius_insphere (i₁ := 0) (by decide) (by decide) (by decide)]
-  exact h
+/-- Uniqueness is for the construction predicate alone, independently of the desired result. -/
+theorem drawing_unique (T : Triangle ℝ P)
+    (hlt : dist (T.points 0) (T.points 1) < dist (T.points 0) (T.points 2)) :
+    ∃! d, Given T d := by
+  obtain ⟨hX, hM, hY⟩ := (construction T hlt).1
+  obtain ⟨X,hx,ux⟩ := hX
+  obtain ⟨M,hm,um⟩ := hM
+  obtain ⟨Y,hy,uy⟩ := (hY X M hx hm).2.1
+  obtain ⟨H,hh,uh⟩ := foot_unique T Y
+  refine ⟨⟨T.insphere,T.circumsphere,T.incenter,T.touchpoint ∅ 0,X,M,Y,H⟩,
+    (normalize T _).mpr ⟨rfl,rfl,rfl,rfl,hx,hm,hy,hh⟩, ?_⟩
+  rintro ⟨inc,circ,i,d,x,m,y,h⟩ hgiven
+  obtain ⟨hi,ho,hei,hed,hx',hm',hy',hh'⟩ := (normalize T _).mp hgiven
+  change inc = T.insphere at hi
+  change circ = T.circumsphere at ho
+  change i = T.incenter at hei
+  change d = T.touchpoint ∅ 0 at hed
+  have hxe : x = X := ux x hx'
+  have hme : m = M := um m hm'
+  subst x m
+  have hye : y = Y := uy y hy'
+  subst y
+  have hhe : h = H := uh h hh'
+  subst inc circ i d h
+  rfl
 
-/-- Let the vertices of T be A,B,C in that order.  X and M are the
-second intersections of AD and AI with the circumcircle, Y is on MX and BC,
-and H is the orthogonal projection of A on IY. -/
-theorem solution (T : Triangle ℝ P) {X M Y H : P}
+/-- The endpoints of every defining line and all rays used in the angles
+are distinct where needed. The final angles are strictly obtuse. -/
+def Result (A B C : P) (d : Drawing P) : Prop :=
+  Sbtw ℝ B d.D C ∧ Sbtw ℝ d.Y B C ∧ ¬ Wbtw ℝ B d.Y C ∧
+  A ≠ d.D ∧ A ≠ d.I ∧ d.I ≠ d.D ∧ d.X ≠ d.M ∧ d.I ≠ d.Y ∧
+  A ≠ d.H ∧ d.H ≠ d.D ∧
+  π / 2 < ∠ A d.H d.D ∧ ∠ A d.H d.D < π ∧ ∠ A d.H d.D = ∠ A d.I d.D
+
+theorem all_drawings (T : Triangle ℝ P)
     (hlt : dist (T.points 0) (T.points 1) < dist (T.points 0) (T.points 2))
-    (hx : X ∈ T.circumsphere) (hx' : X ∈ line[ℝ, T.points 0, T.touchpoint ∅ 0])
-    (hx0 : X ≠ T.points 0)
-    (hm : M ∈ T.circumsphere) (hm' : M ∈ line[ℝ, T.points 0, T.incenter])
-    (hm0 : M ≠ T.points 0)
-    (hY : Y ∈ line[ℝ, M, X]) (hY' : Y ∈ line[ℝ, T.points 1, T.points 2])
-    (hproj : (orthogonalProjection line[ℝ, T.incenter, Y] (T.points 0) : P) = H) :
-    ∠ (T.points 0) H (T.touchpoint ∅ 0) =
-      ∠ (T.points 0) T.incenter (T.touchpoint ∅ 0) := by
-  let A := T.points 0
-  let B := T.points 1
-  let C := T.points 2
-  let D := T.touchpoint ∅ 0
-  let I := T.incenter
-  have hbet : Sbtw ℝ B D C := T.sbtw_touchpoint_empty (by decide) (by decide) (by decide)
-  have hBperp : ⟪B -ᵥ D, I -ᵥ D⟫ = 0 := (radius_iff T B).mpr (left_mem_affineSpan_pair _ _ _)
-  have hCperp : ⟪C -ᵥ D, I -ᵥ D⟫ = 0 := (radius_iff T C).mpr (right_mem_affineSpan_pair _ _ _)
-  have hb := dist_pos.mpr hbet.ne_left.symm
-  have hc := dist_pos.mpr hbet.ne_right.symm
-  have hr : 0 < dist I D := by rw [show dist I D = T.inradius from T.dist_incenter 0]; exact T.inradius_pos
-  obtain ⟨e,hB,hC,hI⟩ := frame_exists D hbet hr hCperp hBperp
-  obtain ⟨d,hcirc⟩ := xy_circle e D hb hc hB hC (T.mem_circumsphere 1) (T.mem_circumsphere 2)
-  obtain ⟨t,h,hA⟩ : ∃ t h, xy e D A = (t,h) := ⟨_,_,rfl⟩
-  have hD := xy_origin e D
-  have hh : h ≠ 0 := by
-    intro h0
-    apply vertex_off T
-    apply (radius_iff T A).mp
-    rw [← xy_inner e D, hA, hI, hD, h0]
-    simp [dot]
-  have hbisB := contact_dot (I := I) (A := A) hb hBperp
-    (bisect T (i := 1) (j := 2) (k := 0) (by decide) (by decide) (by decide))
-  have hbisC := contact_dot (I := I) (A := A) hc hCperp
-    (bisect T (i := 2) (j := 1) (k := 0) (by decide) (by decide) (by decide))
-  rw [← xy_inner e D, hI, hA, hB] at hbisB
-  rw [← xy_inner e D, hI, hA, hC] at hbisC
-  have hy : xy e D Y = ((xy e D Y).1, 0) := by
-    obtain ⟨k,hk⟩ := xy_line e D hY'
-    rw [hB, hC] at hk
-    rw [hk]
-    simp
-  obtain ⟨hH, horth⟩ := coe_orthogonalProjection_eq_iff_mem.mp hproj
-  have hfoot : ⟪A -ᵥ H, Y -ᵥ I⟫ = 0 :=
-    (Submodule.mem_orthogonal' _ _).mp horth _ (AffineSubspace.vsub_mem_direction
-      (right_mem_affineSpan_pair _ _ _) (left_mem_affineSpan_pair _ _ _))
-  rw [← xy_inner e D, hA, hy, hI] at hfoot
-  have hAX := hcirc A (T.mem_circumsphere 0)
-  rw [hA] at hAX
-  have hXX := xy_line e D (show X ∈ line[ℝ,D,A] by rw [Set.pair_comm]; exact hx')
-  have hMM := xy_line e D (show M ∈ line[ℝ,I,A] by rw [Set.pair_comm]; exact hm')
-  have hXY := xy_line e D hY
-  have hHY := xy_line e D hH
-  rw [hD, hA] at hXX
-  rw [hI, hA] at hMM
-  rw [hy] at hXY
-  rw [hy, hI] at hHY
-  change ∠ A H D = ∠ A I D
-  rw [← xy_angle e D, ← xy_angle e D A I D, hA, hI, hD]
-  refine coordinate_solution (d := d) hb hc hh hr ?_ ?_ ?_ hAX
-    (hcirc X hx) hXX ?_ (hcirc M hm) hMM ?_ hXY hHY hfoot
-  · rw [← hA, ← hB, ← hC, xy_dist, xy_dist]
-    exact hlt
-  · rw [← hA, ← hB, xy_dist]
-    simp only [dot, Prod.fst_sub, Prod.snd_sub] at hbisB
-    linear_combination hbisB
-  · rw [← hA, ← hC, xy_dist]
-    simp only [dot, Prod.fst_sub, Prod.snd_sub] at hbisC
-    linear_combination hbisC
-  · rw [← hA]
-    exact (xy_injective e D).ne hx0
-  · rw [← hA]
-    exact (xy_injective e D).ne hm0
+    (d : Drawing P) (hd : Given T d) :
+    Result (T.points 0) (T.points 1) (T.points 2) d := by
+  obtain ⟨_,_,hi,ht,hx,hm,hy,hh⟩ := (normalize T d).mp hd
+  obtain ⟨hne, _, hc⟩ := (construction T hlt).1.2.2 _ _ hx hm
+  obtain ⟨hyi,_,hpos⟩ := hc _ hy
+  obtain ⟨hna,hnd,ho,hpi,he⟩ := conclusion T hlt hx hm hy hh
+  have hdist : 0 < dist T.incenter (T.touchpoint ∅ 0) := by
+    rw [T.dist_incenter]
+    exact T.inradius_pos
+  unfold Result
+  rw [hi,ht]
+  exact ⟨(contact T).1, hpos, hpos.not_swap_left,
+    (T.touchpoint_empty_ne_point 0 0).symm, (T.incenter_ne_point 0).symm, dist_pos.mp hdist,
+    hne, hyi.symm, hna.symm, hnd, ho, hpi, he⟩
+
+/-- Reading BC as the closed segment in the definition of Y would be impossible. -/
+theorem no_segment_intersection (T : Triangle ℝ P)
+    (hlt : dist (T.points 0) (T.points 1) < dist (T.points 0) (T.points 2))
+    {X M : P} (hx : Second T (T.touchpoint ∅ 0) X) (hm : Second T T.incenter M) :
+    ¬ ∃ Y, Y ∈ line[ℝ,M,X] ∧ Wbtw ℝ (T.points 1) Y (T.points 2) := by
+  rintro ⟨Y,hY,hb⟩
+  have h := (construction T hlt).1.2.2 X M hx hm
+  exact (h.2.2 Y ⟨hY,hb.mem_affineSpan⟩).2.2.not_swap_left hb
+
+end Jyoya.Problem3.Audit
+
+namespace Jyoya.Problem3
+open Audit Affine
+variable {V P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [MetricSpace P] [NormedAddTorsor V P] [Fact (Module.finrank ℝ V = 2)]
+
+/-- From three ordinary noncollinear points and the single side inequality:
+the unique construction exists, and every admissible construction works. -/
+theorem full (A B C : P) (hn : ¬ Collinear ℝ ({A,B,C} : Set P)) (hlt : dist A B < dist A C) :
+    let T : Triangle ℝ P := ⟨![A,B,C], affineIndependent_iff_not_collinear_set.mpr hn⟩
+    (∃! d, Given T d) ∧ (∀ d, Given T d → Result A B C d) := by
+  let T : Triangle ℝ P := ⟨![A,B,C], affineIndependent_iff_not_collinear_set.mpr hn⟩
+  exact ⟨drawing_unique T hlt, all_drawings T hlt⟩
+
+/-- Compatibility with the name used in the separate semantic audit. -/
+theorem Audit.full (A B C : P) (hn : ¬ Collinear ℝ ({A,B,C} : Set P)) (hlt : dist A B < dist A C) :
+    let T : Triangle ℝ P := ⟨![A,B,C], affineIndependent_iff_not_collinear_set.mpr hn⟩
+    (∃! d, Given T d) ∧ (∀ d, Given T d → Result A B C d) :=
+  Jyoya.Problem3.full A B C hn hlt
 
 end Jyoya.Problem3

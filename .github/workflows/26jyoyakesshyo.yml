@@ -47,7 +47,8 @@ jobs:
         run: |
           test ! -e .lake
           lean --version
-          mapfile -t mods < <(awk '/^import Mathlib\./ {print $2}' Jyoya/*.lean | sort -u)
+          shopt -s globstar
+          mapfile -t mods < <(awk '/^import Mathlib\./ {print $2}' Jyoya.lean Jyoya/**/*.lean | sort -u)
           lake exe cache get "${mods[@]}"
           git diff --exit-code HEAD -- lake-manifest.json
           python3 - <<'PY'
@@ -63,7 +64,7 @@ jobs:
         run: lake build
       - name: Typecheck statements and audit axioms
         run: bash audit.sh axioms
-      - name: Check the import and declaration closures
+      - name: Check theorem coverage, dependency controls and transitive closure
         run: bash audit.sh graph
       - name: Replay all public theorem roots in verified mode
         run: bash audit.sh replay
