@@ -4,6 +4,16 @@
 
 This collection follows mathematical problems through successive proofs, computations and revisions in Lean 4. Each entry identifies the exact statement checked, the earlier work it uses and the questions that remain.
 
+## December 31, 2026
+
+### [Fourth-power divisor sums · Non-injectivity](Sigma4/)
+
+[![Sigma4](https://github.com/Masahiro705/lean-problems/actions/workflows/sigma4.yml/badge.svg?branch=main)](https://github.com/Masahiro705/lean-problems/actions/workflows/sigma4.yml)
+
+There exist distinct positive integers $m,n$ with $\sum_{d\mid m}d^4=\sum_{d\mid n}d^4$. A tree flip cancels the mixed terms of a square. The resulting second moment and a finite integer inequality suffice for the weighted counting argument. The general implication admits independent replay. The evaluation of the full input uses Lean’s native compiler.
+
+[Statement](PROBLEM.md#sigma4) · [Lean theorem](Sigma4/Sigma4.lean) · [Verification](Sigma4/VERIFICATION.md) · [Proof in Japanese](Sigma4/RESEARCH.md)
+
 ## December 30, 2026
 
 ### [Fermat’s Last Theorem · Arithmetic tensor geometry](FLT/)
@@ -41,6 +51,17 @@ Every finite certificate for $\Gamma$ can be improved, yet an infinite compatibl
 ## Reproduce the results
 
 Each problem has its own GitHub Actions workflow and a badge showing its most recent result on `main`. Click a badge to inspect the runs. The [entry guide](PROBLEM.md#recording-an-entry) explains how to add a problem.
+
+### Fourth-power divisor sums
+
+For [Sigma4](Sigma4/), install the [build tools](Sigma4/README.md#build) and run the following commands. Use `theory` in place of `full` to omit the large table evaluation.
+
+```sh
+cd Sigma4
+python3 prepare.py
+lake exe cache get $(awk '/^import Mathlib\./ {print $2}' S4Lean/*.lean | sort -u)
+lake env bash audit.sh full
+```
 
 ### Fermat’s Last Theorem
 

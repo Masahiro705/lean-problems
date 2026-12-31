@@ -1,0 +1,70 @@
+name: Sigma4
+on:
+  push:
+    paths:
+      - 'Sigma4/**'
+      - '!Sigma4/**.md'
+      - '.github/workflows/sigma4.yml'
+  pull_request:
+    paths:
+      - 'Sigma4/**'
+      - '!Sigma4/**.md'
+      - '.github/workflows/sigma4.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Second moment and full certificate
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      LEAN_NUM_THREADS: 2
+    defaults:
+      run:
+        shell: bash
+        working-directory: Sigma4
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install elan and the data conversion tools
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          sudo apt-get update -qq
+          sudo apt-get install -y libgmp-dev python3-numpy zstd
+          /usr/bin/python3 -c 'import numpy'
+          echo /usr/bin >> "$GITHUB_PATH"
+      - name: Extract the independent checker from Lean 4.37.1
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          cd "$RUNNER_TEMP/bin"
+          curl --retry 3 -fsSL https://github.com/leanprover/lean4/releases/download/v4.37.1/lean-4.37.1-linux.tar.zst |
+            tar --zstd -xOf - lean-4.37.1-linux/bin/con-leche > con-leche
+          echo 'ffc7a69740a5c2c53a9a580221adf0b5cb3ce405679e312a356e42f16492a621  con-leche' | sha256sum -c -
+          chmod +x con-leche
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Pin the sources and fetch just the required Mathlib imports
+        run: |
+          test ! -e .lake
+          python3 prepare.py
+          lean --version
+          mapfile -t mods < <(awk '/^import Mathlib\./ {print $2}' S4Lean/*.lean | sort -u)
+          lake exe cache get "${mods[@]}"
+          git diff --exit-code HEAD -- lake-manifest.json
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+          lock = json.loads(pathlib.Path("lake-manifest.json").read_text())
+          for pkg in lock["packages"]:
+              path = pathlib.Path(lock["packagesDir"]) / pkg["name"]
+              sha = subprocess.check_output(["git", "-C", path, "rev-parse", "HEAD"], text=True).strip()
+              if sha != pkg["rev"]:
+                  raise SystemExit(f"{path} differs from the lock")
+          PY
+      - name: Build the isolated estimates
+        run: lake build
+      - name: Check the generic proof, replay it and evaluate all data
+        run: lake env bash audit.sh full

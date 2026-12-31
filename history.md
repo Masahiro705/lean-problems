@@ -4,6 +4,12 @@
 
 Dates use Japan Standard Time. Each entry links to the version it describes. Corrections identify the affected result and retain a link to the earlier version.
 
+## December 31, 2026
+
+### [Sigma4](PROBLEM.md#sigma4) · A second-moment proof
+
+[The formalization](Sigma4/) reuses [magna’s forest and certificate](https://github.com/magna2645/sigma4-noninjectivity/tree/9c7f0b21626408b94371b42453cdb8e48aa37bdc). The [flip identity](Sigma4/S4Lean/Moment2.lean) and an [integer-weight estimate](Sigma4/S4Lean/Quadratic.lean) replace the distribution calculation. The [verification record](Sigma4/VERIFICATION.md) separates independent replay from the compiled evaluation of the input.
+
 ## December 30, 2026
 
 ### [FLT](PROBLEM.md#flt) · A direct ATG proof

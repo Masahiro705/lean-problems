@@ -4,8 +4,19 @@
 
 | ID | Area | Current result | Evidence |
 |---|---|---|---|
+| [Sigma4](#sigma4) | Multiplicative number theory | Non-injectivity of $\sigma_4$ on positive integers | [Proof](Sigma4/Sigma4.lean) · [Audit](Sigma4/VERIFICATION.md) |
 | [FLT](#flt) | Diophantine equations | Fermat’s Last Theorem for every $n\ge 3$ | [Proof](FLT/FLT.lean) · [Audit](FLT/VERIFICATION.md) |
 | [Erdos796](#erdos796) | Multiplicative combinatorics | Second-order asymptotic with $17/10<c<27/5$ | [Proof](Erdos796/Erdos796/ImprovedProof.lean) · [Audit](Erdos796/VERIFICATION.md) |
+
+## Sigma4
+
+**Non-injectivity of the sum of fourth powers of divisors**
+
+[Project](Sigma4/) · [Proof notes](Sigma4/RESEARCH.md) · [Verification](Sigma4/VERIFICATION.md) · [Earlier Lean proof and data](https://github.com/magna2645/sigma4-noninjectivity/tree/9c7f0b21626408b94371b42453cdb8e48aa37bdc)
+
+For $n\ge 1$, write $\sigma_4(n)=\sum_{d\mid n}d^4$. There are distinct positive integers with equal $\sigma_4$. The [root file](Sigma4/Sigma4.lean) states this both as `Sigma4.not_injective` on the subtype of positive naturals and as `Sigma4.sigma_four_not_injective` using Mathlib’s arithmetic function on inputs in `ℕ+`.
+
+The proof uses a second-moment estimate on 734,317 columns of magna’s fixed table. The [general implication](Sigma4/Audit.lean) is checked separately from [the one compiled computation](Sigma4/S4Lean/Evaluation.lean). The theorem does not identify a particular pair, bound the smallest collision or estimate the number of preimages.
 
 ## FLT
 

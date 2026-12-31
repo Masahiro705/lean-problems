@@ -1,0 +1,18 @@
+/.lake/
+/build/
+/__pycache__/
+# Materialized on demand by prepare.py from the pinned upstream revision.
+/S4Lean/Arithmetic.lean
+/S4Lean/Budget.lean
+/S4Lean/Checker.lean
+/S4Lean/Compute.lean
+/S4Lean/Core.lean
+/S4Lean/Forest.lean
+/S4Lean/Mask.lean
+/S4Lean/Packed.lean
+/S4Lean/Pratt.lean
+/S4Lean/Prices.lean
+/S4Lean/PrimeTable.lean
+/S4Lean/Selection.lean
+/S4Lean/Sparse.lean
+/S4Lean/Weights.lean
