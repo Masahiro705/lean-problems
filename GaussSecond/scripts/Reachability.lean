@@ -37,9 +37,13 @@ def owner (env : Environment) (n : Name) : IO Name := do
 
 def main (names : List String) : IO Unit := do
   initSearchPath (← findSysroot)
-  let env ← importModules #[{module := `GaussSecond}] {} (level := .private) (leakEnv := true)
+  let general := names.contains "GaussSecond.ClassicalProof.quadratic_reciprocity"
+  let entry := if general then `GaussSecond.Classical else `GaussSecond
+  let mainName := if general then `GaussSecond.ClassicalProof.quadratic_reciprocity
+    else `GaussSecond.quadratic_reciprocity
+  let env ← importModules #[{module := entry}] {} (level := .private) (leakEnv := true)
   let roots := names.map String.toName
-  unless roots.contains `GaussSecond.quadratic_reciprocity do
+  unless roots.contains mainName do
     throw <| IO.userError "Missing main proof root"
   for m in env.header.moduleNames do
     IO.println s!"import\t{m}"
@@ -49,7 +53,7 @@ def main (names : List String) : IO Unit := do
   unless control.contains `legendreSym.at_neg_one do
     throw <| IO.userError "Failed to recover a known indirect dependency"
   IO.println "control\tlegendreSym.at_neg\tlegendreSym.at_neg_one"
-  let mainProof ← closure env [`GaussSecond.quadratic_reciprocity]
+  let mainProof ← closure env [mainName]
   let allProofs ← closure env roots
   for n in allProofs.toList do
     let m ← owner env n
@@ -60,3 +64,12 @@ def main (names : List String) : IO Unit := do
         throw <| IO.userError s!"Unexpected axiom or missing body {n}"
     let label := if mainProof.contains n then "main" else "other"
     IO.println s!"{label}\t{m}\t{n}"
+    -- Export actual edges, including private intermediate proofs. For theorem
+    -- parents use their *bodies only* so a type mentioning a lemma is insufficient.
+    if general && (`GaussSecond).isPrefixOf m then
+      let outgoing := match ci.value? (allowOpaque := true) with
+        | some value => value.getUsedConstantsAsSet.toList
+        | none => []
+      for child in outgoing do
+        if (`GaussSecond).isPrefixOf (← owner env child) then
+          IO.println s!"edge\t{n}\t{child}"

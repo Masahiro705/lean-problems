@@ -17,7 +17,21 @@ permissions:
 
 jobs:
   check:
-    name: Second proof and supplements
+    name: ${{ matrix.title }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - title: Class group and ambiguous classes
+            module: GaussSecond.Classical
+            flag: --classical
+            logdir: gauss-classical-audit
+            artifact: GaussSecond-classical-audit
+          - title: Prime-power descent
+            module: GaussSecond
+            flag: ''
+            logdir: gauss-audit
+            artifact: GaussSecond-audit
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
@@ -47,7 +61,7 @@ jobs:
         run: |
           test ! -e .lake
           lean --version
-          mapfile -t mods < <(awk '/^import Mathlib\./ {print $2}' GaussSecond/*.lean | sort -u)
+          mapfile -t mods < <(awk '/^import Mathlib\./ {print $2}' GaussSecond/*.lean GaussSecond/Classical/*.lean | sort -u)
           lake exe cache get "${mods[@]}"
           git diff --exit-code HEAD -- lake-manifest.json
           python3 - <<'PY'
@@ -60,18 +74,18 @@ jobs:
                   raise SystemExit(f"{path} differs from the lock")
           PY
       - name: Build the proof and supplements
-        run: lake build
+        run: lake build +${{ matrix.module }}
       - name: Typecheck statements and audit axioms
-        run: bash audit.sh axioms
+        run: bash audit.sh ${{ matrix.flag }} axioms
       - name: Check the import and declaration closures
-        run: bash audit.sh graph
+        run: bash audit.sh ${{ matrix.flag }} graph
       - name: Replay all public theorem roots in verified mode
-        run: bash audit.sh replay
+        run: bash audit.sh ${{ matrix.flag }} replay
       - name: Retain audit logs
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: GaussSecond-audit
-          path: GaussSecond/.lake/gauss-audit/*
+          name: ${{ matrix.artifact }}
+          path: GaussSecond/.lake/${{ matrix.logdir }}/*
           include-hidden-files: true
           if-no-files-found: ignore

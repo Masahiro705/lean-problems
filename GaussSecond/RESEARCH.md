@@ -2,6 +2,8 @@
 
 [英語の入口](README.md) · [検証手順](VERIFICATION.md) · [1801 年初版の第 260–262 条](https://www.e-rara.ch/download/pdf/1706930.pdf#page=50) · [1807 年仏訳](https://fr.wikisource.org/wiki/Recherches_arithm%C3%A9tiques/Section_cinqui%C3%A8me_%28suite_4%29)
 
+このノートは先に実装した素数冪の降下法を扱う。一般の類群と両義類の計数から第 261 条を適用する証明は、[類群による第二証明](CLASSICAL-JA.md) を参照。
+
 ## どこから読むか
 
 [Reciprocity.lean](GaussSecond/Reciprocity.lean) の `signed_reciprocity` が第 262 条の結論に近い。$p^*$ は $p\equiv1\pmod4$ なら $p$、$p\equiv3\pmod4$ なら $-p$ とする。相異なる奇素数 $p,q$ に対して
@@ -58,7 +60,7 @@ $$
 
 ### この相互法則で必要な決定数
 
-主証明では $D=p^*,pq$ の種の制約を、形式の冪、固有同値、両義類に対応する対角形式を使って直接証明する。任意の決定数に対する類群の構成と両義類の一般個数公式はこのプロジェクトの範囲外である。従って `genus_bound` を抽象的な類群に適用する箇所はない。`genus_two` は実際には両指標が一致することまで示し、その帰結から `at_most_two` を証明する。上界だけを述べる原典との論理の差はここにある。
+主証明では $D=p^*,pq$ の種の制約を、形式の冪、固有同値、両義類に対応する対角形式を使って直接証明する。この降下法では `genus_bound` は独立した補題にとどまる。一般の両義類数を求めて `genus_bound` を類群に適用するのは、別に実装した[類群による証明](CLASSICAL-JA.md)である。`genus_two` は実際には両指標が一致することまで示し、その帰結から `at_most_two` を証明する。上界だけを述べる原典との論理の差はここにある。
 
 1. **有限性**　[Reduction.lean](GaussSecond/Reduction.lean) では、行列式 $1$ の変換で先頭係数の絶対値を最小にし、次に中間係数をずらす。非平方の $D$ では先頭係数は零にならない。座標の回転も許されるので $|b|< |a|\le |c|$ となる。さらに $|a|\le |D|$ が従い、先頭と中間の係数を決めれば残りも決まる。`reduction_pigeonhole` は無限列の中から固有同値な二項と実際の変換を返す。
 2. **形式の冪と合成**　奇素数 $r\nmid D$ を取り、$D$ の法 $r$ での平方根を一つ選ぶ。[Lift.lean](GaussSecond/Lift.lean) はベズーの等式でこれを持ち上げ、$F_i=(r^i,b_i,c_i)$ を作る。$r\nmid b_i+b_j$ なので、平方の差から $r^i\mid b_i-b_{i+j}$ を得る。[Composition.lean](GaussSecond/Composition.lean) では二つのせん断で中間係数を $b_{i+j}$ に揃える。その後の式は次の通りである。

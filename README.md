@@ -10,9 +10,9 @@ This collection follows mathematical problems through successive proofs, computa
 
 [![GaussSecond](https://github.com/Masahiro705/lean-problems/actions/workflows/gauss-second.yml/badge.svg?branch=main)](https://github.com/Masahiro705/lean-problems/actions/workflows/gauss-second.yml)
 
-For distinct odd primes, the two Legendre symbols disagree exactly when both primes are congruent to three modulo four. The proof follows Gauss’s passage from binary quadratic forms to genus characters. Its audit traces the proof through Mathlib, including private declarations, and checks that no existing reciprocity law is used.
+For distinct odd primes, the two Legendre symbols disagree exactly when both primes are congruent to three modulo four. The class group proof counts ambiguous classes for every nonsquare determinant and applies Gauss’s bound on genera in art. 261. A second implementation uses descent on prime powers. Each has its own dependency audit and independent replay.
 
-[Statement](PROBLEM.md#gausssecond) · [Lean theorem](GaussSecond/GaussSecond/Reciprocity.lean) · [Verification](GaussSecond/VERIFICATION.md) · [Proof in Japanese](GaussSecond/RESEARCH.md)
+[Statement](PROBLEM.md#gausssecond) · [Class group](GaussSecond/GaussSecond/Classical/Law.lean) · [Descent](GaussSecond/GaussSecond/Reciprocity.lean) · [Verification](GaussSecond/VERIFICATION.md) · [Proof in Japanese](GaussSecond/CLASSICAL-JA.md)
 
 ### [Fourth-power divisor sums · Non-injectivity](Sigma4/)
 
@@ -67,6 +67,7 @@ Run the following after installing the [pinned independent checker](GaussSecond/
 ```sh
 cd GaussSecond
 lake exe cache get
+bash audit.sh --classical --replay
 bash audit.sh --replay
 ```
 

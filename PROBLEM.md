@@ -4,7 +4,7 @@
 
 | ID | Area | Current result | Evidence |
 |---|---|---|---|
-| [GaussSecond](#gausssecond) | Binary quadratic forms | Quadratic reciprocity and its three supplementary laws | [Proof](GaussSecond/GaussSecond/Reciprocity.lean) · [Audit](GaussSecond/VERIFICATION.md) |
+| [GaussSecond](#gausssecond) | Binary quadratic forms | Quadratic reciprocity and its three supplementary laws | [Class group](GaussSecond/GaussSecond/Classical/Law.lean) · [Descent](GaussSecond/GaussSecond/Reciprocity.lean) · [Audit](GaussSecond/VERIFICATION.md) |
 | [Sigma4](#sigma4) | Multiplicative number theory | Non-injectivity of $\sigma_4$ on positive integers | [Proof](Sigma4/Sigma4.lean) · [Audit](Sigma4/VERIFICATION.md) |
 | [FLT](#flt) | Diophantine equations | Fermat’s Last Theorem for every $n\ge 3$ | [Proof](FLT/FLT.lean) · [Audit](FLT/VERIFICATION.md) |
 | [Erdos796](#erdos796) | Multiplicative combinatorics | Second-order asymptotic with $17/10<c<27/5$ | [Proof](Erdos796/Erdos796/ImprovedProof.lean) · [Audit](Erdos796/VERIFICATION.md) |
@@ -13,15 +13,17 @@
 
 **Quadratic reciprocity · Gauss’s second proof**
 
-[Project](GaussSecond/) · [Mathematical notes](GaussSecond/RESEARCH.md) · [Verification](GaussSecond/VERIFICATION.md) · [Gauss, Disquisitiones arithmeticae, 1801, arts. 260–262](https://www.e-rara.ch/download/pdf/1706930.pdf#page=50)
+[Project](GaussSecond/) · [Mathematical notes](GaussSecond/CLASSICAL-JA.md) · [Verification](GaussSecond/VERIFICATION.md) · [Gauss, Disquisitiones arithmeticae, 1801, arts. 260–262](https://www.e-rara.ch/download/pdf/1706930.pdf#page=50)
 
-For distinct odd primes $p,q$, [`GaussSecond.quadratic_reciprocity`](GaussSecond/GaussSecond/Reciprocity.lean) proves
+For distinct odd primes $p,q$, [`GaussSecond.ClassicalProof.quadratic_reciprocity`](GaussSecond/GaussSecond/Classical/Law.lean) proves
 
 $$
 \left(\frac{p}{q}\right)\left(\frac{q}{p}\right)=(-1)^{\lfloor p/2\rfloor\lfloor q/2\rfloor}.
 $$
 
-The signed form is `GaussSecond.signed_reciprocity`. The [supplements](GaussSecond/GaussSecond/Supplements.lean) characterize the primes for which $-1,2,-2$ are squares. The proof develops the form calculations for the required determinants. It also checks the [abstract genus bound](GaussSecond/GaussSecond/Counting.lean) separately. The [dependency audit](GaussSecond/scripts/Reachability.lean) follows types and proof bodies across all package boundaries.
+The [supplements](GaussSecond/GaussSecond/Classical/Supplements.lean) characterize the odd primes for which $-1,2,-2$ are squares. For every nonsquare integer $D=b^2-ac$, the [proper class group](GaussSecond/GaussSecond/Classical/Group.lean) uses properly primitive forms $ax^2+2bxy+cy^2$, positive definite when $D<0$. The [ambiguous class formula](GaussSecond/GaussSecond/Classical/Ambiguous.lean) and the [complete character bound](GaussSecond/GaussSecond/Classical/Complete.lean) give the two specializations used in art. 262. The earlier [descent proof](GaussSecond/RESEARCH.md) remains available as a separate entry point.
+
+Both proofs include the signed law. The [dependency audit](GaussSecond/scripts/Reachability.lean) follows types and proof bodies across all package boundaries.
 
 ## Sigma4
 

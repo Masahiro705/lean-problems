@@ -6,6 +6,10 @@ Dates use Japan Standard Time. Each entry links to the version it describes. Cor
 
 ## December 31, 2026
 
+### [GaussSecond](PROBLEM.md#gausssecond) · From proper classes to the bound on genera
+
+The [class group proof](GaussSecond/CLASSICAL-JA.md) constructs composition on proper classes and counts ambiguous classes for all nonsquare determinants. Both branches of the reciprocity proof now use the bound of art. 261 on complete genus characters. [Two CI jobs](.github/workflows/gauss-second.yml) independently check the class group and descent proofs.
+
 ### [GaussSecond](PROBLEM.md#gausssecond) · Reading reciprocity from three forms
 
 The [reconstruction](GaussSecond/RESEARCH.md) formalizes composition, proper equivalence and the passage from a power represented by the principal form to the character restrictions required in art. 262. It proves the signed and product formulations together with the three supplements. The [audit](GaussSecond/VERIFICATION.md) checks the actual transitive dependencies of the proof and independently replays the public theorems.
