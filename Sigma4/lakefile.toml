@@ -1,6 +1,6 @@
 name = "sigma4"
 version = "0.1.0"
-defaultTargets = ["S4Lean.Moment2", "S4Lean.Quadratic", "S4Lean.Charges"]
+defaultTargets = ["S4Lean.Packed"]
 
 [[require]]
 name = "mathlib"

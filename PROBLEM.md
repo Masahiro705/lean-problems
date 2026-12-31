@@ -33,7 +33,7 @@ Both proofs include the signed law. The [dependency audit](GaussSecond/scripts/R
 
 For $n\ge 1$, write $\sigma_4(n)=\sum_{d\mid n}d^4$. There are distinct positive integers with equal $\sigma_4$. The [root file](Sigma4/Sigma4.lean) states this both as `Sigma4.not_injective` on the subtype of positive naturals and as `Sigma4.sigma_four_not_injective` using Mathlib’s arithmetic function on inputs in `ℕ+`.
 
-The proof uses a second-moment estimate on 734,317 columns of magna’s fixed table. The [general implication](Sigma4/Audit.lean) is checked separately from [the one compiled computation](Sigma4/S4Lean/Evaluation.lean). The theorem does not identify a particular pair, bound the smallest collision or estimate the number of preimages.
+The proof uses 553,003 primes selected from the combined data of magna and [Yuuki Miwa](https://hexagonmath.org/2612.11545v1). It counts central patterns on a forest of 211,070 rows and bounds the other 101,062 rows by integer weights. The [implication for the exact arrays](Sigma4/S4Lean/Concrete.lean) and [one compiled computation](Sigma4/S4Lean/Evaluation.lean) are checked separately. The theorem does not identify a particular pair, bound the smallest collision or estimate the number of preimages.
 
 ## FLT
 

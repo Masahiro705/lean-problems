@@ -1,9 +1,13 @@
 import S4Lean.Packed
 
-#print axioms Sigma4.moment2
-#print axioms Sigma4.quadratic_weight_bound
-#print axioms Sigma4.cost_of_flips
+#print axioms Sigma4.Short.integer_amgm
+#print axioms Sigma4.Short.weighted_collision
+#print axioms Sigma4.Short.coordinate_collision
+#print axioms Sigma4.repeated_moment
 #print axioms Sigma4.Forest.forest_collision
+#print axioms Sigma4.Witness.weight_bound
+#print axioms Sigma4.Witness.select
+#print axioms Sigma4.PrimeTable.bases
 #print axioms Sigma4.Witness.sound
 #print axioms Sigma4.Packed.noninj_of_check
 

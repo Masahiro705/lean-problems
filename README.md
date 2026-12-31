@@ -18,7 +18,7 @@ For distinct odd primes, the two Legendre symbols disagree exactly when both pri
 
 [![Sigma4](https://github.com/Masahiro705/lean-problems/actions/workflows/sigma4.yml/badge.svg?branch=main)](https://github.com/Masahiro705/lean-problems/actions/workflows/sigma4.yml)
 
-There exist distinct positive integers $m,n$ with $\sum_{d\mid m}d^4=\sum_{d\mid n}d^4$. A tree flip cancels the mixed terms of a square. The resulting second moment and a finite integer inequality suffice for the weighted counting argument. The general implication admits independent replay. The evaluation of the full input uses Lean’s native compiler.
+There exist distinct positive integers $m,n$ with $\sum_{d\mid m}d^4=\sum_{d\mid n}d^4$. The certificate uses 553,003 primes. Tree flips bound repeated occurrences, and an integer form of AM–GM proves a weighted pigeonhole principle. The implication for the embedded arrays admits independent replay. One native evaluation is also checked numerically in Python.
 
 [Statement](PROBLEM.md#sigma4) · [Lean theorem](Sigma4/Sigma4.lean) · [Verification](Sigma4/VERIFICATION.md) · [Proof in Japanese](Sigma4/RESEARCH.md)
 

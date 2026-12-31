@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   check:
-    name: Second moment and full certificate
+    name: Integer weights and 553,003 prime inputs
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
@@ -64,7 +64,7 @@ jobs:
               if sha != pkg["rev"]:
                   raise SystemExit(f"{path} differs from the lock")
           PY
-      - name: Build the isolated estimates
+      - name: Build the complete implication for arbitrary data
         run: lake build
-      - name: Check the generic proof, replay it and evaluate all data
+      - name: Audit the Lean proofs, evaluate the certificate and cross-check all data
         run: lake env bash audit.sh full
