@@ -18,7 +18,7 @@ The implication is quantified over **arbitrary** pairs of arrays of strings. The
 
 ## Reproduction
 
-The Lean compiler is 4.34.1 (`5045d0056413266e57c625dcd7c365b10e377c52`). Mathlib is pinned at [d13f23b](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612). The independent checker is the Linux x86-64 binary from Lean 4.37.1. The [workflow](../.github/workflows/sigma4.yml) checks its SHA-256 and uses its direct reader for 4.34.1 modules. The local audit used a pre-existing Mathlib build and compiled the missing Lucas primality module from source. CI begins with a clean checkout.
+The Lean compiler is 4.34.1 (`5045d0056413266e57c625dcd7c365b10e377c52`). Mathlib is pinned at [d13f23b](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612). The independent checker is the Linux x86-64 binary from Lean 4.38.0-rc2. The [workflow](../.github/workflows/sigma4.yml) checks its SHA-256 and uses its direct reader for 4.34.1 modules. The local audit used a pre-existing Mathlib build and compiled the missing Lucas primality module from source. CI begins with a clean checkout.
 
 [prepare.py](prepare.py) fetches [magna’s pinned revision](https://github.com/magna2645/sigma4-noninjectivity/tree/9c7f0b21626408b94371b42453cdb8e48aa37bdc) and materializes 14 modules under `S4Lean/`. These generated sources are ignored by Git. An existing checkout at this exact revision can be supplied with the `SIGMA4_SOURCE` environment variable. All 14 sources, the four new theory modules, the evaluation, and the final theorem are compiled locally. No downloaded proof objects from the upstream project enter the build.
 

@@ -33,7 +33,7 @@ lake exe cache get Mathlib.Analysis.SpecialFunctions.Log.Basic Mathlib.Algebra.O
 lake build
 ```
 
-For the complete proof, put the `con-leche` binary from Lean 4.37.1 on PATH. The [workflow](../.github/workflows/sigma4.yml) installs the checker separately from the 4.34.1 toolchain used for the proof. Allow several GiB of temporary space for the certificate.
+For the complete proof, put the `con-leche` binary from Lean 4.38.0-rc2 on PATH. The [workflow](../.github/workflows/sigma4.yml) installs the checker separately from the 4.34.1 toolchain used for the proof. Allow several GiB of temporary space for the certificate.
 
 ```sh
 python3 prepare.py
