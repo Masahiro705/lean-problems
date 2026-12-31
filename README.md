@@ -18,7 +18,7 @@ For distinct odd primes, the two Legendre symbols disagree exactly when both pri
 
 [![Sigma4](https://github.com/Masahiro705/lean-problems/actions/workflows/sigma4.yml/badge.svg?branch=main)](https://github.com/Masahiro705/lean-problems/actions/workflows/sigma4.yml)
 
-There exist distinct positive integers $m,n$ with $\sum_{d\mid m}d^4=\sum_{d\mid n}d^4$. The certificate uses 553,003 primes. Tree flips bound repeated occurrences, and an integer form of AM–GM proves a weighted pigeonhole principle. The implication for the embedded arrays admits independent replay. One native evaluation is also checked numerically in Python.
+There exist distinct positive integers $m,n$ with $\sum_{d\mid m}d^4=\sum_{d\mid n}d^4$. The certificate uses 551,500 primes. Majority signs from central triples predict the remaining counts in a local diagonal ATG comparison. All source modules are included. The implication for the embedded arrays admits independent replay. One native evaluation is also checked numerically in Python.
 
 [Statement](PROBLEM.md#sigma4) · [Lean theorem](Sigma4/Sigma4.lean) · [Verification](Sigma4/VERIFICATION.md) · [Proof in Japanese](Sigma4/RESEARCH.md)
 
@@ -77,8 +77,7 @@ For [Sigma4](Sigma4/), install the [build tools](Sigma4/README.md#build) and run
 
 ```sh
 cd Sigma4
-python3 prepare.py
-lake exe cache get $(awk '/^import Mathlib\./ {print $2}' S4Lean/*.lean | sort -u)
+lake exe cache get $(awk '/^(public )?(meta )?import Mathlib\./ {print $NF}' S4Lean/*.lean | sort -u)
 lake env bash audit.sh full
 ```
 

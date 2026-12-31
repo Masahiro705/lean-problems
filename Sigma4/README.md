@@ -2,66 +2,73 @@
 
 [![Sigma4](https://github.com/Masahiro705/lean-problems/actions/workflows/sigma4.yml/badge.svg?branch=main)](https://github.com/Masahiro705/lean-problems/actions/workflows/sigma4.yml)
 
-[Proof in Japanese](RESEARCH.md) · [Verification](VERIFICATION.md) · [Numerical data](data/) · [Lean theorem](Sigma4.lean)
+[Japanese proof](RESEARCH.md) · [Lean theorem](Sigma4.lean) · [Verification](VERIFICATION.md) · [Numerical data](data/)
 
-For distinct positive integers $m,n$ one can have
-$\sum_{d\mid m}d^4=\sum_{d\mid n}d^4$.
-The proof is existential. It gives neither an explicit pair nor a minimum.
+Two distinct positive integers have the same sum of fourth powers of divisors.
+The Lean theorem is existential.
 
-    theorem Sigma4.sigma_four_not_injective :
-        ¬ Function.Injective (fun n : ℕ+ => ArithmeticFunction.sigma 4 (n : ℕ))
+```lean
+theorem Sigma4.sigma_four_not_injective :
+    ¬ Function.Injective (fun n : ℕ+ => ArithmeticFunction.sigma 4 (n : ℕ))
+```
 
-## Proof
+## A shared predictor
 
-Each subset of 553,003 distinct primes gives a different squarefree product.
-Its divisor sum is determined by the counts of the factors in the selected
-values $p^4+1$. A factor label can even be composite. Lean checks each product
-and the correspondence between the two incidence lists.
+The 551,500 input primes generate distinct squarefree products. For each
+prime $p$ the certificate lists factors of $p^4+1$. Two subsets that have
+the same exponent in every row have equal divisor sums.
 
-1. Restrict 211,070 counts to their one or two central values. A forest
-   gives the exact number of admissible subsets by counting local masks.
-2. For each of the other 101,062 counts, complement one tree at a time.
-   [Repeated](S4Lean/Repeated.lean) cancels terms from different trees and
-   bounds the remaining terms by the sum of squared color multiplicities.
-3. [IntegerCounting](S4Lean/IntegerCounting.lean) proves a weighted
-   pigeonhole principle by an elementary integer form of AM–GM.
-   [Selection](S4Lean/Selection.lean) applies it to the forest.
-   [Tests](S4Lean/Tests.lean) and [Bridge](S4Lean/Bridge.lean) connect
-   integer inequalities for the actual counts to the general result.
-4. The [concrete implication](S4Lean/Concrete.lean) uses the exact embedded
-   arrays. The [evaluation](S4Lean/Evaluation.lean) discharges its premise.
-   [Sigma4.lean](Sigma4.lean) states both the Mathlib and expanded versions.
+1. Keep the central one or two possible counts in each of 211,070 rows.
+   [Geometry](S4Lean/Geometry.lean) counts the allowed inputs on a forest.
+2. A [triple](S4Lean/Triple.lean) reports its majority sign. One third of
+   this sign predicts each child's sign with mean squared error $8/9$.
+   [Prediction](S4Lean/Prediction.lean) reuses these reports in other rows.
+   [Tree flips](S4Lean/Repeated.lean) cancel cross terms between colors.
+3. [Local](S4Lean/Local.lean) proves the diagonal case of arithmetic tensor
+   geometry (ATG) used here. Take a direct sum over the reports, with a
+   tensor product of Gaussian weights inside each block. Each weight can
+   depend on every report. [Poisson summation](S4Lean/Shift.lean) keeps the
+   [same bound](S4Lean/Theta.lean) at every real center.
+4. [Comparison](S4Lean/Comparison.lean) gives one integer inequality.
+   [Packed](S4Lean/Packed.lean) applies it and uses the [product identity](S4Lean/Products.lean)
+   to prove non-injectivity for any accepted pair of arrays.
 
-This replaces the [3,515,085-prime proof](https://github.com/Masahiro705/lean-problems/tree/061ae3c6fd55b85c2f55b8491265b03798f67c36/Sigma4)
-with an 84.27% smaller input set. All weight estimates use integer arithmetic.
+The [independent check](recheck.py) measures the squared ratio $R$ in the
+Japanese proof. On the same input table the zero predictor gives
+$2^{-414}<R<2^{-413}$. The majority predictor gives $2^{420}<R<2^{421}$.
+The certificate requires $R>1$. There is no table of exponential weights,
+fitted coefficient file or dependence on a statistical model.
 
 ## Build
 
-Use a clean checkout on Linux x86-64 with elan, Git, Python 3 with NumPy,
-GCC/G++ with C++20 and zstd. The workflow installs a separate con-leche
-binary from Lean 4.38.0-rc2. Put that binary on PATH for the audit.
+Mathlib is the only direct Lean package dependency. All project sources are
+here. The build does not fetch an ATG project or any earlier proof repository.
+The [workflow](../.github/workflows/sigma4.yml) uses Linux x86-64, elan, Git,
+Python 3 with NumPy, GCC/G++ with C++20, zstd and a separately pinned
+con-leche binary from Lean 4.38.0-rc2 on PATH.
 
-    cd Sigma4
-    python3 prepare.py
-    lake exe cache get $(awk '/^import Mathlib\./ {print $2}' S4Lean/*.lean | sort -u)
-    lake build
-    lake env bash audit.sh full
+```sh
+cd Sigma4
+lake exe cache get $(awk '/^(public )?(meta )?import Mathlib\./ {print $NF}' S4Lean/*.lean | sort -u)
+lake build
+lake env bash audit.sh full
+```
 
-The default Lake target builds the proof for arbitrary arrays. The full
-audit rebuilds the entire proof in a fresh directory, produces the data
-modules and compiles the final theorem. Use theory in place of full to
-stop after the general implication and its independent replay.
+The default target builds the implication for arbitrary strings.
+The full audit builds fresh Lean modules, converts the input data, checks the
+exact arrays, and builds the two unconditional declarations. Use `theory`
+instead of `full` for the general proof and its transitive replay alone.
 
-The proof uses one native_decide result. The checker replays the exact
-implication and the two final declarations in separate passes. It cannot
-transitively validate Lean's generated native axiom. [An independent
-integer verifier](recheck.py) checks the complete packed witness in Python.
-See the [trust boundary and audit record](VERIFICATION.md).
+There is one `native_decide` evaluation. The [audit record](VERIFICATION.md)
+distinguishes the transitive checks from the final module check, which
+trusts imports. Python independently rechecks the numerical data.
 
-## Attribution
+## Sources
 
-[prepare.py](prepare.py) extracts the arithmetic, primality, forest,
-and sparse decoding lemmas from [magna's pinned Lean sources](https://github.com/magna2645/sigma4-noninjectivity/tree/9c7f0b21626408b94371b42453cdb8e48aa37bdc).
-They are recompiled against the pinned Mathlib. Both numerical sources,
-including [Yuuki Miwa's preprint](https://hexagonmath.org/2612.11545v1),
-and the changes made to their data are described in [data/](data/README.md).
+The numerical inputs and the forest construction draw on
+[magna's work](https://github.com/magna2645/sigma4-noninjectivity/tree/9c7f0b21626408b94371b42453cdb8e48aa37bdc)
+and [Yuuki Miwa's preprint and data](https://hexagonmath.org/2612.11545v1).
+See [data provenance](data/README.md) and the [previous integer-weight proof](https://github.com/Masahiro705/lean-problems/tree/37e1f2e5565818aad40212c335283735e98fd4ee/Sigma4).
+The local functional follows Definitions 1.1–1.2 of
+[Simultaneous adelic comparison and arithmetic tensor geometry](https://mathcommunity.github.io/oai-math-revised/papers/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf).
+The [proof notes](RESEARCH.md) give the normalization and prove the specialization from scratch.

@@ -23,17 +23,26 @@ The inputs are numerical facts selected and reorganized from two sources.
 The union contains 5,478,950 primes. Overlapping primes use the first
 factorization. We discarded the original grouping, removed inputs bearing
 rare factors, and formed a new forest by favoring low even degrees while
-joining distinct components. Among the retained inputs, 119,425 occur
+joining distinct components. Among the 553,003 candidates in the stored table, 119,425 occur
 only in the first source, 171,321 only in the second and 262,257 in both.
 No step of the proof depends on the search heuristic or on minimality.
 
+## The 551,500-prime subtable
+
+The encoder omits 1,503 inputs that occur in no selected row. For each
+eligible input the score is the sum of floor(100000/d) over its factor
+occurrences in residual rows of original size d. Remove the highest scores,
+breaking ties by increasing input index. This deterministic selection
+leaves all central rows unchanged. The full source stream stays available
+for comparison with the earlier proof.
+
 ## Conversion and verification
 
-The encoder orients the forest, constructs inverse incidence maps,
-sorts residual rows by tree color, and supplies Lucas witnesses.
-The weight generator appends 98,304 integers. The two resulting files
-are identified by packed.sha256. Their entire contents are embedded as
-printable data in Lean. Hashes check reproducibility. The mathematical
-checks use the actual data and never infer an equality from a digest.
+The encoder orients the forest, constructs both incidence maps, sorts
+residual rows by tree color, and supplies Lucas certificates. It emits
+two word arrays, identified by packed.sha256. The reports and all
+prediction coefficients are derived directly in Lean. There are no
+auxiliary slope or weight tables. The packed data are embedded as
+printable strings. The hashes protect transport only.
 
 Run the audit from the parent directory as described in its README.

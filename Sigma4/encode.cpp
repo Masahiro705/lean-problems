@@ -78,7 +78,7 @@ static Words matrix(vector<Row> &rows, Word n, Word g) {
     const Word r = small(roots.size());
     const Word first = 4 + 6*n;
     const Word columns = first + r;
-    const Word slots = columns + 5*m;
+    const Word slots = columns + 4*m;
     Words a(small(slots + 6*edges));
     a[0] = n; a[1] = r; a[2] = g; a[3] = m-g;
     copy(roots.begin(), roots.end(), a.begin() + first);
@@ -102,11 +102,11 @@ static Words matrix(vector<Row> &rows, Word n, Word g) {
         if (j >= g) sort(v.begin(), v.end(), [&](Word i, Word k) {
             return color[i] != color[k] ? color[i] < color[k] : i < k;
         });
-        Word col = columns + 5*j;
+        Word col = columns + 4*j;
         a[col] = Word(q);
         a[col+1] = small(v.size());
         a[col+2] = Word(q >> 32);
-        a[col+4] = pos;
+        a[col+3] = pos;
         Nat Q = 0;
         for (Word lo = 0, hi = 0; lo < v.size(); lo = hi) {
             while (hi < v.size() && color[v[hi]] == color[v[lo]]) ++hi;
@@ -123,12 +123,10 @@ static Words matrix(vector<Row> &rows, Word n, Word g) {
             }
         }
         if (j >= g) {
-            a[col+3] = Word(min<Nat>(UINT32_MAX, Q));
             maxQ = max(maxQ, Q);
         }
     }
     require(used == widths && pos == a.size());
-    a[columns+3] = pos;  // first free word for the weight table
     cerr << "n=" << n << " r=" << r << " g=" << g << " u=" << m-g
          << " occurrences=" << edges << " maxQ=" << maxQ << '\n';
     return a;
@@ -236,6 +234,36 @@ int main(int argc, char **argv) {
             require(i < n);
         }
     }
-    writeFile(argv[1], matrix(rows, n, g));
+    // Retain the forest. Discard 1,503 isolated inputs that occur in
+    // relatively short rows. Only the resulting subtable goes to Lean.
+    constexpr Word keep = 551500;
+    require(n == 553003);
+    vector<bool> fixed(n);
+    vector<Nat> score(n);
+    for (Word j = 0; j < rows.size(); ++j) {
+        for (Word i : rows[j].input) {
+            if (j < g) fixed[i] = true;
+            else score[i] += 100000 / rows[j].input.size();
+        }
+    }
+    Words order, idx(n);
+    for (Word i = 0; i < n; ++i) if (!fixed[i]) order.push_back(i);
+    require(order.size() >= n - keep);
+    stable_sort(order.begin(), order.end(), [&](Word i, Word j) { return score[i] > score[j]; });
+    vector<bool> drop(n);
+    for (Word k = 0; k < n - keep; ++k) drop[order[k]] = true;
+    Word count = 0;
+    for (Word i = 0; i < n; ++i) if (!drop[i]) {
+        idx[i] = count;
+        primes[count++] = primes[i];
+    }
+    require(count == keep);
+    primes.resize(keep);
+    for (Row &row : rows) {
+        erase_if(row.input, [&](Word i) { return drop[i]; });
+        require(!row.input.empty());
+        for (Word &i : row.input) i = idx[i];
+    }
+    writeFile(argv[1], matrix(rows, keep, g));
     writeFile(argv[2], Pratt().pack(primes));
 }

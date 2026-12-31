@@ -6,6 +6,10 @@ Dates use Japan Standard Time. Each entry links to the version it describes. Cor
 
 ## December 31, 2026
 
+### [Sigma4](PROBLEM.md#sigma4) · Using central counts to predict other rows
+
+The [conditional comparison](Sigma4/S4Lean/Local.lean) and [triple calculation](Sigma4/S4Lean/Triple.lean) replace the [integer-weight proof](https://github.com/Masahiro705/lean-problems/tree/37e1f2e5565818aad40212c335283735e98fd4ee/Sigma4). The new proof uses 551,500 primes. Removing the predictors reverses the integer comparison on this table. The local proof, decoder and verifier now build from this repository and Mathlib.
+
 ### [GaussSecond](PROBLEM.md#gausssecond) · From proper classes to the bound on genera
 
 The [class group proof](GaussSecond/CLASSICAL-JA.md) constructs composition on proper classes and counts ambiguous classes for all nonsquare determinants. Both branches of the reciprocity proof now use the bound of art. 261 on complete genus characters. [Two CI jobs](.github/workflows/gauss-second.yml) independently check the class group and descent proofs.
@@ -16,7 +20,7 @@ The [reconstruction](GaussSecond/RESEARCH.md) formalizes composition, proper equ
 
 ### [Sigma4](PROBLEM.md#sigma4) · A second-moment proof
 
-[The formalization](Sigma4/) reuses [magna’s forest and certificate](https://github.com/magna2645/sigma4-noninjectivity/tree/9c7f0b21626408b94371b42453cdb8e48aa37bdc). The [flip identity](Sigma4/S4Lean/Moment2.lean) and an [integer-weight estimate](Sigma4/S4Lean/Quadratic.lean) replace the distribution calculation. The [verification record](Sigma4/VERIFICATION.md) separates independent replay from the compiled evaluation of the input.
+[The formalization](https://github.com/Masahiro705/lean-problems/tree/061ae3c6fd55b85c2f55b8491265b03798f67c36/Sigma4/) reuses [magna’s forest and certificate](https://github.com/magna2645/sigma4-noninjectivity/tree/9c7f0b21626408b94371b42453cdb8e48aa37bdc). The [flip identity](https://github.com/Masahiro705/lean-problems/blob/061ae3c6fd55b85c2f55b8491265b03798f67c36/Sigma4/S4Lean/Moment2.lean) and an [integer-weight estimate](https://github.com/Masahiro705/lean-problems/blob/061ae3c6fd55b85c2f55b8491265b03798f67c36/Sigma4/S4Lean/Quadratic.lean) replace the distribution calculation. The [verification record](https://github.com/Masahiro705/lean-problems/blob/061ae3c6fd55b85c2f55b8491265b03798f67c36/Sigma4/VERIFICATION.md) separates independent replay from the compiled evaluation of the input.
 
 ## December 30, 2026
 

@@ -1,4 +1,4 @@
-import S4Lean.Core
+import S4Lean.Decode
 import Certificate.Data
 
 namespace Sigma4

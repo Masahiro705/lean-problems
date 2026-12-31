@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   check:
-    name: Integer weights and 553,003 prime inputs
+    name: Conditional ATG comparison on 551,500 primes
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
@@ -47,12 +47,11 @@ jobs:
           echo 'ffc7a69740a5c2c53a9a580221adf0b5cb3ce405679e312a356e42f16492a621  con-leche' | sha256sum -c -
           chmod +x con-leche
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
-      - name: Pin the sources and fetch just the required Mathlib imports
+      - name: Fetch the pinned Mathlib imports
         run: |
           test ! -e .lake
-          python3 prepare.py
           lean --version
-          mapfile -t mods < <(awk '/^import Mathlib\./ {print $2}' S4Lean/*.lean | sort -u)
+          mapfile -t mods < <(awk '/^(public )?(meta )?import Mathlib\./ {print $NF}' S4Lean/*.lean | sort -u)
           lake exe cache get "${mods[@]}"
           git diff --exit-code HEAD -- lake-manifest.json
           python3 - <<'PY'

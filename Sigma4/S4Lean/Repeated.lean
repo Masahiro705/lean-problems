@@ -1,6 +1,8 @@
 import S4Lean.Compute
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
 
 /-!
 # Bounding the second moment with repeated colors
@@ -14,9 +16,9 @@ namespace Sigma4
 open Finset
 
 private theorem color_card {d : ℕ} {color lo hi : Fin d → ℕ}
-    (h : spanTest d color lo hi = true) (i : Fin d) :
+    (h : spans d color lo hi = true) (i : Fin d) :
     #{j | color j = color i} ≤ hi i - lo i := by
-  simp only [spanTest, Bool.and_eq_true, every_iff, decide_eq_true_eq] at h
+  simp only [spans, Bool.and_eq_true, every_iff, decide_eq_true_eq] at h
   obtain ⟨adj, bounds⟩ := h
   have mono : Monotone color := by
     cases d with
@@ -44,54 +46,42 @@ private theorem color_card {d : ℕ} {color lo hi : Fin d → ℕ}
     have le := mono (show (⟨hi i, hr⟩ : Fin d) ≤ j from hj)
     exact (of_decide_eq_true right).not_ge (eq ▸ le)
 
-/-- The moment bound uses the number of ordered same-color pairs,
-including pairs of repeated occurrences of a single input. -/
-theorem repeated_moment (d : ℕ) (color lo hi : Fin d → ℕ) {A : Type} [Fintype A]
-    (bit : A → Fin d → Bool) (flip : ℕ → A ≃ A)
-    (hflip : ∀ c x k, bit (flip c x) k = (decide (color k = c) ^^ bit x k))
-    (f : A → Fin (d+1)) (hf : ∀ x, (f x).val = ∑ k, if bit x k then 1 else 0)
-    (a : ℕ) (h : spanTest d color lo hi = true) :
-    ∑ x, penalty d a (f x).val ≤ Fintype.card A * (a * total d (fun k => hi k - lo k)) := by
-  let s (x : A) (i : Fin d) : ℤ := if bit x i then 1 else -1
-  have cross (i j : Fin d) : ∑ x, s x i * s x j ≤
-      if color j = color i then (Fintype.card A : ℤ) else 0 := by
-    split
-    · have unit (x : A) : s x i * s x j ≤ 1 := by
-        unfold s
-        split <;> split <;> decide
-      simpa using (sum_le_sum (s := univ) fun x _ => unit x)
-    · rename_i ne
-      have sign (x : A) :
-          s (flip (color i) x) i * s (flip (color i) x) j = -(s x i * s x j) := by
-        simp only [s, hflip, ne, decide_false, decide_true, Bool.true_xor, Bool.false_xor]
-        cases bit x i <;> cases bit x j <;> decide
-      have e := Equiv.sum_comp (flip (color i)) (fun x => s x i * s x j)
-      simp only [sign, sum_neg_distrib] at e
-      omega
-  have pairBound (i : Fin d) :
-      (∑ j, ∑ x, s x i * s x j) ≤ (Fintype.card A : ℤ) * ↑(hi i - lo i) := by
-    refine (sum_le_sum (fun j _ => cross i j)).trans ?_
-    rw [← sum_filter, sum_const, nsmul_eq_mul, mul_comm]
-    exact mul_le_mul_of_nonneg_left (Int.ofNat_le.mpr (color_card h i)) (Int.natCast_nonneg _)
-  have center (x : A) : ∑ i, s x i = 2 * ((f x).val : ℤ) - d := by
-    have hs (i : Fin d) : s x i = 2 * ((if bit x i then 1 else 0 : ℕ) : ℤ) - 1 := by
-      unfold s
-      split <;> decide
-    simp only [hs, sum_sub_distrib, ← mul_sum, ← Nat.cast_sum, sum_const,
-      card_univ, nsmul_eq_mul, mul_one, ← hf, Fintype.card_fin]
-  have point (x : A) : (penalty d a (f x).val : ℤ) = a * (∑ i, s x i)^2 := by
-    rw [center, penalty, Nat.cast_mul, Nat.cast_pow]
-    rw [show 2 * (f x).val - d + (d - 2 * (f x).val) =
-      (2 * ((f x).val : ℤ) - d).natAbs by omega, Int.natAbs_sq]
-  have moment : (∑ x, (∑ i, s x i)^2) ≤
-      (Fintype.card A : ℤ) * ∑ i, ↑(hi i - lo i) := by
+/-- A color class of size k charges each member at most k times
+its individual second moment, even if positions repeat. -/
+theorem repeated_moment (d : ℕ) (color lo hi cost : Fin d → ℕ) {A : Type} [Fintype A]
+    (z : A → Fin d → ℝ) (flip : ℕ → A ≃ A)
+    (toggle : ∀ c x i, z (flip c x) i = if color i = c then -z x i else z x i)
+    (m : ∀ i, ∑ x, (z x i)^2 ≤ (Fintype.card A : ℝ) * cost i)
+    (h : spans d color lo hi = true) :
+    ∑ x, (∑ i, z x i)^2 ≤ (Fintype.card A : ℝ) * (total d (fun i => (hi i - lo i) * cost i) : ℕ) := by
+  let a (i j : Fin d) := if color j = color i then (Fintype.card A : ℝ) * cost i else 0
+  have pair (i j : Fin d) : 2 * (∑ x, z x i * z x j) ≤ a i j + a j i := by
+    by_cases e : color j = color i
+    · simp only [a, e, ite_true]
+      rw [mul_sum]
+      refine le_trans ?_ (add_le_add (m i) (m j))
+      rw [← sum_add_distrib]
+      exact sum_le_sum fun x _ => by linarith [sq_nonneg (z x i - z x j)]
+    · have eq := Equiv.sum_comp (flip (color i)) (fun x => z x i * z x j)
+      simp only [toggle, e, ite_true, ite_false, neg_mul, sum_neg_distrib] at eq
+      simp only [a, e, Ne.symm e, ite_false]
+      linarith
+  have all : 2 * (∑ x, (∑ i, z x i)^2) ≤ 2 * (∑ i, ∑ j, a i j) := by
+    have t := sum_le_sum (s := univ) fun i _ => sum_le_sum (s := univ) fun j _ => pair i j
+    simp only [← mul_sum, sum_add_distrib] at t
+    rw [sum_comm (f := fun i j => a j i), ← two_mul] at t
     simp only [sq, sum_mul_sum]
-    rw [sum_comm, mul_sum]
-    exact sum_le_sum fun i _ => by rw [sum_comm]; exact pairBound i
-  rw [total_eq]
-  have hm := mul_le_mul_of_nonneg_left moment (Int.natCast_nonneg a)
-  rw [mul_sum, mul_left_comm (a : ℤ) (Fintype.card A : ℤ)] at hm
-  simp only [← point] at hm
-  exact_mod_cast hm
+    rw [sum_comm]
+    simp_rw [show ∀ i, (∑ x, ∑ j, z x i * z x j) = ∑ j, ∑ x, z x i * z x j from
+      fun _ => sum_comm]
+    exact t
+  refine (le_of_mul_le_mul_left all (by norm_num : (0:ℝ) < 2)).trans ?_
+  rw [total_eq, Nat.cast_sum, mul_sum]
+  refine sum_le_sum fun i _ => ?_
+  unfold a
+  rw [← sum_filter, sum_const, nsmul_eq_mul, mul_left_comm, Nat.cast_mul]
+  exact mul_le_mul_of_nonneg_left
+    (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (color_card h i)) (Nat.cast_nonneg _))
+    (Nat.cast_nonneg _)
 
 end Sigma4
