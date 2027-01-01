@@ -6,6 +6,14 @@ This collection follows mathematical problems through successive proofs, computa
 
 ## January 1, 2027
 
+### [Finite circles · Homotopy classes of maps](FiniteCircle/)
+
+[![FiniteCircle](https://github.com/Masahiro705/lean-problems/actions/workflows/finite-circle.yml/badge.svg?branch=main)](https://github.com/Masahiro705/lean-problems/actions/workflows/finite-circle.yml)
+
+For the alternating finite circles of sizes $2m,2n$, winding $k$ gives one class if $|k|n<m$, no map if $|k|n>m$, and $n$ distinct isolated maps when $|k|n=m$. Thus there are $2\lfloor m/n\rfloor+1$ homotopy classes unless $n\mid m$, when there are $2(m/n)-1+2n$. The proof constructs actual comparison chains and relates them to ordinary continuous-map homotopy. Beat-point insertions and removals extend the classification to spaces of arbitrary size, including odd sizes, with crown homotopy cores.
+
+[Main theorem](FiniteCircle/FiniteCircle/Endpoints.lean) · [Count](FiniteCircle/FiniteCircle/Cardinality.lean) · [Japanese proof](FiniteCircle/PROOF-JA.md) · [Verification](FiniteCircle/VERIFICATION.md) · [Catalogue](PROBLEM.md#finitecircle)
+
 ### [Euclidean triangles · Side and angle data](TriangleData/)
 
 [![TriangleData](https://github.com/Masahiro705/lean-problems/actions/workflows/triangle-data.yml/badge.svg?branch=main)](https://github.com/Masahiro705/lean-problems/actions/workflows/triangle-data.yml)

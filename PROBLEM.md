@@ -4,6 +4,7 @@
 
 | ID | Area | Current result | Evidence |
 |---|---|---|---|
+| [FiniteCircle](#finitecircle) | Finite topology | Exact homotopy classes and count between crowns, including arbitrary crown cores | [Proof](FiniteCircle/FiniteCircle/Endpoints.lean) · [Audit](FiniteCircle/VERIFICATION.md) |
 | [TriangleData](#triangledata) | Euclidean geometry | Six equivalent tests and uniqueness up to congruence | [Proof](TriangleData/TriangleData.lean) · [Audit](TriangleData/VERIFICATION.md) |
 | [GaussFourth](#gaussfourth) | Quadratic Gauss sums | Gauss’s original finite-prime product (§32), and reciprocity (§33) | [Proof](GaussFourth/GaussFourth/Product.lean) · [Audit](GaussFourth/VERIFICATION.md) |
 | [26Jyoyakesshyo](#26jyoyakesshyo) | Olympiad mathematics | Six final-round solutions | [Statements and proofs](26Jyoyakesshyo/README.md) · [Audit](26Jyoyakesshyo/Audit.lean) |
@@ -11,6 +12,16 @@
 | [Sigma4](#sigma4) | Multiplicative number theory | Non-injectivity of $\sigma_4$ on positive integers | [Proof](Sigma4/Sigma4.lean) · [Audit](Sigma4/VERIFICATION.md) |
 | [FLT](#flt) | Diophantine equations | Fermat’s Last Theorem for every $n\ge 3$ | [Proof](FLT/FLT.lean) · [Audit](FLT/VERIFICATION.md) |
 | [Erdos796](#erdos796) | Multiplicative combinatorics | Second-order asymptotic with $189495/100000<c<5137/1000$ | [Proof](Erdos796/Erdos796/ImprovedProof.lean) · [Audit](Erdos796/VERIFICATION.md) |
+
+## FiniteCircle
+
+**Unbased homotopy classes between finite circles**
+
+For the $2m$-point and $2n$-point alternating crowns, let $k$ be the winding number obtained by summing signed edge displacements and dividing by $2n$. There is one class when $|k|n<m$, $n$ singleton classes when $|k|n=m$, and no maps otherwise. The [proof](FiniteCircle/FiniteCircle/Endpoints.lean) connects finite comparison chains with actual topological homotopy. [Class codes and exact count](FiniteCircle/FiniteCircle/Cardinality.lean) derive the resulting piecewise integer formula. [The generalization](FiniteCircle/FiniteCircle/Spaces.lean) applies to any spaces homotopy equivalent to the respective crowns; [the insertion theorem](FiniteCircle/FiniteCircle/Insert.lean) gives a five-point circle, and the core crowns have no beat points.
+
+[Japanese derivation](FiniteCircle/PROOF-JA.md) · [Previous work](FiniteCircle/APPENDIX.md) · [Verification](FiniteCircle/VERIFICATION.md) · [Independent CI](.github/workflows/finite-circle.yml)
+
+---
 
 ## TriangleData
 

@@ -1,0 +1,66 @@
+name: FiniteCircle
+on:
+  push:
+    paths:
+      - 'FiniteCircle/**'
+      - '.github/workflows/finite-circle.yml'
+  pull_request:
+    paths:
+      - 'FiniteCircle/**'
+      - '.github/workflows/finite-circle.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    name: Finite crown maps and ordinary homotopy
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      LEAN_NUM_THREADS: 2
+    defaults:
+      run:
+        shell: bash
+        working-directory: FiniteCircle
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Extract pinned independent checker
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          cd "$RUNNER_TEMP/bin"
+          curl --retry 3 -fsSL https://github.com/leanprover/lean4/releases/download/v4.38.0-rc2/lean-4.38.0-rc2-linux.tar.zst |
+            tar --zstd -xOf - lean-4.38.0-rc2-linux/bin/con-leche > con-leche
+          echo 'ffc7a69740a5c2c53a9a580221adf0b5cb3ce405679e312a356e42f16492a621  con-leche' | sha256sum -c -
+          chmod +x con-leche
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Fetch locked Mathlib cache
+        run: |
+          test ! -e .lake
+          lean --version
+          mapfile -t mods < <(awk '/^import Mathlib\./ {print $2}' FiniteCircle/*.lean | sort -u)
+          lake exe cache get "${mods[@]}"
+          git diff --exit-code HEAD -- lake-manifest.json
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+          lock = json.loads(pathlib.Path("lake-manifest.json").read_text())
+          for pkg in lock["packages"]:
+              path = pathlib.Path(lock["packagesDir"]) / pkg["name"]
+              sha = subprocess.check_output(["git", "-C", path, "rev-parse", "HEAD"], text=True).strip()
+              assert sha == pkg["rev"], (path, sha)
+          PY
+      - name: Build, audit axioms and dependencies, replay
+        run: bash audit.sh
+      - name: Retain verification logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: FiniteCircle-audit
+          path: FiniteCircle/.lake/finite-circle-audit/*
+          include-hidden-files: true
+          if-no-files-found: ignore
