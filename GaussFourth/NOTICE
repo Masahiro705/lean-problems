@@ -1,0 +1,4 @@
+This project adapts portions of Google DeepMind's formal-papers and The Tau Ceti contributors'
+TauCeti; both are licensed under Apache License 2.0. See APPENDIX.md for precise sources,
+original theorem names, and scope of modifications. The finite CRT product and Gauss §§32–33
+theorems are new integration proofs; the imported signed phase evaluation is not original.

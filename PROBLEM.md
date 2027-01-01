@@ -4,11 +4,24 @@
 
 | ID | Area | Current result | Evidence |
 |---|---|---|---|
+| [GaussFourth](#gaussfourth) | Quadratic Gauss sums | Gauss’s original finite-prime product (§32), and reciprocity (§33) | [Proof](GaussFourth/GaussFourth/Product.lean) · [Audit](GaussFourth/VERIFICATION.md) |
 | [26Jyoyakesshyo](#26jyoyakesshyo) | Olympiad mathematics | Six final-round solutions | [Statements and proofs](26Jyoyakesshyo/README.md) · [Audit](26Jyoyakesshyo/Audit.lean) |
 | [GaussSecond](#gausssecond) | Binary quadratic forms | Quadratic reciprocity and its three supplementary laws | [Class group](GaussSecond/GaussSecond/Classical/Law.lean) · [Descent](GaussSecond/GaussSecond/Reciprocity.lean) · [Audit](GaussSecond/VERIFICATION.md) |
 | [Sigma4](#sigma4) | Multiplicative number theory | Non-injectivity of $\sigma_4$ on positive integers | [Proof](Sigma4/Sigma4.lean) · [Audit](Sigma4/VERIFICATION.md) |
 | [FLT](#flt) | Diophantine equations | Fermat’s Last Theorem for every $n\ge 3$ | [Proof](FLT/FLT.lean) · [Audit](FLT/VERIFICATION.md) |
 | [Erdos796](#erdos796) | Multiplicative combinatorics | Second-order asymptotic with $189495/100000<c<5137/1000$ | [Proof](Erdos796/Erdos796/ImprovedProof.lean) · [Audit](Erdos796/VERIFICATION.md) |
+
+## GaussFourth
+
+**Quadratic reciprocity · Gauss's fourth proof, Summatio §§32–33**
+
+Let N be the product of a finite set of distinct odd primes, and let m count those congruent to 3 modulo 4. The Legendre-symbol product $\prod_{p\mid N}(N/p\mid p)$ equals $(-1)^{m(m-1)/2}$. The two-prime specialization is the ordinary quadratic reciprocity law.
+
+The [proof](GaussFourth/GaussFourth/Product.lean) reduces the general statement to the exact signed Gauss-sum evaluation by a twisted CRT substitution and finite product identity. [Appendix](GaussFourth/APPENDIX.md) credits the signed evaluation and square-fiber ingredients and describes the new integration proof and comparisons with other Lean routes. The [audit](GaussFourth/VERIFICATION.md) checks prior reciprocal-law dependencies and independent replay.
+
+[Japanese derivation](GaussFourth/RESEARCH-JA.md) · [Original source §§32–33](https://la.wikisource.org/wiki/Summatio_quarundam_serierum_singularium#32.) · [Dedicated CI](.github/workflows/gauss-fourth.yml)
+
+---
 
 ## 26Jyoyakesshyo
 

@@ -4,6 +4,16 @@
 
 This collection follows mathematical problems through successive proofs, computations and revisions in Lean 4. Each entry identifies the exact statement checked, the earlier work it uses and the questions that remain.
 
+## January 1, 2027
+
+### [Quadratic reciprocity · Gauss’s fourth proof](GaussFourth/)
+
+[![GaussFourth](https://github.com/Masahiro705/lean-problems/actions/workflows/gauss-fourth.yml/badge.svg?branch=main)](https://github.com/Masahiro705/lean-problems/actions/workflows/gauss-fourth.yml)
+
+Gauss's original §32 compares the exact phases for an arbitrary product N of distinct odd primes. The product of the Legendre symbols $(N/p\mid p)$ is $(-1)^{m(m-1)/2}$, where $m$ counts primes congruent to three modulo four. The two-prime case §33 yields quadratic reciprocity. The proof uses twisted CRT factorization and the signed complex Gauss-sum evaluation, independently of prior reciprocity theorems.
+
+[Proof](GaussFourth/GaussFourth/Product.lean) · [Japanese proof notes](GaussFourth/RESEARCH-JA.md) · [Appendix: previous Lean implementations](GaussFourth/APPENDIX.md) · [Verification](GaussFourth/VERIFICATION.md) · [Catalogue](PROBLEM.md#gaussfourth)
+
 ## December 31, 2026
 
 ### [2026 Joya finals · Six problems](26Jyoyakesshyo/)

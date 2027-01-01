@@ -4,6 +4,12 @@
 
 Dates use Japan Standard Time. Each entry links to the version it describes. Corrections identify the affected result and retain a link to the earlier version.
 
+## January 1, 2027
+
+### [GaussFourth](PROBLEM.md#gaussfourth) · Signed Gauss sums and the finite-prime product
+
+Added [Gauss’s fourth proof §§32–33](GaussFourth/GaussFourth/Product.lean) with the full finite-prime theorem and the ordinary two-prime specialization. The [appendix](GaussFourth/APPENDIX.md) identifies the reused exact-phase and square-fiber mathematics and newly proved CRT factorization and product comparison. The [verification record](GaussFourth/VERIFICATION.md) checks statement, axiom and dependency closure and independent replay, including the original example N=1155.
+
 ## December 31, 2026
 
 ### [26Jyoyakesshyo](PROBLEM.md#26jyoyakesshyo) · Six final-round problems
