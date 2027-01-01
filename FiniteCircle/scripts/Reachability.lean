@@ -68,7 +68,17 @@ def main (names : List String) : IO Unit := do
       (`FiniteCircle.class_count_closed, `FiniteCircle.code_injective),
       (`FiniteCircle.class_count_closed, `FiniteCircle.code_surjective),
       (`FiniteCircle.five_to_four, `FiniteCircle.general_count),
-      (`FiniteCircle.any_space_count, `FiniteCircle.topCoreClasses)] do
+      (`FiniteCircle.any_space_count, `FiniteCircle.topCoreClasses),
+      (`FiniteCircle.winding_comp, `FiniteCircle.period_mul),
+      (`FiniteCircle.winding_comp, `FiniteCircle.increment_project),
+      (`FiniteCircle.saturated_comp, `FiniteCircle.saturated_formula),
+      (`FiniteCircle.Circle.realize_comp, `FiniteCircle.saturated_comp),
+      (`FiniteCircle.Circle.realize_comp, `FiniteCircle.winding_comp),
+      (`FiniteCircle.CircleModel.encode_comp, `FiniteCircle.topCore_comp),
+      (`FiniteCircle.CircleModel.encode_comp, `FiniteCircle.Circle.realize_comp),
+      (`FiniteCircle.modelEnd_spec, `FiniteCircle.Circle.symmetry_comp),
+      (`FiniteCircle.modelEnd_spec, `FiniteCircle.Circle.realize_comp),
+      (`FiniteCircle.modelEnd_spec, `FiniteCircle.Circle.vertex_coord)] do
     let path ← proofPath env start goal
     IO.println s!"proof-path\t{String.intercalate " → " (path.map toString)}"
   for n in full.toList do

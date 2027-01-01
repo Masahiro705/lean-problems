@@ -1,3 +1,4 @@
+import Mathlib.Tactic.LinearCombination
 import FiniteCircle.Lift
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 

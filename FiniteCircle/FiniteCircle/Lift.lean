@@ -1,4 +1,7 @@
-import Mathlib.Tactic
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
 import Mathlib.Data.Int.Interval
 
 /-! Integer lifts of monotone maps between crowns.

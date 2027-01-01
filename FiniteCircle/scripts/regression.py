@@ -57,3 +57,47 @@ if __name__ == "__main__":
             print(f"C_{m} -> C_{n}: {a} maps, {b} classes")
     assert maps==150368
     print(f"Independent exhaustive regression: {maps} maps, {classes} classes.")
+
+
+def check_compositions():
+    # Compare pointwise composites with both branches of the code law.
+    def code(a, q):
+        k = winding(a, q)
+        if abs(k) * q == len(a):
+            return k, a[0]
+        return k, None
+
+    def verify(f, g, r, cf, cg):
+        h = tuple(g[x] for x in f)
+        k, a = cf
+        l, b = cg
+        seed = None
+        if a is not None and b is not None:
+            t = 1 if l > 0 else -1
+            seed = (b + t*a) % r
+        assert code(h, r) == (l*k, seed), (f, g, h)
+
+    sizes = (4, 6)
+    data = {(p, q): [(a, code(a, q)) for a in all_maps(p, q)]
+            for p in sizes for q in sizes}
+    pairs = 0
+    for (p, q), src in data.items():
+        for r in sizes:
+            for f, cf in src:
+                for g, cg in data[q, r]:
+                    verify(f, g, r, cf, cg)
+                    pairs += 1
+    # Both slopes and all seeds for C_8 -> C_4 -> C_2, winding ±2 at each stage.
+    def saturated(p, q):
+        for s in (1, -1):
+            for a in range(0, q, 2):
+                yield tuple((a + s*i) % q for i in range(p))
+    for f in saturated(16, 8):
+        for g in saturated(8, 4):
+            verify(f, g, 4, code(f, 8), code(g, 4))
+            pairs += 1
+    print(f"Composition regression: {pairs} map pairs.")
+
+
+if __name__ == "__main__":
+    check_compositions()

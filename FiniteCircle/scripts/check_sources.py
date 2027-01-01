@@ -12,7 +12,7 @@ for path in src:
             ns.append(line.split()[1])
         elif line.startswith("end ") and ns and ns[-1] == line.split()[1]:
             ns.pop()
-        mt = re.match(r"^(?:theorem|lemma) ([\w.']+)", line)
+        mt = re.match(r"^(?:@\[[^\]]+\]\s+)*(?:theorem|lemma) ([\w.']+)", line)
         if mt:
             names.add(".".join(ns + [mt[1]]))
 

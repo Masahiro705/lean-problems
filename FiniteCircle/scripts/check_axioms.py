@@ -16,7 +16,7 @@ def audit_names(source):
 def check(source, log):
     expected = audit_names(source)
     reports = re.findall(
-        r"'([^'\n]+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", log
+        r"'([^\n ]+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", log
     )
     if sorted(name for name, _ in reports) != sorted(expected):
         raise ValueError("Missing, duplicate or unexpected Lean output")

@@ -12,7 +12,45 @@ For a continuous map C_m → C_n, lift its closed walk to the integers: each sou
 
 Consequently, writing q=⌊m/n⌋, the number of unbased homotopy classes is 2q+1 when n does not divide m, and 2q−1+2n when it does. The same formula holds for **any** topological spaces equipped with actual homotopy equivalences to the two crowns; in particular it survives inserting or deleting beat points, regardless of original cardinality.
 
-## Main endpoints
+## Composition and the homotopy category
+
+Write the two maps as `C_m → C_n → C_p`, first `f`, then `g`. The code
+for the composite is computed by [Circle.compose](FiniteCircle/CodeComposition.lean).
+The winding is always `w(g) * w(f)`.
+
+| Inputs | Code of the composite |
+|---|---|
+| At least one strict, i.e. `abs(w(f)) * n < m` or `abs(w(g)) * p < n` | Strict, with winding `w(g) * w(f)` |
+| Both saturated, with lifts `a + s*i` and `b + t*i` | Saturated, with seed `(b + t*a) mod (2*p)` and slope `t*s` |
+
+Here seeds are even vertices, slopes are ±1, and the identity has seed 0 and
+slope +1. A saturated map can have winding of magnitude larger than one.
+`Circle.realize_comp` proves the arithmetic rule agrees with composition of
+actual maps modulo ordinary homotopy. In category notation `f ≫ g` means
+`g ∘ f`, written `g * f` in the endomorphism monoid.
+
+For each `m ≥ 2`, there is a multiplicative equivalence
+
+```lean
+Circle.endEquiv (A : Circle) :
+    TopClasses A.space A.space ≃* WithZero (DihedralGroup A.m)
+```
+
+The group has order `2*m`. Its rotation `r i` acts by `x ↦ x + 2*i` and its
+reflection `sr i` by `x ↦ -x - 2*i` on vertices. This also works at `m = 2`,
+where the group is the Klein four group. The added zero is the constant class.
+A choice of crown comparison per space gives the same description for
+nonminimal models, including those with an odd number of points.
+
+| File | Main results |
+|---|---|
+| [Composition](FiniteCircle/Composition.lean) | `winding_comp`, `saturated_comp` on arbitrary composable crown maps |
+| [HomotopyCategory](FiniteCircle/HomotopyCategory.lean) | `topCore_comp`, `topCoreEnd`, category of spaces with a chosen crown comparison |
+| [CodeComposition](FiniteCircle/CodeComposition.lean) | `Circle.compose`, `Circle.realize_comp`, `CircleModel.encode_comp`, category of codes |
+| [Equivalence](FiniteCircle/Equivalence.lean) | `CircleModel.classification_equivalence`, `CircleModel.windingNumber_comp` |
+| [Dihedral](FiniteCircle/Dihedral.lean) | `Circle.endEquiv`, `Circle.zero_iff_constant`, `modelEndEquiv`, `modelEnd_spec` |
+
+## Classification and counting
 
 | File | Theorem or definition |
 |---|---|

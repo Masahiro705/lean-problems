@@ -1,4 +1,3 @@
-import Mathlib.Tactic
 import Mathlib.Order.Hom.Basic
 import Mathlib.Topology.Homotopy.Basic
 
