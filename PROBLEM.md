@@ -2,109 +2,22 @@
 
 [Home](README.md) · [History](history.md) · [Entry guide](#recording-an-entry)
 
-| ID | Area | Current result | Evidence |
-|---|---|---|---|
-| [FiniteCircle](#finitecircle) | Finite topology | Exact homotopy classes and count between crowns, including arbitrary crown cores | [Proof](FiniteCircle/FiniteCircle/Endpoints.lean) · [Audit](FiniteCircle/VERIFICATION.md) |
-| [TriangleData](#triangledata) | Euclidean geometry | Six equivalent tests and uniqueness up to congruence | [Proof](TriangleData/TriangleData.lean) · [Audit](TriangleData/VERIFICATION.md) |
-| [GaussFourth](#gaussfourth) | Quadratic Gauss sums | Gauss’s original finite-prime product (§32), and reciprocity (§33) | [Proof](GaussFourth/GaussFourth/Product.lean) · [Audit](GaussFourth/VERIFICATION.md) |
-| [26Jyoyakesshyo](#26jyoyakesshyo) | Olympiad mathematics | Six final-round solutions | [Statements and proofs](26Jyoyakesshyo/README.md) · [Audit](26Jyoyakesshyo/Audit.lean) |
-| [GaussSecond](#gausssecond) | Binary quadratic forms | Quadratic reciprocity and its three supplementary laws | [Class group](GaussSecond/GaussSecond/Classical/Law.lean) · [Descent](GaussSecond/GaussSecond/Reciprocity.lean) · [Audit](GaussSecond/VERIFICATION.md) |
-| [Sigma4](#sigma4) | Multiplicative number theory | Non-injectivity of $\sigma_4$ on positive integers | [Proof](Sigma4/Sigma4.lean) · [Audit](Sigma4/VERIFICATION.md) |
-| [FLT](#flt) | Diophantine equations | Fermat’s Last Theorem for every $n\ge 3$ | [Proof](FLT/FLT.lean) · [Audit](FLT/VERIFICATION.md) |
-| [Erdos796](#erdos796) | Multiplicative combinatorics | Second-order asymptotic with $189495/100000<c<5137/1000$ | [Proof](Erdos796/Erdos796/ImprovedProof.lean) · [Audit](Erdos796/VERIFICATION.md) |
+Catalogue numbers are permanent and record the order of first addition to `main`, from oldest to newest. Each number links to the first commit that added the project; proof revisions do not change the number.
 
-## FiniteCircle
-
-**Unbased homotopy classes between finite circles**
-
-For the $2m$-point and $2n$-point alternating crowns, let $k$ be the winding number obtained by summing signed edge displacements and dividing by $2n$. There is one class when $|k|n<m$, $n$ singleton classes when $|k|n=m$, and no maps otherwise. The [proof](FiniteCircle/FiniteCircle/Endpoints.lean) connects finite comparison chains with actual topological homotopy. [Class codes and exact count](FiniteCircle/FiniteCircle/Cardinality.lean) derive the resulting piecewise integer formula. [The generalization](FiniteCircle/FiniteCircle/Spaces.lean) applies to any spaces homotopy equivalent to the respective crowns; [the insertion theorem](FiniteCircle/FiniteCircle/Insert.lean) gives a five-point circle, and the core crowns have no beat points.
-
-[Japanese derivation](FiniteCircle/PROOF-JA.md) · [Previous work](FiniteCircle/APPENDIX.md) · [Verification](FiniteCircle/VERIFICATION.md) · [Independent CI](.github/workflows/finite-circle.yml)
-
----
-
-## TriangleData
-
-**Euclidean triangles from independent side and angle data**
-
-For $a,b,c>0$ and $A,B,C$ strictly between zero and $\pi$, [`TriangleData.full`](TriangleData/TriangleData.lean) characterizes the existence of noncollinear points realizing all six measurements. Either cosine system implies the angle sum. Given both the sine ratios and the symmetric quadratic equality, the angle sum is equivalent to $a\le b+c$, $b\le c+a$ and $c\le a+b$. The [direct proof](TriangleData/TriangleData/WeakTriangle.lean) derives all three cosine equations and then strict inequalities. The realizing congruence class is unique and so is the ambient isometry matching any two labelled realizations.
-
-The [Japanese proof](TriangleData/PROOF-JA.md) develops the equivalence discussed by [Sin Hitotumatu](https://same.su-gaku.net/sankakudouchi) and gives three counterexamples without the angle sum. The [dependency and replay audit](TriangleData/VERIFICATION.md) checks that the only reachable Mathlib Euclidean geometry declarations are the two angle definitions.
-
-[Scope and reproduction](TriangleData/README.md) · [Independent CI](.github/workflows/triangle-data.yml)
-
----
-
-## GaussFourth
-
-**Quadratic reciprocity · Gauss's fourth proof, Summatio §§32–33**
-
-Let N be the product of a finite set of distinct odd primes, and let m count those congruent to 3 modulo 4. The Legendre-symbol product $\prod_{p\mid N}(N/p\mid p)$ equals $(-1)^{m(m-1)/2}$. The two-prime specialization is the ordinary quadratic reciprocity law.
-
-The [proof](GaussFourth/GaussFourth/Product.lean) reduces the general statement to the exact signed Gauss-sum evaluation by a twisted CRT substitution and finite product identity. [Appendix](GaussFourth/APPENDIX.md) credits the signed evaluation and square-fiber ingredients and describes the new integration proof and comparisons with other Lean routes. The [audit](GaussFourth/VERIFICATION.md) checks prior reciprocal-law dependencies and independent replay.
-
-[Japanese derivation](GaussFourth/RESEARCH-JA.md) · [Original source §§32–33](https://la.wikisource.org/wiki/Summatio_quarundam_serierum_singularium#32.) · [Dedicated CI](.github/workflows/gauss-fourth.yml)
-
----
-
-## 26Jyoyakesshyo
-
-**2026 Joya finals · Six problems**
-
-[Source post by @1468_math](https://x.com/1468_math/status/2138575897838121407) · [Statements and solutions in Japanese](26Jyoyakesshyo/README.md) · [Diagram](26Jyoyakesshyo/Problem3.svg) · [Audit](26Jyoyakesshyo/Audit.lean)
-
-The statements use the six supplied Japanese questions in order. The final statements are `Jyoya.Problem3.full` and `Jyoya.ProblemN.solution` for $N=1,2,4,5,6$. The [semantic checks](26Jyoyakesshyo/Jyoya/Semantics/) are included in the same library and independent replay.
-
-1. [Divisors](26Jyoyakesshyo/Jyoya/Problem1.lean) characterize the positive products of consecutive integers.
-2. [Cyclic intervals](26Jyoyakesshyo/Jyoya/Problem2.lean) require exactly $n-\gcd(n,k)$ simultaneous intersection/union moves for $1\le k<n$.
-3. [Incenter geometry](26Jyoyakesshyo/Jyoya/Problem3.lean) proves existence and uniqueness of the entire construction, the order $Y,B,D,C$ and $\pi/2<\angle AHD=\angle AID<\pi$ from noncollinearity and $AB<AC$.
-4. [The functional equation](26Jyoyakesshyo/Jyoya/Problem4.lean) has exactly the reciprocal function on the positive reals.
-5. [The prime pair](26Jyoyakesshyo/Jyoya/Problem5.lean) is uniquely $(17,3)$.
-6. [The polynomial identity](26Jyoyakesshyo/Jyoya/Problem6.lean) has $2^n$ distinct degree-$n$ solutions for $n>0$. The aggregate sum of squared roots, with multiplicity, is $(4n+1)2^{n-1}$.
-
-[Lean 4.33.1 and the dependency lock](26Jyoyakesshyo/lake-manifest.json) · [Build and replay](.github/workflows/26jyoyakesshyo.yml) · [History](history.md)
-
----
-
-## GaussSecond
-
-**Quadratic reciprocity · Gauss’s second proof**
-
-[Project](GaussSecond/) · [Mathematical notes](GaussSecond/CLASSICAL-JA.md) · [Verification](GaussSecond/VERIFICATION.md) · [Gauss, Disquisitiones arithmeticae, 1801, arts. 260–262](https://www.e-rara.ch/download/pdf/1706930.pdf#page=50)
-
-For distinct odd primes $p,q$, [`GaussSecond.ClassicalProof.quadratic_reciprocity`](GaussSecond/GaussSecond/Classical/Law.lean) proves
-
-$$
-\left(\frac{p}{q}\right)\left(\frac{q}{p}\right)=(-1)^{\lfloor p/2\rfloor\lfloor q/2\rfloor}.
-$$
-
-The [supplements](GaussSecond/GaussSecond/Classical/Supplements.lean) characterize the odd primes for which $-1,2,-2$ are squares. For every nonsquare integer $D=b^2-ac$, the [proper class group](GaussSecond/GaussSecond/Classical/Group.lean) uses properly primitive forms $ax^2+2bxy+cy^2$, positive definite when $D<0$. The [ambiguous class formula](GaussSecond/GaussSecond/Classical/Ambiguous.lean) and the [complete character bound](GaussSecond/GaussSecond/Classical/Complete.lean) give the two specializations used in art. 262. The earlier [descent proof](GaussSecond/RESEARCH.md) remains available as a separate entry point.
-
-Both proofs include the signed law. The [dependency audit](GaussSecond/scripts/Reachability.lean) follows types and proof bodies across all package boundaries.
-
-## Sigma4
-
-**Non-injectivity of the sum of fourth powers of divisors**
-
-[Project](Sigma4/) · [Proof notes](Sigma4/RESEARCH.md) · [Verification](Sigma4/VERIFICATION.md) · [Earlier Lean proof and data](https://github.com/magna2645/sigma4-noninjectivity/tree/9c7f0b21626408b94371b42453cdb8e48aa37bdc)
-
-For $n\ge 1$, write $\sigma_4(n)=\sum_{d\mid n}d^4$. There are distinct positive integers with equal $\sigma_4$. The [root file](Sigma4/Sigma4.lean) states this both as `Sigma4.not_injective` on the subtype of positive naturals and as `Sigma4.sigma_four_not_injective` using Mathlib’s arithmetic function on inputs in `ℕ+`.
-
-The proof uses 551,500 primes selected from the combined data of magna and [Yuuki Miwa](https://hexagonmath.org/2612.11545v1). It counts central patterns on a forest of 211,070 rows and uses the majority signs from 14,873 triples in the [local ATG comparison](Sigma4/S4Lean/Local.lean) for the remaining 101,062 rows. The [implication for the exact arrays](Sigma4/S4Lean/Concrete.lean) and [one compiled computation](Sigma4/S4Lean/Evaluation.lean) are checked separately. The theorem does not identify a particular pair, bound the smallest collision or estimate the number of preimages.
-
-## FLT
-
-**Fermat’s Last Theorem · Arithmetic tensor geometry**
-
-[Project](FLT/) · [Proof notes](FLT/RESEARCH.md) · [Verification](FLT/VERIFICATION.md) · [Earlier Lean proof](https://github.com/AndrewVSutherland2/FLTspeedrun/tree/80ee2f267a0a1feeb003d9f4048b68bd951fedc9/proof-lines)
-
-For all natural numbers $n\ge3$ and positive integers $x,y,z$, one has $x^n+y^n\ne z^n$. The [root declaration](FLT/FLT.lean) is `fermatLastTheorem : FermatLastTheorem`. Mathlib states the condition on the bases as nonvanishing in $\mathbb N$. [Audit.lean](FLT/Audit.lean) checks the explicit formulation using positivity as well.
-
-The [spectral inequality](FLT/FLT/ATG/Spectral/Bounds/Inequality.lean) and [diagonal argument](FLT/FLT/Obstruction.lean) are part of the project. The [reduction](FLT/FLT/Reduction.lean) proves the theorem using those results and the elementary cases. No Beal or abc conjecture is assumed.
-
-An additional [optimality theorem](FLT/FLT/Optimality.lean), `OAI.NumberTheory.Beal.Cyclic.Fiber.optimal_bits`, minimizes integer cutoff exponents within the specified family of local estimates. This result concerns the height bounds, with no claim about the length or running time of all FLT proofs.
+| No. | ID | Area | Current result | Evidence |
+|---:|---|---|---|---|
+| [1](https://github.com/Masahiro705/lean-problems/commit/83ecc53e80e37006253a789584a72d83f533325e) | [Erdos796](#erdos796) | Multiplicative combinatorics | Second-order asymptotic with $189495/100000<c<5137/1000$ | [Proof](Erdos796/Erdos796/ImprovedProof.lean) · [Audit](Erdos796/VERIFICATION.md) |
+| [2](https://github.com/Masahiro705/lean-problems/commit/17552a828ccf312e1011cadb225f5b2705c462e3) | [FLT](#flt) | Diophantine equations | Fermat’s Last Theorem for every $n\ge 3$ | [Proof](FLT/FLT.lean) · [Audit](FLT/VERIFICATION.md) |
+| [3](https://github.com/Masahiro705/lean-problems/commit/1e047b03a540899fad3e8c40d2a4a6acabb0b7da) | [Sigma4](#sigma4) | Multiplicative number theory | Non-injectivity of $\sigma_4$ on positive integers | [Proof](Sigma4/Sigma4.lean) · [Audit](Sigma4/VERIFICATION.md) |
+| [4](https://github.com/Masahiro705/lean-problems/commit/a53e40f362341220cf6f11250efe9c3ea5b20d0b) | [GaussSecond](#gausssecond) | Binary quadratic forms | Quadratic reciprocity and its three supplementary laws | [Class group](GaussSecond/GaussSecond/Classical/Law.lean) · [Descent](GaussSecond/GaussSecond/Reciprocity.lean) · [Audit](GaussSecond/VERIFICATION.md) |
+| [5](https://github.com/Masahiro705/lean-problems/commit/f6de1a8d1adfcfa30219ea4ba8d163e6c9d05d71) | [26Jyoyakesshyo](#26jyoyakesshyo) | Olympiad mathematics | Six final-round solutions | [Statements and proofs](26Jyoyakesshyo/README.md) · [Audit](26Jyoyakesshyo/Audit.lean) |
+| [6](https://github.com/Masahiro705/lean-problems/commit/8c4ba919a9bd3d6c089c9637426dbfa1f802e811) | [GaussFourth](#gaussfourth) | Quadratic Gauss sums | Gauss’s original finite-prime product (§32), and reciprocity (§33) | [Proof](GaussFourth/GaussFourth/Product.lean) · [Audit](GaussFourth/VERIFICATION.md) |
+| [7](https://github.com/Masahiro705/lean-problems/commit/d0e3ffe5dc58fcba7bbe76386b668e213f5d170c) | [TriangleData](#triangledata) | Euclidean geometry | Six equivalent tests and uniqueness up to congruence | [Proof](TriangleData/TriangleData.lean) · [Audit](TriangleData/VERIFICATION.md) |
+| [8](https://github.com/Masahiro705/lean-problems/commit/c50d5c84644211de0adcc30f4471f7afd05b4368) | [FiniteCircle](#finitecircle) | Finite topology | Exact homotopy classes and count between crowns, including arbitrary crown cores | [Proof](FiniteCircle/FiniteCircle/Endpoints.lean) · [Audit](FiniteCircle/VERIFICATION.md) |
 
 ## Erdos796
+
+Catalogue no. 1.
 
 **Erdős #796 · The second-order constant for multiplicative representations**
 
@@ -165,9 +78,120 @@ The numerical estimates, general checker, effective convergence and structural r
 
 ---
 
+## FLT
+
+Catalogue no. 2.
+
+**Fermat’s Last Theorem · Arithmetic tensor geometry**
+
+[Project](FLT/) · [Proof notes](FLT/RESEARCH.md) · [Verification](FLT/VERIFICATION.md) · [Earlier Lean proof](https://github.com/AndrewVSutherland2/FLTspeedrun/tree/80ee2f267a0a1feeb003d9f4048b68bd951fedc9/proof-lines)
+
+For all natural numbers $n\ge3$ and positive integers $x,y,z$, one has $x^n+y^n\ne z^n$. The [root declaration](FLT/FLT.lean) is `fermatLastTheorem : FermatLastTheorem`. Mathlib states the condition on the bases as nonvanishing in $\mathbb N$. [Audit.lean](FLT/Audit.lean) checks the explicit formulation using positivity as well.
+
+The [spectral inequality](FLT/FLT/ATG/Spectral/Bounds/Inequality.lean) and [diagonal argument](FLT/FLT/Obstruction.lean) are part of the project. The [reduction](FLT/FLT/Reduction.lean) proves the theorem using those results and the elementary cases. No Beal or abc conjecture is assumed.
+
+An additional [optimality theorem](FLT/FLT/Optimality.lean), `OAI.NumberTheory.Beal.Cyclic.Fiber.optimal_bits`, minimizes integer cutoff exponents within the specified family of local estimates. This result concerns the height bounds, with no claim about the length or running time of all FLT proofs.
+
+---
+
+## Sigma4
+
+Catalogue no. 3.
+
+**Non-injectivity of the sum of fourth powers of divisors**
+
+[Project](Sigma4/) · [Proof notes](Sigma4/RESEARCH.md) · [Verification](Sigma4/VERIFICATION.md) · [Earlier Lean proof and data](https://github.com/magna2645/sigma4-noninjectivity/tree/9c7f0b21626408b94371b42453cdb8e48aa37bdc)
+
+For $n\ge 1$, write $\sigma_4(n)=\sum_{d\mid n}d^4$. There are distinct positive integers with equal $\sigma_4$. The [root file](Sigma4/Sigma4.lean) states this both as `Sigma4.not_injective` on the subtype of positive naturals and as `Sigma4.sigma_four_not_injective` using Mathlib’s arithmetic function on inputs in `ℕ+`.
+
+The proof uses 551,500 primes selected from the combined data of magna and [Yuuki Miwa](https://hexagonmath.org/2612.11545v1). It counts central patterns on a forest of 211,070 rows and uses the majority signs from 14,873 triples in the [local ATG comparison](Sigma4/S4Lean/Local.lean) for the remaining 101,062 rows. The [implication for the exact arrays](Sigma4/S4Lean/Concrete.lean) and [one compiled computation](Sigma4/S4Lean/Evaluation.lean) are checked separately. The theorem does not identify a particular pair, bound the smallest collision or estimate the number of preimages.
+
+---
+
+## GaussSecond
+
+Catalogue no. 4.
+
+**Quadratic reciprocity · Gauss’s second proof**
+
+[Project](GaussSecond/) · [Mathematical notes](GaussSecond/CLASSICAL-JA.md) · [Verification](GaussSecond/VERIFICATION.md) · [Gauss, Disquisitiones arithmeticae, 1801, arts. 260–262](https://www.e-rara.ch/download/pdf/1706930.pdf#page=50)
+
+For distinct odd primes $p,q$, [`GaussSecond.ClassicalProof.quadratic_reciprocity`](GaussSecond/GaussSecond/Classical/Law.lean) proves
+
+$$
+\left(\frac{p}{q}\right)\left(\frac{q}{p}\right)=(-1)^{\lfloor p/2\rfloor\lfloor q/2\rfloor}.
+$$
+
+The [supplements](GaussSecond/GaussSecond/Classical/Supplements.lean) characterize the odd primes for which $-1,2,-2$ are squares. For every nonsquare integer $D=b^2-ac$, the [proper class group](GaussSecond/GaussSecond/Classical/Group.lean) uses properly primitive forms $ax^2+2bxy+cy^2$, positive definite when $D<0$. The [ambiguous class formula](GaussSecond/GaussSecond/Classical/Ambiguous.lean) and the [complete character bound](GaussSecond/GaussSecond/Classical/Complete.lean) give the two specializations used in art. 262. The earlier [descent proof](GaussSecond/RESEARCH.md) remains available as a separate entry point.
+
+Both proofs include the signed law. The [dependency audit](GaussSecond/scripts/Reachability.lean) follows types and proof bodies across all package boundaries.
+
+---
+
+## 26Jyoyakesshyo
+
+Catalogue no. 5.
+
+**2026 Joya finals · Six problems**
+
+[Source post by @1468_math](https://x.com/1468_math/status/2138575897838121407) · [Statements and solutions in Japanese](26Jyoyakesshyo/README.md) · [Diagram](26Jyoyakesshyo/Problem3.svg) · [Audit](26Jyoyakesshyo/Audit.lean)
+
+The statements use the six supplied Japanese questions in order. The final statements are `Jyoya.Problem3.full` and `Jyoya.ProblemN.solution` for $N=1,2,4,5,6$. The [semantic checks](26Jyoyakesshyo/Jyoya/Semantics/) are included in the same library and independent replay.
+
+1. [Divisors](26Jyoyakesshyo/Jyoya/Problem1.lean) characterize the positive products of consecutive integers.
+2. [Cyclic intervals](26Jyoyakesshyo/Jyoya/Problem2.lean) require exactly $n-\gcd(n,k)$ simultaneous intersection/union moves for $1\le k<n$.
+3. [Incenter geometry](26Jyoyakesshyo/Jyoya/Problem3.lean) proves existence and uniqueness of the entire construction, the order $Y,B,D,C$ and $\pi/2<\angle AHD=\angle AID<\pi$ from noncollinearity and $AB<AC$.
+4. [The functional equation](26Jyoyakesshyo/Jyoya/Problem4.lean) has exactly the reciprocal function on the positive reals.
+5. [The prime pair](26Jyoyakesshyo/Jyoya/Problem5.lean) is uniquely $(17,3)$.
+6. [The polynomial identity](26Jyoyakesshyo/Jyoya/Problem6.lean) has $2^n$ distinct degree-$n$ solutions for $n>0$. The aggregate sum of squared roots, with multiplicity, is $(4n+1)2^{n-1}$.
+
+[Lean 4.33.1 and the dependency lock](26Jyoyakesshyo/lake-manifest.json) · [Build and replay](.github/workflows/26jyoyakesshyo.yml) · [History](history.md)
+
+---
+
+## GaussFourth
+
+Catalogue no. 6.
+
+**Quadratic reciprocity · Gauss's fourth proof, Summatio §§32–33**
+
+Let N be the product of a finite set of distinct odd primes, and let m count those congruent to 3 modulo 4. The Legendre-symbol product $\prod_{p\mid N}(N/p\mid p)$ equals $(-1)^{m(m-1)/2}$. The two-prime specialization is the ordinary quadratic reciprocity law.
+
+The [proof](GaussFourth/GaussFourth/Product.lean) reduces the general statement to the exact signed Gauss-sum evaluation by a twisted CRT substitution and finite product identity. [Appendix](GaussFourth/APPENDIX.md) credits the signed evaluation and square-fiber ingredients and describes the new integration proof and comparisons with other Lean routes. The [audit](GaussFourth/VERIFICATION.md) checks prior reciprocal-law dependencies and independent replay.
+
+[Japanese derivation](GaussFourth/RESEARCH-JA.md) · [Original source §§32–33](https://la.wikisource.org/wiki/Summatio_quarundam_serierum_singularium#32.) · [Dedicated CI](.github/workflows/gauss-fourth.yml)
+
+---
+
+## TriangleData
+
+Catalogue no. 7.
+
+**Euclidean triangles from independent side and angle data**
+
+For $a,b,c>0$ and $A,B,C$ strictly between zero and $\pi$, [`TriangleData.full`](TriangleData/TriangleData.lean) characterizes the existence of noncollinear points realizing all six measurements. Either cosine system implies the angle sum. Given both the sine ratios and the symmetric quadratic equality, the angle sum is equivalent to $a\le b+c$, $b\le c+a$ and $c\le a+b$. The [direct proof](TriangleData/TriangleData/WeakTriangle.lean) derives all three cosine equations and then strict inequalities. The realizing congruence class is unique and so is the ambient isometry matching any two labelled realizations.
+
+The [Japanese proof](TriangleData/PROOF-JA.md) develops the equivalence discussed by [Sin Hitotumatu](https://same.su-gaku.net/sankakudouchi) and gives three counterexamples without the angle sum. The [dependency and replay audit](TriangleData/VERIFICATION.md) checks that the only reachable Mathlib Euclidean geometry declarations are the two angle definitions.
+
+[Scope and reproduction](TriangleData/README.md) · [Independent CI](.github/workflows/triangle-data.yml)
+
+---
+
+## FiniteCircle
+
+Catalogue no. 8.
+
+**Unbased homotopy classes between finite circles**
+
+For the $2m$-point and $2n$-point alternating crowns, let $k$ be the winding number obtained by summing signed edge displacements and dividing by $2n$. There is one class when $|k|n<m$, $n$ singleton classes when $|k|n=m$, and no maps otherwise. The [proof](FiniteCircle/FiniteCircle/Endpoints.lean) connects finite comparison chains with actual topological homotopy. [Class codes and exact count](FiniteCircle/FiniteCircle/Cardinality.lean) derive the resulting piecewise integer formula. [The generalization](FiniteCircle/FiniteCircle/Spaces.lean) applies to any spaces homotopy equivalent to the respective crowns; [the insertion theorem](FiniteCircle/FiniteCircle/Insert.lean) gives a five-point circle, and the core crowns have no beat points.
+
+[Japanese derivation](FiniteCircle/PROOF-JA.md) · [Previous work](FiniteCircle/APPENDIX.md) · [Verification](FiniteCircle/VERIFICATION.md) · [Independent CI](.github/workflows/finite-circle.yml)
+
+---
+
 ## Recording an entry
 
-Keep a stable problem ID. A short entry can link directly to a Lean file. A larger one can point to a project with pinned dependencies. Preserve earlier claims through [history.md](history.md) when a statement changes.
+Keep a stable problem ID and assign the next unused catalogue number when a new problem first enters `main`. List entries in that ascending order and link each number to its initial addition commit once known. Never renumber earlier entries; revisions retain the original number. A short entry can link directly to a Lean file. A larger one can point to a project with pinned dependencies. Preserve earlier claims through [history.md](history.md) when a statement changes.
 
 Every problem has an independent CI workflow and a live status badge in the [root README](README.md). When adding an entry, follow the [FLT workflow](.github/workflows/flt.yml) or the [Erdős #796 workflow](.github/workflows/erdos796.yml).
 
@@ -180,6 +204,8 @@ Every problem has an independent CI workflow and a live status badge in the [roo
 
 ```markdown
 ## StableProblemID
+
+Catalogue no. N.
 
 **Problem title**
 
