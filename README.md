@@ -4,6 +4,16 @@
 
 This collection follows mathematical problems through successive proofs, computations and revisions in Lean 4. Each entry identifies the exact statement checked, the earlier work it uses and the questions that remain.
 
+## January 2, 2027
+
+### [Anti-inductive dice · Exactly four rolls](AntiInductiveDice/)
+
+[![AntiInductiveDice](https://github.com/Masahiro705/lean-problems/actions/workflows/anti-inductive-dice.yml/badge.svg?branch=main)](https://github.com/Masahiro705/lean-problems/actions/workflows/anti-inductive-dice.yml)
+
+Two fair dice with faces A=(1,1,4,4,5,6), B=(0,1,2,6,6,6) are rolled independently n times each. A has the larger probability of winning exactly at n=4. B has the larger probability at every other positive n. Exact convolution covers n≤31, and a direct Fourier bound covers all n≥32.
+
+[Theorem](AntiInductiveDice/AntiInductiveDice/Result.lean) · [Japanese derivation](AntiInductiveDice/PROOF-JA.md) · [Verification](AntiInductiveDice/VERIFICATION.md) · [Catalogue](PROBLEM.md#antiinductivedice)
+
 ## January 1, 2027
 
 ### [Finite circles · Homotopy classes of maps](FiniteCircle/)

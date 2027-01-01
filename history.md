@@ -4,6 +4,13 @@
 
 Dates use Japan Standard Time. Each entry links to the version it describes. Corrections identify the affected result and retain a link to the earlier version.
 
+## January 2, 2027
+
+### [AntiInductiveDice](PROBLEM.md#antiinductivedice) · All positive roll counts
+
+A wins more often than B exactly at four rolls, with exact integer counts of outcomes. A checked convolution covers 1–31, and a direct Fourier integral with Bernstein certificates and a Gaussian moment bound covers all n≥32 independently of the earlier Edgeworth method. Shift-and-add convolution is provably equal to the reference; paired Lean timings improve from 60.10 ms to 17.68 ms at n=31, and from 3.225 s to 0.412 s at n=128. All 84 named roots admit independent replay. [Verification and measurements](AntiInductiveDice/VERIFICATION.md).
+
+
 ## January 1, 2027
 
 ### [Erdős #796](PROBLEM.md#erdos796) · Certified clique-envelope optimizer

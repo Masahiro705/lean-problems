@@ -14,6 +14,7 @@ Catalogue numbers are permanent and record the order of first addition to `main`
 | [6](https://github.com/Masahiro705/lean-problems/commit/8c4ba919a9bd3d6c089c9637426dbfa1f802e811) | [GaussFourth](#gaussfourth) | Quadratic Gauss sums | Gauss’s original finite-prime product (§32), and reciprocity (§33) | [Proof](GaussFourth/GaussFourth/Product.lean) · [Audit](GaussFourth/VERIFICATION.md) |
 | [7](https://github.com/Masahiro705/lean-problems/commit/d0e3ffe5dc58fcba7bbe76386b668e213f5d170c) | [TriangleData](#triangledata) | Euclidean geometry | Six equivalent tests and uniqueness up to congruence | [Proof](TriangleData/TriangleData.lean) · [Audit](TriangleData/VERIFICATION.md) |
 | [8](https://github.com/Masahiro705/lean-problems/commit/c50d5c84644211de0adcc30f4471f7afd05b4368) | [FiniteCircle](#finitecircle) | Finite topology | Exact homotopy classes and count between crowns, including arbitrary crown cores | [Proof](FiniteCircle/FiniteCircle/Endpoints.lean) · [Audit](FiniteCircle/VERIFICATION.md) |
+| 9 | [AntiInductiveDice](#antiinductivedice) | Probability | A wins more often exactly at four rolls; B wins more often at every other positive n | [Proof](AntiInductiveDice/AntiInductiveDice/Result.lean) · [Audit](AntiInductiveDice/VERIFICATION.md) |
 
 ## Erdos796
 
@@ -187,6 +188,18 @@ Catalogue no. 8.
 For the $2m$-point and $2n$-point alternating crowns, let $k$ be the winding number obtained by summing signed edge displacements and dividing by $2n$. There is one class when $|k|n<m$, $n$ singleton classes when $|k|n=m$, and no maps otherwise. The [proof](FiniteCircle/FiniteCircle/Endpoints.lean) connects finite comparison chains with actual topological homotopy. [Class codes and exact count](FiniteCircle/FiniteCircle/Cardinality.lean) derive the resulting piecewise integer formula. [The generalization](FiniteCircle/FiniteCircle/Spaces.lean) applies to any spaces homotopy equivalent to the respective crowns; [the insertion theorem](FiniteCircle/FiniteCircle/Insert.lean) gives a five-point circle, and the core crowns have no beat points.
 
 [Japanese derivation](FiniteCircle/PROOF-JA.md) · [Previous work](FiniteCircle/APPENDIX.md) · [Verification](FiniteCircle/VERIFICATION.md) · [Independent CI](.github/workflows/finite-circle.yml)
+
+---
+
+## AntiInductiveDice
+
+Catalogue no. 9.
+
+**Anti-inductive dice · Exactly four rolls**
+
+Let two players use independent fair dice with labelled faces A=(1,1,4,4,5,6), B=(0,1,2,6,6,6). Each rolls n times and compares the sum. For every n≥1, [only_four](AntiInductiveDice/AntiInductiveDice/Result.lean) proves that A's win probability is greater than B's if and only if n=4; [all_other](AntiInductiveDice/AntiInductiveDice/Result.lean) proves the strict reverse for every other n. At n=4, the exact counts are 789540 A wins, 789407 B wins, 100669 ties. The difference-distribution convolution is verified for all n, and the shift-and-add evaluator is proved equal to its reference. Exact finite certificates cover 1–31; the direct Fourier estimate covers n≥32, without the Edgeworth theorem used in earlier work.
+
+[Original paper](https://arxiv.org/abs/2503.16306) · [Japanese proof](AntiInductiveDice/PROOF-JA.md) · [Verification](AntiInductiveDice/VERIFICATION.md) · [Independent CI](.github/workflows/anti-inductive-dice.yml)
 
 ---
 
