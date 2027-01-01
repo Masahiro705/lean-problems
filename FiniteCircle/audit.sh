@@ -13,5 +13,8 @@ lake --log-level=error env lean --run scripts/Reachability.lean "${roots[@]}" > 
 python3 scripts/check_graph.py "$out/reachable.tsv"
 checker=$(command -v con-leche)
 echo "ffc7a69740a5c2c53a9a580221adf0b5cb3ce405679e312a356e42f16492a621  $checker" | sha256sum -c -
-# Lake prepends the toolchain directory, which can shadow the pinned checker.
-lake --log-level=error env env "PATH=$(dirname "$checker"):$PATH" python3 scripts/replay.py FiniteCircle Audit.lean 2>&1 | tee "$out/replay.log"
+# Prepend the pinned checker after Lake has added leanexport to PATH.
+lake --log-level=error env bash -c '
+  export PATH="$1:$PATH"
+  exec python3 scripts/replay.py FiniteCircle Audit.lean
+' replay "$(dirname "$checker")" 2>&1 | tee "$out/replay.log"
