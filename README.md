@@ -6,6 +6,14 @@ This collection follows mathematical problems through successive proofs, computa
 
 ## January 1, 2027
 
+### [Euclidean triangles · Side and angle data](TriangleData/)
+
+[![TriangleData](https://github.com/Masahiro705/lean-problems/actions/workflows/triangle-data.yml/badge.svg?branch=main)](https://github.com/Masahiro705/lean-problems/actions/workflows/triangle-data.yml)
+
+Which six numbers are the sides and angles of a triangle? Four numerical tests characterize existence, including a single symmetric quadratic equality with the angle sum. The proof constructs the triangle and proves uniqueness of both its congruence class and the plane isometry matching any two labelled realizations.
+
+[Theorem](TriangleData/TriangleData.lean) · [Proof in Japanese](TriangleData/PROOF-JA.md) · [Verification](TriangleData/VERIFICATION.md) · [Catalogue](PROBLEM.md#triangledata)
+
 ### [Quadratic reciprocity · Gauss’s fourth proof](GaussFourth/)
 
 [![GaussFourth](https://github.com/Masahiro705/lean-problems/actions/workflows/gauss-fourth.yml/badge.svg?branch=main)](https://github.com/Masahiro705/lean-problems/actions/workflows/gauss-fourth.yml)

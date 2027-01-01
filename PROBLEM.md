@@ -4,12 +4,25 @@
 
 | ID | Area | Current result | Evidence |
 |---|---|---|---|
+| [TriangleData](#triangledata) | Euclidean geometry | Five equivalent tests and uniqueness up to congruence | [Proof](TriangleData/TriangleData.lean) · [Audit](TriangleData/VERIFICATION.md) |
 | [GaussFourth](#gaussfourth) | Quadratic Gauss sums | Gauss’s original finite-prime product (§32), and reciprocity (§33) | [Proof](GaussFourth/GaussFourth/Product.lean) · [Audit](GaussFourth/VERIFICATION.md) |
 | [26Jyoyakesshyo](#26jyoyakesshyo) | Olympiad mathematics | Six final-round solutions | [Statements and proofs](26Jyoyakesshyo/README.md) · [Audit](26Jyoyakesshyo/Audit.lean) |
 | [GaussSecond](#gausssecond) | Binary quadratic forms | Quadratic reciprocity and its three supplementary laws | [Class group](GaussSecond/GaussSecond/Classical/Law.lean) · [Descent](GaussSecond/GaussSecond/Reciprocity.lean) · [Audit](GaussSecond/VERIFICATION.md) |
 | [Sigma4](#sigma4) | Multiplicative number theory | Non-injectivity of $\sigma_4$ on positive integers | [Proof](Sigma4/Sigma4.lean) · [Audit](Sigma4/VERIFICATION.md) |
 | [FLT](#flt) | Diophantine equations | Fermat’s Last Theorem for every $n\ge 3$ | [Proof](FLT/FLT.lean) · [Audit](FLT/VERIFICATION.md) |
 | [Erdos796](#erdos796) | Multiplicative combinatorics | Second-order asymptotic with $189495/100000<c<5137/1000$ | [Proof](Erdos796/Erdos796/ImprovedProof.lean) · [Audit](Erdos796/VERIFICATION.md) |
+
+## TriangleData
+
+**Euclidean triangles from independent side and angle data**
+
+For $a,b,c>0$ and $A,B,C$ strictly between zero and $\pi$, [`TriangleData.full`](TriangleData/TriangleData.lean) characterizes the existence of noncollinear points realizing all six measurements. The sine ratios and the symmetric quadratic equality require the angle sum in their tests. The two cosine systems each imply it. The realizing congruence class is unique and so is the ambient isometry matching any two labelled realizations.
+
+The [Japanese proof](TriangleData/PROOF-JA.md) develops the equivalence discussed by [Sin Hitotumatu](https://same.su-gaku.net/sankakudouchi) and gives three counterexamples without the angle sum. The [dependency and replay audit](TriangleData/VERIFICATION.md) checks that the only reachable Mathlib Euclidean geometry declarations are the two angle definitions.
+
+[Scope and reproduction](TriangleData/README.md) · [Independent CI](.github/workflows/triangle-data.yml)
+
+---
 
 ## GaussFourth
 

@@ -1,0 +1,53 @@
+name: TriangleData
+on:
+  push:
+    paths:
+      - 'TriangleData/**'
+      - '.github/workflows/triangle-data.yml'
+  pull_request:
+    paths:
+      - 'TriangleData/**'
+      - '.github/workflows/triangle-data.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    name: Triangle data, congruence and independent replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LEAN_NUM_THREADS: 3
+    defaults:
+      run:
+        shell: bash
+        working-directory: TriangleData
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install elan
+        run: |
+          test ! -e .lake
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned Mathlib dependencies
+        run: |
+          lean --version
+          mapfile -t mods < <(awk '/^public import Mathlib\./ {print $3}' TriangleData/*.lean | sort -u)
+          lake exe cache get "${mods[@]}"
+          git diff --exit-code HEAD -- lake-manifest.json
+      - name: Install and verify con-leche
+        run: bash scripts/checker.sh
+      - name: Build, check statements, audit proofs and replay
+        run: |
+          bash audit.sh
+          git diff --exit-code HEAD -- lake-manifest.json
+      - name: Retain audit logs and dependency graph
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: TriangleData-audit
+          path: TriangleData/.lake/audit/*
+          include-hidden-files: true
+          if-no-files-found: ignore

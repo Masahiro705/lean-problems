@@ -6,6 +6,10 @@ Dates use Japan Standard Time. Each entry links to the version it describes. Cor
 
 ## January 1, 2027
 
+### [TriangleData](PROBLEM.md#triangledata) · Euclidean realization and congruence
+
+Added the [five-way characterization](TriangleData/TriangleData.lean), a construction from six independent real inputs and a proof of uniqueness in the quotient by labelled plane isometries. The [counterexamples](TriangleData/TriangleData/Analytic.lean) exhibit the role of the angle sum. The [verification record](TriangleData/VERIFICATION.md) covers the exclusion of existing triangle laws, axiom reports and independent replay.
+
 ### [GaussFourth](PROBLEM.md#gaussfourth) · Signed Gauss sums and the finite-prime product
 
 Added [Gauss’s fourth proof §§32–33](GaussFourth/GaussFourth/Product.lean) with the full finite-prime theorem and the ordinary two-prime specialization. The [appendix](GaussFourth/APPENDIX.md) identifies the reused exact-phase and square-fiber mathematics and newly proved CRT factorization and product comparison. The [verification record](GaussFourth/VERIFICATION.md) checks statement, axiom and dependency closure and independent replay, including the original example N=1155.
