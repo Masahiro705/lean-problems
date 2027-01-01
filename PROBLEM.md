@@ -14,7 +14,7 @@ Catalogue numbers are permanent and record the order of first addition to `main`
 | [6](https://github.com/Masahiro705/lean-problems/commit/8c4ba919a9bd3d6c089c9637426dbfa1f802e811) | [GaussFourth](#gaussfourth) | Quadratic Gauss sums | Gauss’s original finite-prime product (§32), and reciprocity (§33) | [Proof](GaussFourth/GaussFourth/Product.lean) · [Audit](GaussFourth/VERIFICATION.md) |
 | [7](https://github.com/Masahiro705/lean-problems/commit/d0e3ffe5dc58fcba7bbe76386b668e213f5d170c) | [TriangleData](#triangledata) | Euclidean geometry | Six equivalent tests and uniqueness up to congruence | [Proof](TriangleData/TriangleData.lean) · [Audit](TriangleData/VERIFICATION.md) |
 | [8](https://github.com/Masahiro705/lean-problems/commit/c50d5c84644211de0adcc30f4471f7afd05b4368) | [FiniteCircle](#finitecircle) | Finite topology | Exact homotopy classes and count between crowns, including arbitrary crown cores | [Proof](FiniteCircle/FiniteCircle/Endpoints.lean) · [Audit](FiniteCircle/VERIFICATION.md) |
-| 9 | [AntiInductiveDice](#antiinductivedice) | Probability | A wins more often exactly at four rolls; B wins more often at every other positive n | [Proof](AntiInductiveDice/AntiInductiveDice/Result.lean) · [Audit](AntiInductiveDice/VERIFICATION.md) |
+| [9](https://github.com/Masahiro705/lean-problems/commit/43eeb10cf4d305b637957acece3ba1d4e90e3372) | [AntiInductiveDice](#antiinductivedice) | Probability | A wins more often exactly at four rolls; B wins more often at every other positive n | [Proof](AntiInductiveDice/AntiInductiveDice/Result.lean) · [Audit](AntiInductiveDice/VERIFICATION.md) |
 
 ## Erdos796
 
