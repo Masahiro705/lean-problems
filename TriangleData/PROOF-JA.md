@@ -21,17 +21,17 @@ $$
 a^2+b^2+c^2=2(bc\cos A+ca\cos B+ab\cos C).
 $$
 
-証明した五条件の関係は
+三つの弱い三角不等式 $a\le b+c,\ b\le c+a,\ c\le a+b$ を $\Delta$ と書く。証明した六条件の関係は
 
 $$
-E \iff (\Sigma\land S) \iff P \iff L \iff (\Sigma\land Q).
+E \iff (\Sigma\land S) \iff P \iff L \iff (\Sigma\land Q) \iff (S\land Q\land\Delta).
 $$
 
 外接円半径による共通比の表示は範囲に含めていない。一松信「[三角比の基本定理群は同値である](https://www.su-gaku.net/common/same/pdfjs/web/pdf/sankakudouchi.pdf)」『学習数学研究紀要』第3巻・第4巻（2022年）、49–52頁の三つの定理群から出発した。
 
 ## 数値条件から内角和が出る理由
 
-[`Analytic.lean`](TriangleData/Analytic.lean) でスカラーの計算を完結させている。$P$ の各式にその辺を掛けて加減すると $L$ を得る。逆に $L$ の最初の二式を加え、$2c$ で割ると $c=a\cos B+b\cos A$ である。他の二式も同様に得る。
+[`Analytic.lean`](TriangleData/Analytic.lean) で正弦比例と二つの余弦定理の関係を証明した。$P$ の各式にその辺を掛けて加減すると $L$ を得る。逆に $L$ の最初の二式を加え、$2c$ で割ると $c=a\cos B+b\cos A$ である。他の二式も同様に得る。
 
 この $c$ を使って平方完成すると
 
@@ -68,6 +68,80 @@ $$
 
 最後の例では正弦がそれぞれ $\sqrt{35}/6,\sqrt{35}/18,\sqrt{35}/18$ で、$Q$ の両辺はともに $11$ になる。ところが $3>1+1$ である。前二例では三角不等式自体はすべて厳密に成立する。
 
+## 正弦比例と二次式のもとで三角不等式から内角和を導く
+
+$S,Q$ の両方を仮定すると、次の簡潔な判定ができる。
+
+$$
+\boxed{A+B+C=\pi\quad\Longleftrightarrow\quad
+a\le b+c,\quad b\le c+a,\quad c\le a+b.}
+$$
+
+先に角の和が $\pi$ と分かれば、$S$ から $L$ が出て三辺の不等式はすべて厳密に成立する。逆向きの要点は、$Q$ が与える一本の等式から $L$ の三式を復元することにある。以下は [`WeakTriangle.lean`](TriangleData/WeakTriangle.lean) の証明である。
+
+### 1. 余弦定理の両辺を別々に置く
+
+$$
+\begin{aligned}
+x&=2bc\cos A,& X&=b^2+c^2-a^2,\\
+y&=2ca\cos B,& Y&=c^2+a^2-b^2,\\
+z&=2ab\cos C,& Z&=a^2+b^2-c^2.
+\end{aligned}
+$$
+
+目標は $x=X,\ y=Y,\ z=Z$ である。$Q$ を書き直せば $x+y+z=X+Y+Z$ となる。一方、正弦比例 $S$ により
+
+$$
+K=(2bc\sin A)^2=(2ca\sin B)^2=(2ab\sin C)^2>0.
+$$
+
+三角形が存在するかどうかはまだ分からない。そこで面積を用いず、次の多項式を使う。
+
+$$
+\begin{aligned}
+H&=XY+YZ+ZX\\
+ &=(a+b+c)(-a+b+c)(a-b+c)(a+b-c)\ge 0.
+\end{aligned}
+$$
+
+最後の不等式にだけ $\Delta$ が必要となる。$H+X^2=(X+Y)(X+Z)=4b^2c^2$ なので $\sin^2 A+\cos^2 A=1$ を使って
+
+$$
+x^2-X^2=y^2-Y^2=z^2-Z^2=H-K
+$$
+
+を得る。
+
+### 2. 等号の可能性を残したまま消去する
+
+$d_1=x-X,\ d_2=y-Y,\ d_3=z-Z$、$s_1=x+X,\ s_2=y+Y,\ s_3=z+Z$ とおくと、上の二つの関係は
+
+$$
+d_1+d_2+d_3=0,\qquad s_1d_1=s_2d_2=s_3d_3
+$$
+
+となる。最初の式を $s_2s_3$ 倍して後二項を置き換えると
+
+$$
+D d_1=0,\qquad D=s_1s_2+s_2s_3+s_3s_1
+$$
+
+を得る。各 $s_i$ で割る必要はない。巡回置換して $D d_2=D d_3=0$ も得られる。
+
+ここで決め手となる恒等式は
+
+$$
+\boxed{D=H+3K+\tfrac12(d_1^2+d_2^2+d_3^2)>0.}
+$$
+
+実際、$D=\frac12((\sum s_i)^2-\sum s_i^2)$ に $\sum s_i=2(X+Y+Z)$ と $s_i^2+d_i^2=2(x_i^2+X_i^2)$ を代入し、各 $x_i^2-X_i^2=H-K$ を使えばよい。ただし $(x_i)=(x,y,z)$、$(X_i)=(X,Y,Z)$ である。
+
+従って三つの差はすべてゼロとなり $L$ が成立する。ここまで内角和は使っていない。最後に $L$ から内角和と厳密な三角不等式を回収できる。たとえ $a=b+c$ を許して $H=0$ になっても $3K>0$ が残るため、この境界で解が生じることはない。
+
+- `second_of_sine_quad_weak` が上の直接証明に対応する。
+- `sum_iff_weak` は $S,Q$ のもとで $\Sigma\iff\Delta$ を与える。
+- `strict_of_sine_quad_weak` は三つの不等号がすべて厳密になることを与える。
+
 ## 平面上での実現
 
 [`Geometry.lean`](TriangleData/Geometry.lean) では、まず複素数の実部と虚部を展開して
@@ -97,5 +171,6 @@ $$
 - `unique_isometry` は頂点の対応を固定したときの写像そのものの一意性を示す。
 - `unique_class_iff` は合同関係による商集合での一意存在と実現可能性を同値にする。
 - `quad_iff_unique_class` は任意の六実数について、範囲条件・内角和・第四の等式の連言を、合同類の一意存在と同値にする。
+- `sine_quad_weak_iff_unique_class` は範囲条件・正弦比例・第四の等式・弱い三角不等式から、内角和を前提にせず合同類の一意存在を特徴付ける。
 
 鏡映は許される。正三角形であっても、各頂点の送り先は固定されている。

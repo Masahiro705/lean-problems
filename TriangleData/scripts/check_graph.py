@@ -6,6 +6,8 @@ import sys
 out = Path(sys.argv[1])
 decls, seen_modules, used, roots, geometry = set(), set(), set(), set(), set()
 body = defaultdict(list)
+dependencies = defaultdict(set)
+origin = {}
 summary = None
 with (out / "dependencies.tsv").open() as lines:
     for row in lines:
@@ -13,6 +15,7 @@ with (out / "dependencies.tsv").open() as lines:
         if fields[0] == "decl":
             _, module, name = fields
             decls.add(name)
+            origin[name] = module
             if module.startswith("Mathlib.Geometry.Euclidean."):
                 geometry.add(name)
         elif fields[0] == "import":
@@ -20,6 +23,7 @@ with (out / "dependencies.tsv").open() as lines:
         elif fields[0] == "edge":
             _, kind, src, dest = fields
             used.update((src, dest))
+            dependencies[src].add(dest)
             if kind == "body" and "TriangleData." in src:
                 body[src].append(dest)
         elif fields[0] == "root":
@@ -65,3 +69,26 @@ for target in ("unique_class_iff", "realizable_iff_valid_second", "second_iff_qu
     require("quad_iff_unique_class", "TriangleData." + target)
 require("angle_inner", "abs_real_inner_div_norm_mul_norm_le_one")
 require("angle_inner", "Real.cos_arccos")
+
+# The new direction must be reached from each result that advertises it.
+core = "TriangleData.second_of_sine_quad_weak"
+for entry in ("full", "sum_iff_weak", "strict_of_sine_quad_weak", "sine_quad_weak_iff_unique_class"):
+    require(entry, core)
+
+# Also follow type and structural edges.  The direct algebraic proof may
+# depend on definitions in Basic, but not on the angle sum or prior results.
+closure = set()
+todo = [core]
+while todo:
+    node = todo.pop()
+    if node in closure:
+        continue
+    closure.add(node)
+    module = origin[node]
+    if (node == "TriangleData.Data.Sum" or module.startswith("Mathlib.Geometry.Euclidean.")
+            or (module in modules and module not in {"TriangleData.Basic", "TriangleData.WeakTriangle"})
+            or module == "TriangleData"):
+        raise ValueError(f"Unexpected dependency of {core}: {node} from {module}")
+    todo.extend(dependencies[node] - closure)
+print(f"Direct weak-triangle proof: {len(closure)} declarations, no angle-sum predicate, "
+      "previous triangle results or Euclidean geometry dependencies")

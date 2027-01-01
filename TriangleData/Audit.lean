@@ -10,8 +10,8 @@ example (a b c A B C : ℝ) (x y z : ℂ) :
       dist y z = a ∧ dist z x = b ∧ dist x y = c ∧
       ∠ y x z = A ∧ ∠ z y x = B ∧ ∠ x z y = C := Iff.rfl
 
--- The five entries are explicit. In particular only the sine and quadratic
--- tests require the angle sum as part of the test.
+-- The sixth entry combines the two scalar tests with weak inequalities.
+-- Only the second and fifth entries include the angle sum.
 example (a b c A B C : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
     (ha' : 0 < A) (hb' : 0 < B) (hc' : 0 < C) (haπ : A < π) (hbπ : B < π) (hcπ : C < π) :
     List.TFAE [
@@ -24,7 +24,10 @@ example (a b c A B C : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
         b ^ 2 = c ^ 2 + a ^ 2 - 2 * c * a * cos B ∧
         c ^ 2 = a ^ 2 + b ^ 2 - 2 * a * b * cos C,
       A + B + C = π ∧
-        a ^ 2 + b ^ 2 + c ^ 2 = 2 * (b * c * cos A + c * a * cos B + a * b * cos C)] ∧
+        a ^ 2 + b ^ 2 + c ^ 2 = 2 * (b * c * cos A + c * a * cos B + a * b * cos C),
+      (a / sin A = b / sin B ∧ b / sin B = c / sin C) ∧
+        a ^ 2 + b ^ 2 + c ^ 2 = 2 * (b * c * cos A + c * a * cos B + a * b * cos C) ∧
+        a ≤ b + c ∧ b ≤ c + a ∧ c ≤ a + b] ∧
     (∀ x y z u v w : ℂ, Matches a b c A B C x y z → Matches a b c A B C u v w →
       ∃! f : ℂ ≃ᵢ ℂ, f x = u ∧ f y = v ∧ f z = w) :=
   full a b c A B C ha hb hc ha' hb' hc' haπ hbπ hcπ
@@ -35,6 +38,27 @@ example (t u : Triangle) : congruence.r t u ↔
 example (d : Data) : (d.Valid ∧ d.Sum ∧ d.Quad) ↔
     ∃! q : Quotient congruence, ∃ t : Triangle, t.Realizes d ∧ Quotient.mk congruence t = q :=
   quad_iff_unique_class d
+
+example (d : Data) (h : d.Valid)
+    (s : d.a / sin d.A = d.b / sin d.B ∧ d.b / sin d.B = d.c / sin d.C)
+    (q : d.a ^ 2 + d.b ^ 2 + d.c ^ 2 =
+      2 * (d.b * d.c * cos d.A + d.c * d.a * cos d.B + d.a * d.b * cos d.C)) :
+    d.A + d.B + d.C = π ↔ d.a ≤ d.b + d.c ∧ d.b ≤ d.c + d.a ∧ d.c ≤ d.a + d.b :=
+  sum_iff_weak d h s q
+
+example (d : Data) :
+    (d.Valid ∧ (d.a / sin d.A = d.b / sin d.B ∧ d.b / sin d.B = d.c / sin d.C) ∧
+      d.a ^ 2 + d.b ^ 2 + d.c ^ 2 =
+        2 * (d.b * d.c * cos d.A + d.c * d.a * cos d.B + d.a * d.b * cos d.C) ∧
+      d.a ≤ d.b + d.c ∧ d.b ≤ d.c + d.a ∧ d.c ≤ d.a + d.b) ↔
+    ∃! q : Quotient congruence, ∃ t : Triangle, t.Realizes d ∧ Quotient.mk congruence t = q :=
+  sine_quad_weak_iff_unique_class d
+
+-- At the boundary the weak inequalities hold, but the two scalar tests are incompatible.
+example (d : Data) (h : d.Valid) (s : d.Sine) (q : d.Quad) (e : d.a = d.b + d.c) : False := by
+  have w : d.WeakTriangle := ⟨e.le, by linarith only [e, h.hc], by linarith only [e, h.hb]⟩
+  have m := (second_iff_sine_quad_weak d h).mpr ⟨s, q, w⟩
+  exact (strict_inequalities d h m).1.ne e
 
 -- Exact non-vacuity checks. The third angles are respectively right and obtuse.
 example : (Data.mk 3 4 5 (arccos (4/5)) (arccos (3/5)) (π/2)).Realizable := by
@@ -81,6 +105,11 @@ example : (Data.mk 3 5 7 (arccos (13/14)) (arccos (11/14)) (arccos (-(1/2)))).Re
 #print axioms TriangleData.realizable_iff_valid_second
 #print axioms TriangleData.unique_isometry
 #print axioms TriangleData.unique_class_iff
+#print axioms TriangleData.second_of_sine_quad_weak
+#print axioms TriangleData.second_iff_sine_quad_weak
+#print axioms TriangleData.sum_iff_weak
+#print axioms TriangleData.strict_of_sine_quad_weak
+#print axioms TriangleData.sine_quad_weak_iff_unique_class
 #print axioms TriangleData.characterization
 #print axioms TriangleData.quad_iff_unique_class
 #print axioms TriangleData.strict_inequalities

@@ -3,10 +3,11 @@ module
 public import TriangleData.Analytic
 public import TriangleData.Congruence
 public import TriangleData.Nondegenerate
+public import TriangleData.WeakTriangle
 
 /-! # Characterization of labelled Euclidean triangle data
 
-The five-way equivalence uses independent inputs. We also prove literal unique
+The six-way equivalence uses independent inputs. We also prove literal unique
 existence in a quotient and unique existence of an ambient isometry for any
 two realizations. The final statement expands the geometric and numeric tests.
 -/
@@ -51,15 +52,6 @@ theorem unique_class_iff (d : Data) :
     apply Quotient.sound
     exact (unique_isometry hu ht).exists
 
-/-- Five tests, with the angle sum placed precisely where it is required. -/
-theorem characterization (d : Data) (h : d.Valid) :
-    List.TFAE [d.Realizable, d.Sum ∧ d.Sine, d.First, d.Second, d.Sum ∧ d.Quad] := by
-  have e := second_iff_sine d h
-  have f := first_iff_second d h
-  simp only [List.tfae_cons_cons]
-  exact ⟨(realizable_iff_second d h).trans e, e.symm.trans f.symm, f,
-    second_iff_quad d h, List.tfae_singleton _⟩
-
 /-- A literal uniqueness theorem for the quotient, for the single symmetric test. -/
 theorem quad_iff_unique_class (d : Data) :
     (d.Valid ∧ d.Sum ∧ d.Quad) ↔ ∃! q : Quotient congruence, d.RepresentedBy q := by
@@ -81,6 +73,51 @@ theorem strict_inequalities (d : Data) (h : d.Valid) (s : d.Second) :
   ⟨strict_side h.ha h.hb h.hc h.hA h.hAπ s.1,
    strict_side h.hb h.hc h.ha h.hB h.hBπ s.2.1,
    strict_side h.hc h.ha h.hb h.hC h.hCπ s.2.2⟩
+
+/-- The sixth test contains no angle sum. The weak inequalities suffice. -/
+theorem second_iff_sine_quad_weak (d : Data) (h : d.Valid) :
+    d.Second ↔ d.Sine ∧ d.Quad ∧ d.WeakTriangle := by
+  constructor
+  · intro m
+    obtain ⟨ha, hb, hc⟩ := strict_inequalities d h m
+    exact ⟨((second_iff_sine d h).mp m).2, ((second_iff_quad d h).mp m).2, ha.le, hb.le, hc.le⟩
+  · rintro ⟨s, q, w⟩
+    exact second_of_sine_quad_weak d h s q w
+
+/-- Under the two scalar tests, the Euclidean angle sum is equivalent to the
+three weak inequalities on the sides. -/
+theorem sum_iff_weak (d : Data) (h : d.Valid) (s : d.Sine) (q : d.Quad) :
+    d.Sum ↔ d.WeakTriangle := by
+  constructor
+  · intro e
+    have m := (second_iff_sine d h).mpr ⟨e, s⟩
+    exact ((second_iff_sine_quad_weak d h).mp m).2.2
+  · intro w
+    exact ((second_iff_sine d h).mp (second_of_sine_quad_weak d h s q w)).1
+
+/-- In particular, the inputs cannot stay on the degenerate boundary. -/
+theorem strict_of_sine_quad_weak (d : Data) (h : d.Valid) (s : d.Sine) (q : d.Quad)
+    (w : d.WeakTriangle) : d.a < d.b + d.c ∧ d.b < d.c + d.a ∧ d.c < d.a + d.b :=
+  strict_inequalities d h (second_of_sine_quad_weak d h s q w)
+
+/-- A characterization by a unique congruence class with all domain checks explicit. -/
+theorem sine_quad_weak_iff_unique_class (d : Data) :
+    (d.Valid ∧ d.Sine ∧ d.Quad ∧ d.WeakTriangle) ↔
+      ∃! q : Quotient congruence, d.RepresentedBy q := by
+  rw [unique_class_iff, realizable_iff_valid_second]
+  exact ⟨fun ⟨h, e⟩ => ⟨h, (second_iff_sine_quad_weak d h).mpr e⟩,
+    fun ⟨h, m⟩ => ⟨h, (second_iff_sine_quad_weak d h).mp m⟩⟩
+
+/-- Six tests. Only the second and fifth explicitly require the angle sum. -/
+theorem characterization (d : Data) (h : d.Valid) :
+    List.TFAE [d.Realizable, d.Sum ∧ d.Sine, d.First, d.Second, d.Sum ∧ d.Quad,
+      d.Sine ∧ d.Quad ∧ d.WeakTriangle] := by
+  have e := second_iff_sine d h
+  have f := first_iff_second d h
+  have q := second_iff_quad d h
+  simp only [List.tfae_cons_cons]
+  exact ⟨(realizable_iff_second d h).trans e, e.symm.trans f.symm, f, q,
+    q.symm.trans (second_iff_sine_quad_weak d h), List.tfae_singleton _⟩
 
 /-- The point-level statement uses the usual metric, Mathlib noncollinearity
 and the undirected angle of three points. -/
@@ -107,7 +144,10 @@ theorem full (a b c A B C : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
         b ^ 2 = c ^ 2 + a ^ 2 - 2 * c * a * cos B ∧
         c ^ 2 = a ^ 2 + b ^ 2 - 2 * a * b * cos C,
       A + B + C = π ∧
-        a ^ 2 + b ^ 2 + c ^ 2 = 2 * (b * c * cos A + c * a * cos B + a * b * cos C)] ∧
+        a ^ 2 + b ^ 2 + c ^ 2 = 2 * (b * c * cos A + c * a * cos B + a * b * cos C),
+      (a / sin A = b / sin B ∧ b / sin B = c / sin C) ∧
+        a ^ 2 + b ^ 2 + c ^ 2 = 2 * (b * c * cos A + c * a * cos B + a * b * cos C) ∧
+        a ≤ b + c ∧ b ≤ c + a ∧ c ≤ a + b] ∧
     (∀ x y z x' y' z' : ℂ, Matches a b c A B C x y z → Matches a b c A B C x' y' z' →
       ∃! f : ℂ ≃ᵢ ℂ, f x = x' ∧ f y = y' ∧ f z = z') := by
   let d : Data := ⟨a, b, c, A, B, C⟩

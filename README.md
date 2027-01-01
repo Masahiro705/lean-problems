@@ -10,7 +10,7 @@ This collection follows mathematical problems through successive proofs, computa
 
 [![TriangleData](https://github.com/Masahiro705/lean-problems/actions/workflows/triangle-data.yml/badge.svg?branch=main)](https://github.com/Masahiro705/lean-problems/actions/workflows/triangle-data.yml)
 
-Which six numbers are the sides and angles of a triangle? Four numerical tests characterize existence, including a single symmetric quadratic equality with the angle sum. The proof constructs the triangle and proves uniqueness of both its congruence class and the plane isometry matching any two labelled realizations.
+Which six numbers are the sides and angles of a triangle? Five numerical tests characterize existence. Under the sine ratios and the symmetric quadratic equality, the three weak triangle inequalities are equivalent to the angle sum. The proof constructs the triangle and proves uniqueness of both its congruence class and the plane isometry matching any two labelled realizations.
 
 [Theorem](TriangleData/TriangleData.lean) · [Proof in Japanese](TriangleData/PROOF-JA.md) · [Verification](TriangleData/VERIFICATION.md) · [Catalogue](PROBLEM.md#triangledata)
 

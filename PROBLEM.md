@@ -4,7 +4,7 @@
 
 | ID | Area | Current result | Evidence |
 |---|---|---|---|
-| [TriangleData](#triangledata) | Euclidean geometry | Five equivalent tests and uniqueness up to congruence | [Proof](TriangleData/TriangleData.lean) · [Audit](TriangleData/VERIFICATION.md) |
+| [TriangleData](#triangledata) | Euclidean geometry | Six equivalent tests and uniqueness up to congruence | [Proof](TriangleData/TriangleData.lean) · [Audit](TriangleData/VERIFICATION.md) |
 | [GaussFourth](#gaussfourth) | Quadratic Gauss sums | Gauss’s original finite-prime product (§32), and reciprocity (§33) | [Proof](GaussFourth/GaussFourth/Product.lean) · [Audit](GaussFourth/VERIFICATION.md) |
 | [26Jyoyakesshyo](#26jyoyakesshyo) | Olympiad mathematics | Six final-round solutions | [Statements and proofs](26Jyoyakesshyo/README.md) · [Audit](26Jyoyakesshyo/Audit.lean) |
 | [GaussSecond](#gausssecond) | Binary quadratic forms | Quadratic reciprocity and its three supplementary laws | [Class group](GaussSecond/GaussSecond/Classical/Law.lean) · [Descent](GaussSecond/GaussSecond/Reciprocity.lean) · [Audit](GaussSecond/VERIFICATION.md) |
@@ -16,7 +16,7 @@
 
 **Euclidean triangles from independent side and angle data**
 
-For $a,b,c>0$ and $A,B,C$ strictly between zero and $\pi$, [`TriangleData.full`](TriangleData/TriangleData.lean) characterizes the existence of noncollinear points realizing all six measurements. The sine ratios and the symmetric quadratic equality require the angle sum in their tests. The two cosine systems each imply it. The realizing congruence class is unique and so is the ambient isometry matching any two labelled realizations.
+For $a,b,c>0$ and $A,B,C$ strictly between zero and $\pi$, [`TriangleData.full`](TriangleData/TriangleData.lean) characterizes the existence of noncollinear points realizing all six measurements. Either cosine system implies the angle sum. Given both the sine ratios and the symmetric quadratic equality, the angle sum is equivalent to $a\le b+c$, $b\le c+a$ and $c\le a+b$. The [direct proof](TriangleData/TriangleData/WeakTriangle.lean) derives all three cosine equations and then strict inequalities. The realizing congruence class is unique and so is the ambient isometry matching any two labelled realizations.
 
 The [Japanese proof](TriangleData/PROOF-JA.md) develops the equivalence discussed by [Sin Hitotumatu](https://same.su-gaku.net/sankakudouchi) and gives three counterexamples without the angle sum. The [dependency and replay audit](TriangleData/VERIFICATION.md) checks that the only reachable Mathlib Euclidean geometry declarations are the two angle definitions.
 

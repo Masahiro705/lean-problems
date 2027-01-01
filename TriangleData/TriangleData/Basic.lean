@@ -55,6 +55,10 @@ def Data.Quad (d : Data) : Prop :=
   d.a ^ 2 + d.b ^ 2 + d.c ^ 2 =
     2 * (d.b * d.c * cos d.A + d.c * d.a * cos d.B + d.a * d.b * cos d.C)
 
+/-- The three weak triangle inequalities. Equality is allowed in the input. -/
+def Data.WeakTriangle (d : Data) : Prop :=
+  d.a ≤ d.b + d.c ∧ d.b ≤ d.c + d.a ∧ d.c ≤ d.a + d.b
+
 /-- The complex plane with its usual real Euclidean inner product and metric. -/
 abbrev Plane := ℂ
 

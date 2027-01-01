@@ -22,7 +22,9 @@ for path in files:
 if sorted(declared) != sorted(expected):
     raise ValueError(f"Coverage mismatch: {set(declared) ^ set(expected)}")
 if not {"TriangleData.full", "TriangleData.quad_iff_unique_class",
-        "TriangleData.unique_isometry"} <= set(expected):
+        "TriangleData.unique_isometry", "TriangleData.sum_iff_weak",
+        "TriangleData.sine_quad_weak_iff_unique_class", "TriangleData.strict_of_sine_quad_weak",
+        "TriangleData.second_of_sine_quad_weak"} <= set(expected):
     raise ValueError("Main theorem missing")
 
 lock = json.loads(Path("lake-manifest.json").read_text())

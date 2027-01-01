@@ -8,7 +8,9 @@ Dates use Japan Standard Time. Each entry links to the version it describes. Cor
 
 ### [TriangleData](PROBLEM.md#triangledata) · Euclidean realization and congruence
 
-Added the [five-way characterization](TriangleData/TriangleData.lean), a construction from six independent real inputs and a proof of uniqueness in the quotient by labelled plane isometries. The [counterexamples](TriangleData/TriangleData/Analytic.lean) exhibit the role of the angle sum. The [verification record](TriangleData/VERIFICATION.md) covers the exclusion of existing triangle laws, axiom reports and independent replay.
+Extended the [main theorem](TriangleData/TriangleData.lean) to six equivalent conditions. The [new argument](TriangleData/TriangleData/WeakTriangle.lean) combines the sine ratios, a symmetric quadratic equality and the three weak triangle inequalities to recover all three cosine equations. The [audit](TriangleData/VERIFICATION.md) checks the new direction independently of the previous results.
+
+Added the [five-way characterization](https://github.com/Masahiro705/lean-problems/blob/d0e3ffe5dc58fcba7bbe76386b668e213f5d170c/TriangleData/TriangleData.lean), a construction from six independent real inputs and a proof of uniqueness in the quotient by labelled plane isometries. The [counterexamples](TriangleData/TriangleData/Analytic.lean) exhibit the role of the angle sum. The [verification record](TriangleData/VERIFICATION.md) covers the exclusion of existing triangle laws, axiom reports and independent replay.
 
 ### [GaussFourth](PROBLEM.md#gaussfourth) · Signed Gauss sums and the finite-prime product
 
