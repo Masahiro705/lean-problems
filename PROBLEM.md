@@ -15,7 +15,7 @@ Catalogue numbers are permanent and record the order of first addition to `main`
 | [7](https://github.com/Masahiro705/lean-problems/commit/d0e3ffe5dc58fcba7bbe76386b668e213f5d170c) | [TriangleData](#triangledata) | Euclidean geometry | Six equivalent tests and uniqueness up to congruence | [Proof](TriangleData/TriangleData.lean) · [Audit](TriangleData/VERIFICATION.md) |
 | [8](https://github.com/Masahiro705/lean-problems/commit/c50d5c84644211de0adcc30f4471f7afd05b4368) | [FiniteCircle](#finitecircle) | Finite topology | Exact homotopy classes and count between crowns, including arbitrary crown cores | [Proof](FiniteCircle/FiniteCircle/Endpoints.lean) · [Audit](FiniteCircle/VERIFICATION.md) |
 | [9](https://github.com/Masahiro705/lean-problems/commit/43eeb10cf4d305b637957acece3ba1d4e90e3372) | [AntiInductiveDice](#antiinductivedice) | Probability | A wins more often exactly at four rolls; B wins more often at every other positive n | [Proof](AntiInductiveDice/AntiInductiveDice/Result.lean) · [Audit](AntiInductiveDice/VERIFICATION.md) |
-| 10 | [RubikRU](#rubikru) | Finite groups and graph metrics | R/U groups of orders 29,160 and 73,483,200; exact 2×2×2 diameters 17 and 14 | [Proof](RubikRU/README.md) · [Audit](RubikRU/VERIFICATION.md) |
+| [10](https://github.com/Masahiro705/lean-problems/commit/ac28209121b082eecda0d2895046f3e41e8587ea) | [RubikRU](#rubikru) | Finite groups and graph metrics | R/U groups of orders 29,160 and 73,483,200; exact 2×2×2 diameters 17 and 14 | [Proof](RubikRU/README.md) · [Audit](RubikRU/VERIFICATION.md) |
 
 ## Erdos796
 
