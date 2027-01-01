@@ -15,6 +15,7 @@ Catalogue numbers are permanent and record the order of first addition to `main`
 | [7](https://github.com/Masahiro705/lean-problems/commit/d0e3ffe5dc58fcba7bbe76386b668e213f5d170c) | [TriangleData](#triangledata) | Euclidean geometry | Six equivalent tests and uniqueness up to congruence | [Proof](TriangleData/TriangleData.lean) · [Audit](TriangleData/VERIFICATION.md) |
 | [8](https://github.com/Masahiro705/lean-problems/commit/c50d5c84644211de0adcc30f4471f7afd05b4368) | [FiniteCircle](#finitecircle) | Finite topology | Exact homotopy classes and count between crowns, including arbitrary crown cores | [Proof](FiniteCircle/FiniteCircle/Endpoints.lean) · [Audit](FiniteCircle/VERIFICATION.md) |
 | [9](https://github.com/Masahiro705/lean-problems/commit/43eeb10cf4d305b637957acece3ba1d4e90e3372) | [AntiInductiveDice](#antiinductivedice) | Probability | A wins more often exactly at four rolls; B wins more often at every other positive n | [Proof](AntiInductiveDice/AntiInductiveDice/Result.lean) · [Audit](AntiInductiveDice/VERIFICATION.md) |
+| 10 | [RubikRU](#rubikru) | Finite groups and graph metrics | R/U groups of orders 29,160 and 73,483,200; exact 2×2×2 diameters 17 and 14 | [Proof](RubikRU/README.md) · [Audit](RubikRU/VERIFICATION.md) |
 
 ## Erdos796
 
@@ -200,6 +201,20 @@ Catalogue no. 9.
 Let two players use independent fair dice with labelled faces A=(1,1,4,4,5,6), B=(0,1,2,6,6,6). Each rolls n times and compares the sum. For every n≥1, [only_four](AntiInductiveDice/AntiInductiveDice/Result.lean) proves that A's win probability is greater than B's if and only if n=4; [all_other](AntiInductiveDice/AntiInductiveDice/Result.lean) proves the strict reverse for every other n. At n=4, the exact counts are 789540 A wins, 789407 B wins, 100669 ties. The difference-distribution convolution is verified for all n, and the shift-and-add evaluator is proved equal to its reference. Exact finite certificates cover 1–31; the direct Fourier estimate covers n≥32, without the Edgeworth theorem used in earlier work.
 
 [Original paper](https://arxiv.org/abs/2503.16306) · [Japanese proof](AntiInductiveDice/PROOF-JA.md) · [Verification](AntiInductiveDice/VERIFICATION.md) · [Independent CI](.github/workflows/anti-inductive-dice.yml)
+
+---
+
+## RubikRU
+
+Catalogue no. 10.
+
+**Rubik's Cube · Two-generator position and twist groups, exact distances**
+
+For a fixed-frame 2×2×2 cube restricted to R/U turns and inverses, the [canonical group isomorphism](RubikRU/RubikRU.lean) identifies the sticker group with (ℤ/3ℤ)^5 ⋊ S₅, with S₅ acting on the six movable corner positions through the K₆ factorization. [Exact group order](RubikRU/RubikRU/Generated.lean) is 29,160. [Independent structural generation](RubikRU/RubikRU/Structural.lean) uses 120 position witnesses, a 12-move pure twist and conjugation, without the distance labels.
+
+[Exact metric theorems](RubikRU/RubikRU/Geometry.lean) give diameters 17 and 14 for QTM and FTM, with an [optimal executable solver](RubikRU/RubikRU/Solver.lean). For 3×3×3 with unmarked centers, the [edge orientation bridge](RubikRU/RubikRU/EdgeGeometry.lean) and [matching-parity characterization](RubikRU/RubikRU/FullCube.lean) give order 73,483,200 without enumerating that group. No full-cube diameter claim.
+
+[Japanese proof](RubikRU/PROOF-JA.md) · [Prior work](RubikRU/APPENDIX.md) · [Verification and benchmark](RubikRU/VERIFICATION.md) · [Dedicated CI](.github/workflows/rubik-ru.yml)
 
 ---
 

@@ -6,6 +6,14 @@ This collection follows mathematical problems through successive proofs, computa
 
 ## January 2, 2027
 
+### [Rubik's Cube · Two-generator groups](RubikRU/)
+
+[![RubikRU](https://github.com/Masahiro705/lean-problems/actions/workflows/rubik-ru.yml/badge.svg?branch=main)](https://github.com/Masahiro705/lean-problems/actions/workflows/rubik-ru.yml)
+
+Only R and U are allowed in a fixed frame. The 2×2×2 group has exactly 29,160 states, is the semidirect product (ℤ/3ℤ)^5 ⋊ S₅, and has exact diameters 17 quarter turns or 14 face turns. The 3×3×3 group has order 73,483,200, with matching corner/edge permutation parity. Both structural generation and exact shortest-word certificates are verified.
+
+[Theorems](RubikRU/README.md) · [Japanese derivation](RubikRU/PROOF-JA.md) · [Verification](RubikRU/VERIFICATION.md) · [Catalogue](PROBLEM.md#rubikru)
+
 ### [Anti-inductive dice · Exactly four rolls](AntiInductiveDice/)
 
 [![AntiInductiveDice](https://github.com/Masahiro705/lean-problems/actions/workflows/anti-inductive-dice.yml/badge.svg?branch=main)](https://github.com/Masahiro705/lean-problems/actions/workflows/anti-inductive-dice.yml)
