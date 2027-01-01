@@ -30,3 +30,4 @@ import Erdos796.ImprovedProof
 #print axioms Erdos796.erdosProblem796_certified
 #print axioms Erdos796.secondOrderApprox_spec
 #print axioms Erdos796.g3_eventually_between_certified
+#print axioms Erdos796.secondOrderApprox_eq_reference

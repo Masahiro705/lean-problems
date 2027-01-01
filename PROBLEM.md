@@ -31,7 +31,7 @@ $$
 g_3(n)=\frac{n\log\log n}{\log n}+(c+o(1))\frac{n}{\log n}.
 $$
 
-Rishikesh Gajjala's [formalization](https://github.com/rishigajjala/erdos-796-lean/blob/37f72e245ffec2bc31326d2388547f05ab02f13c/Erdos796/FullProof.lean) gives $c=1+M+\Gamma$, where $M$ is the Meissel–Mertens constant. This repository includes the arguments from all 75 modules of the original development. The [full target](Erdos796/Erdos796/FullProof.lean) proves the limit. The [improved target](Erdos796/Erdos796/ImprovedProof.lean) identifies its unique value by finite rational approximations to both $M$ and $\Gamma$. The theorem `secondOrderApprox_spec` bounds the error of the full rational approximation by $1/t$ for every positive integer $t$.
+Rishikesh Gajjala's [formalization](https://github.com/rishigajjala/erdos-796-lean/blob/37f72e245ffec2bc31326d2388547f05ab02f13c/Erdos796/FullProof.lean) gives $c=1+M+\Gamma$, where $M$ is the Meissel–Mertens constant. This repository includes the arguments from all 75 modules of the original development. The [full target](Erdos796/Erdos796/FullProof.lean) proves the limit. The [improved target](Erdos796/Erdos796/ImprovedProof.lean) identifies its unique value by finite rational approximations to both $M$ and $\Gamma$. The theorem `secondOrderApprox_spec` bounds the error of the full rational approximation by $1/t$ for every positive integer $t$. The [certified clique-envelope optimizer](Erdos796/ENVELOPE-JA.md) returns the same finite rational optima with branch-and-bound and isolated-prime reduction.
 
 ### The formal question
 
@@ -57,6 +57,7 @@ All declarations below are in the namespace `Erdos796`. The links open their pro
 | $261/1000<M<262/1000$. | [mertens_certified_bounds](Erdos796/Erdos796/MertensCertified.lean) |
 | There is a unique second-order constant and $189495/100000<c<5137/1000$. The corresponding strict inequalities for $g_3(n)$ hold eventually. | [hasSecondOrderConstant_iff, erdosProblem796_certified, g3_eventually_between_certified](Erdos796/Erdos796/ImprovedProof.lean) |
 | A computable rational approximation to the full $c$ has error below $1/t$ for each $t\ge1$. | [secondOrderApprox_spec](Erdos796/Erdos796/ImprovedProof.lean) |
+| Exact branch-and-bound optimizer equals the reference finite optimum at every cutoff. | [Envelope.fastOptimum_eq](Erdos796/Gamma796/EnvelopePrimes.lean) |
 | Approximations to $c-1-M$ characterize the limit, with error below $1/t$ for each $t\ge1$. | [hasSecondOrderConstant_iff_approximations](Erdos796/Erdos796/ImprovedProof.lean) |
 | A finite check succeeds exactly when the prefix is compatible and the claimed rational score is correct. | [FiniteCertificate.verify_iff](Erdos796/Gamma796/Checker.lean) |
 | The five-parent certificate gives $283/700\le\Gamma$. | [lower25](Erdos796/Gamma796/Witness25.lean) |

@@ -38,3 +38,16 @@ public import Gamma796
 #print axioms Erdos796.maximizer_card_step
 #print axioms Erdos796.maximizer_excess_unbounded
 #print axioms Erdos796.maximizer_excess_hits
+#print axioms Erdos796.Envelope.envelope_compatible
+#print axioms Erdos796.Envelope.poolOptimum_eq
+#print axioms Erdos796.Envelope.completion_bound
+#print axioms Erdos796.Envelope.isolated_insert
+#print axioms Erdos796.Envelope.boundScore_eq
+#print axioms Erdos796.Envelope.search_complete
+#print axioms Erdos796.Envelope.search_le
+#print axioms Erdos796.Envelope.forcePool_valid
+#print axioms Erdos796.Envelope.score_le_force
+#print axioms Erdos796.Envelope.unstrippedOptimum_eq
+#print axioms Erdos796.Envelope.fastOptimum_eq
+#print axioms Erdos796.Envelope.approx_spec
+#print axioms Erdos796.FiniteCertificate.fastPair_iff

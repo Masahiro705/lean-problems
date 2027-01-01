@@ -68,14 +68,14 @@ $$
 
 ## An exact series with an error bound
 
-[Enumeration.optimum](Gamma796/Exact.lean) computes each $L_J$ using rational arithmetic. The [series proof](Gamma796/Series.lean) and [error estimate](Gamma796/Rate.lean) give
+[Enumeration.optimum](Gamma796/Exact.lean) is the original exact rational reference. The new [Envelope.fastOptimum](Gamma796/EnvelopePrimes.lean) returns exactly the same rational value at every cutoff, by optimizing compatible parent pools using a certified branch-and-bound search and forced large primes. [LP-002 benchmark and proof map](ENVELOPE-JA.md) describes the algorithm and measurements. The [series proof](Gamma796/Series.lean) and [error estimate](Gamma796/Rate.lean) give
 
 $$
 \Gamma=\sum_{k=0}^{\infty}(L_{k+2}-L_{k+1}),\qquad
 0<\Gamma-L_{n^6+1}\le\frac6n+\frac9{2n^2}+\frac1{n^3}\quad(n\ge1).
 $$
 
-For every positive integer $t$, the rational $L_{(12t)^6+1}$ is within $1/t$ of $\Gamma$. These intervals determine a unique real number. Exhaustive enumeration already considers $2^{J(J+1)/2}$ possibilities before filtering. The method is impractical for high precision. A closed form and an explicit maximizing family remain open here.
+For every positive integer $t$, the rational $L_{(12t)^6+1}$ is within $1/t$ of $\Gamma$. These intervals determine a unique real number. The old exhaustive enumeration considers $2^{J(J+1)/2}$ possibilities before filtering. The new algorithm enumerates individual compatible parents and bounds each completion by a trace envelope. It is much faster at small cutoffs, but even the new worst-case precision cutoff is impractical for high precision. The full `secondOrderApprox` uses the new evaluator, with an equality to the old rational expression. A closed form and an explicit maximizing family remain open here.
 
 ## From the series to the asymptotic
 

@@ -6,15 +6,39 @@ The [workflow](../.github/workflows/erdos796.yml) uses a separate fresh runner f
 
 | Target | Audit file | Replay roots |
 |---|---|---:|
-| `Gamma796` | [Audit.lean](Audit.lean) | 34 |
+| `Gamma796` | [Audit.lean](Audit.lean) | 47 |
 | `Erdos796.FullProof` | [AuditFull.lean](AuditFull.lean) | 17 |
-| `Erdos796.ImprovedProof` | [AuditImproved.lean](AuditImproved.lean) | 27 |
+| `Erdos796.ImprovedProof` | [AuditImproved.lean](AuditImproved.lean) | 28 |
 
 The [axiom checker](scripts/check_axioms.py) and [replay script](scripts/replay.py) read the same `#print axioms` lines. Both reject an empty list or duplicate names. Lean 4.37.1 produces version 4 `.olean` files. The bundled `con-leche` reads version 2 directly, so the replay uses the same toolchain’s [leanexport](https://github.com/leanprover/lean4/blob/v4.37.1/src/LeanExport.lean) to write a temporary NDJSON file. The command `leanexport TARGET -- NAME ...` exports the selected theorems together with their transitive dependencies, including those outside the project.
 
 The script checks that every requested name appears as a theorem with a proof in that file. It then runs `con-leche --verified` on the complete, unmodified export and deletes the temporary file. A failed export, missing root or checker error fails the job. Counts can overlap between jobs. The import graph check separately measures local module coverage.
 
 For a local run, follow the [target commands](README.md#choose-a-build). CI separates the build and audit from the replay with `bash audit.sh TARGET` followed by `bash audit.sh --only-replay TARGET` on the same runner. Use `bash audit.sh --replay TARGET` to run both together. The Γ job also checks the finite data, and the improved proof job checks the default build.
+
+## Certified clique-envelope optimization (1 January 2027 JST)
+
+The [LP-002 proof and benchmark](ENVELOPE-JA.md) keeps the original finite
+reference enumerator. Four new modules establish the exact optimizer
+equivalence, branch-and-bound correctness, isolated-prime reduction and
+complete bit-set compatibility checking. The full executable rational
+approximation is equal to its earlier reference expression at all precisions.
+The Γ audit includes 13 new roots, and the improved target checks the
+reference equality for the full rational approximation. The executable
+regression runs at cutoffs through 9; the universal proof of correctness
+is separate from the observed numerical outputs. The source policy checked
+119 Lean files, 115 in the combined target.
+
+| Target | Lake jobs | Axiom reports | con-leche verified declarations |
+|---|---:|---:|---:|
+| Gamma796 | 7,374 | 47 | 43,947 |
+| Erdos796.FullProof | 8,387 | 17 | 75,577 |
+| Erdos796.ImprovedProof | 8,456 | 28 | 76,960 |
+
+All 92 reports are within the standard three axioms; the existing five
+Mertens integer certificate roots remain axiom-free. Counts include
+transitive dependencies and can overlap. The same-output Lean timings
+(J=4 and J=5) and exploratory Python timings are documented separately.
 
 ## Certified Mertens approximation (31 December 2026 JST)
 

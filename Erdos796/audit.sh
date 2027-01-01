@@ -25,6 +25,7 @@ for target in "$@"; do
     lake build "$target"
     if [[ $target == Gamma796 ]]; then
       lake build Gamma796.Tests
+      lake env lean --run scripts/CheckEnvelope.lean 9
     fi
     lake env lean --trust=0 "$audit" | tee "$log"
     python3 scripts/check_axioms.py "$audit" "$log"

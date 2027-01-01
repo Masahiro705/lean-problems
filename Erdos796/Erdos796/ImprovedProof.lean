@@ -121,12 +121,18 @@ theorem g3_eventually_between_certified :
 /-- A rational approximation of the full constant, with no real constants
 in the algorithm. The large finite optima need not be efficient to compute. -/
 def secondOrderApprox (t : ℕ) : ℚ :=
-  1 + MertensNumerics.mertensApprox (8*t) + Enumeration.approx (2*t)
+  1 + MertensNumerics.mertensApprox (8*t) + Envelope.approx (2*t)
+
+/-- The new executable evaluator returns precisely the old rational output. -/
+theorem secondOrderApprox_eq_reference (t : ℕ) :
+    secondOrderApprox t =
+      1 + MertensNumerics.mertensApprox (8*t) + Enumeration.approx (2*t) := by
+  simp [secondOrderApprox, Envelope.approx_eq]
 
 theorem secondOrderApprox_spec {t : ℕ} (ht : 0 < t) :
     |(secondOrderApprox t : ℝ) - (1 + Mertens.M + Gamma)| < 1 / (t:ℝ) := by
   have hm := MertensNumerics.mertensApprox_error (8*t) (by omega)
-  have hg := Enumeration.approx_spec (t:=2*t) (by omega)
+  have hg := Envelope.approx_spec (t:=2*t) (by omega)
   have ht' : 0 < (t:ℝ) := by exact_mod_cast ht
   have he : (4:ℝ) / ((8*t:ℕ):ℝ) = 1/(2*(t:ℝ)) := by push_cast; ring
   rw [he] at hm

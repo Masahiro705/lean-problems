@@ -88,7 +88,7 @@ $$
 < \Gamma < \frac{31}{8}.
 $$
 
-Every finite certificate for $\Gamma$ can be improved, yet an infinite compatible family attains the optimum. A series of computable rational terms determines $\Gamma$ with a proved error bound. The [certified Mertens series](Erdos796/Erdos796/MertensCertified.lean) now also makes $c$ itself rationally approximable to any prescribed positive accuracy; efficient high-precision evaluation remains open.
+Every finite certificate for $\Gamma$ can be improved, yet an infinite compatible family attains the optimum. A series of computable rational terms determines $\Gamma$ with a proved error bound. The [certified Mertens series](Erdos796/Erdos796/MertensCertified.lean) now also makes $c$ itself rationally approximable to any prescribed positive accuracy; a [certified clique-envelope optimizer](Erdos796/ENVELOPE-JA.md) substantially accelerates small finite cutoffs; efficient high-precision evaluation remains open.
 
 [Mathematical statement](PROBLEM.md#erdos796) · [Bounds on Γ](Erdos796/Gamma796/Bounds.lean) · [Verification record](Erdos796/VERIFICATION.md) · [Proof notes in Japanese](Erdos796/RESEARCH.md) · [Search data](Erdos796/search/) · [Version history](history.md)
 

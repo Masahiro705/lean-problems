@@ -188,3 +188,8 @@ $$
 $$
 
 を満たす。従って `secondOrderApprox t` は $1+m_{8t}+\operatorname{approx}(2t)$ を返し、$|\operatorname{secondOrderApprox}(t)-c|<1/t$ を満たす。ここには実数定数の入力も実数の演算もない。ただしこの指定は実用的な高精度評価の高速化を意味しない。特に Γ の有限最適化は依然として巨大である。
+
+
+## 追記（2027年1月1日）：有限最適化の高速化
+
+[LP-002の証明と実測](ENVELOPE-JA.md)で、親集合グラフの最大トレースによる同値、枝刈りの完全性、大素数分離、ビット集合判定の完全性をLeanで証明した。新しい `Envelope.fastOptimum J` は元の `Enumeration.optimum J` と全ての J で一致し、`secondOrderApprox` の Γ 項を置き換えている。巨大な精度保証カットオフ自体は変わらない。

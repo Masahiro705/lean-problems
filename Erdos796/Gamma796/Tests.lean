@@ -2,6 +2,7 @@ module
 
 public import Gamma796.Exact
 public import Gamma796.Fast
+public import Gamma796.EnvelopePrimes
 
 @[expose] public section
 
@@ -35,5 +36,17 @@ example : verify 3 (fiber [(3, [1,2,3])]) (1/3) = false := by decide +kernel
 
 -- Exhaustive optimization is intended as a reference implementation.
 example : Enumeration.optimum 3 = 0 := by decide +kernel
+
+-- Reference computation plus the theorem connecting the two implementations.
+example : Envelope.fastOptimum 3 = 0 := by
+  rw [Envelope.fastOptimum_eq]
+  decide +kernel
+
+example : FiniteCertificate.fastPair {1,2,4} {1,2,4} = false := by
+  rw [← Bool.not_eq_true, FiniteCertificate.fastPair_iff]
+  decide +kernel
+example : FiniteCertificate.fastPair {1,2,3} {1,2,3} = true := by
+  rw [FiniteCertificate.fastPair_iff]
+  decide +kernel
 
 end Erdos796.Tests

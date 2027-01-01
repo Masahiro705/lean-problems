@@ -1,0 +1,11 @@
+J=0, exact evaluator=-1, ns=2501450
+J=1, exact evaluator=0, ns=610823
+J=4, exact evaluator=0, ns=1339190
+J=5, exact evaluator=0, ns=4982579
+J=6, exact evaluator=1/6, ns=3745420
+J=8, exact evaluator=1/6, ns=14218639
+J=9, exact evaluator=17/72, ns=21838187
+J=10, exact evaluator=4/15, ns=1124785312
+J=12, exact evaluator=4/15, ns=3279253713
+J=14, exact evaluator=4/15, ns=61215197935
+Combined run including cutoffs 0 through 16 stopped at the 120 s timeout; cutoff 16 did not return.

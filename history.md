@@ -6,6 +6,11 @@ Dates use Japan Standard Time. Each entry links to the version it describes. Cor
 
 ## January 1, 2027
 
+### [Erdős #796](PROBLEM.md#erdos796) · Certified clique-envelope optimizer
+
+Replaced the executable finite approximation with the [parent-pool optimizer](Erdos796/Gamma796/EnvelopePrimes.lean), proving equality to the original finite optimum at every cutoff. The [search proof](Erdos796/Gamma796/EnvelopeSearch.lean) certifies that pruning cannot exclude a better compatible family; isolated primes are forced and the bit-set pair checker is complete. The existing rational approximation theorem retains its statement. [Proof and paired benchmark](Erdos796/ENVELOPE-JA.md).
+
+
 ### [Finite circles](PROBLEM.md#finitecircle) · Complete unbased homotopy classification
 
 The integer-lift proof identifies the exact classes of monotone maps between alternating crowns, including isolated saturated maps. A constructive defect descent supplies the comparison chain for equal strict winding, and Stong's comparison criterion is proved directly against Mathlib's continuous-map homotopy. An explicit bijection counts the classes. Beat-point removal and edge insertion transfer the theorem to arbitrary finite spaces with crown cores, including odd sizes; actual homotopy equivalences suffice even outside finite T₀ spaces. All 132 public theorem roots pass the axiom audit and independent con-leche replay (14,558 declarations).
