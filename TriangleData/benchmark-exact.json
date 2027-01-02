@@ -1,0 +1,367 @@
+{
+  "base_commit": "c6e6c5cd487eb71f13168755cdd7e01a132ee04b",
+  "lean": "4.37.1",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "build_condition": "Same host, cached pinned dependencies, project build directory removed each run, LEAN_NUM_THREADS=3, no OS-cache flush; alternating old/new (31 extra roots in expanded new scope).",
+  "build_trials": [
+    {
+      "elapsed_seconds": 10.794932119999999,
+      "cpu_seconds": 26.307805,
+      "max_rss_kib": 1386448,
+      "mode": "old",
+      "pair": 0,
+      "olean_bytes": 240984
+    },
+    {
+      "elapsed_seconds": 20.549395827000012,
+      "cpu_seconds": 56.671161,
+      "max_rss_kib": 1430596,
+      "mode": "new",
+      "pair": 0,
+      "olean_bytes": 402152
+    },
+    {
+      "elapsed_seconds": 23.28853026799993,
+      "cpu_seconds": 58.876779,
+      "max_rss_kib": 1416240,
+      "mode": "new",
+      "pair": 1,
+      "olean_bytes": 402152
+    },
+    {
+      "elapsed_seconds": 14.417321445000084,
+      "cpu_seconds": 42.256175,
+      "max_rss_kib": 1403332,
+      "mode": "old",
+      "pair": 1,
+      "olean_bytes": 240984
+    },
+    {
+      "elapsed_seconds": 9.991831944000069,
+      "cpu_seconds": 27.883875,
+      "max_rss_kib": 1392972,
+      "mode": "old",
+      "pair": 2,
+      "olean_bytes": 240984
+    },
+    {
+      "elapsed_seconds": 21.299120815000038,
+      "cpu_seconds": 58.581132,
+      "max_rss_kib": 1415840,
+      "mode": "new",
+      "pair": 2,
+      "olean_bytes": 402152
+    }
+  ],
+  "old_root_count": 34,
+  "old_root_export_sha256": "fbf708d32cb76b35d908a4b235b02d0c3e999e0979e2e3510f5ddfac3588a1b3",
+  "replay_condition": "Same 34 roots, byte-identical exports, same con-leche 4.38.0-rc2 checker, --verified --jobs=3, alternating old/new; 21831 declarations each.",
+  "replay_trials": [
+    {
+      "pair": 0,
+      "mode": "old",
+      "elapsed_seconds": 5.342624299999898,
+      "cpu_seconds": 15.386246,
+      "max_rss_kib": 229996,
+      "export_bytes": 113915600
+    },
+    {
+      "pair": 0,
+      "mode": "new",
+      "elapsed_seconds": 5.369516120999833,
+      "cpu_seconds": 15.452623,
+      "max_rss_kib": 244136,
+      "export_bytes": 113915600
+    },
+    {
+      "pair": 1,
+      "mode": "new",
+      "elapsed_seconds": 5.914712707000035,
+      "cpu_seconds": 16.578778,
+      "max_rss_kib": 250324,
+      "export_bytes": 113915600
+    },
+    {
+      "pair": 1,
+      "mode": "old",
+      "elapsed_seconds": 5.205359830000134,
+      "cpu_seconds": 14.914836,
+      "max_rss_kib": 252636,
+      "export_bytes": 113915600
+    },
+    {
+      "pair": 2,
+      "mode": "old",
+      "elapsed_seconds": 5.59849136899993,
+      "cpu_seconds": 16.096376,
+      "max_rss_kib": 215732,
+      "export_bytes": 113915600
+    },
+    {
+      "pair": 2,
+      "mode": "new",
+      "elapsed_seconds": 4.817221346999986,
+      "cpu_seconds": 13.920805,
+      "max_rss_kib": 238348,
+      "export_bytes": 113915600
+    }
+  ],
+  "checker_condition": "Same 46656 records preconstructed, all Boolean outputs compared outside timer, elapsed nanoseconds via IO.monoNanosNow; no isolated CPU/RSS.",
+  "checker_prototype_trials": [
+    {
+      "pair": 0,
+      "method": "rational_reference",
+      "accepted": 18655,
+      "elapsed_ns": 201344127
+    },
+    {
+      "pair": 0,
+      "method": "rational_cross",
+      "accepted": 18655,
+      "elapsed_ns": 304980206
+    },
+    {
+      "pair": 0,
+      "method": "integer_clear",
+      "accepted": 18655,
+      "elapsed_ns": 109295115
+    },
+    {
+      "pair": 1,
+      "method": "integer_clear",
+      "accepted": 18655,
+      "elapsed_ns": 110290043
+    },
+    {
+      "pair": 1,
+      "method": "rational_cross",
+      "accepted": 18655,
+      "elapsed_ns": 302280313
+    },
+    {
+      "pair": 1,
+      "method": "rational_reference",
+      "accepted": 18655,
+      "elapsed_ns": 205463507
+    },
+    {
+      "pair": 2,
+      "method": "rational_reference",
+      "accepted": 18655,
+      "elapsed_ns": 253151936
+    },
+    {
+      "pair": 2,
+      "method": "rational_cross",
+      "accepted": 18655,
+      "elapsed_ns": 305986813
+    },
+    {
+      "pair": 2,
+      "method": "integer_clear",
+      "accepted": 18655,
+      "elapsed_ns": 100416515
+    },
+    {
+      "pair": 3,
+      "method": "integer_clear",
+      "accepted": 18655,
+      "elapsed_ns": 91408711
+    },
+    {
+      "pair": 3,
+      "method": "rational_cross",
+      "accepted": 18655,
+      "elapsed_ns": 295854775
+    },
+    {
+      "pair": 3,
+      "method": "rational_reference",
+      "accepted": 18655,
+      "elapsed_ns": 233903602
+    },
+    {
+      "pair": 4,
+      "method": "rational_reference",
+      "accepted": 18655,
+      "elapsed_ns": 201516407
+    },
+    {
+      "pair": 4,
+      "method": "rational_cross",
+      "accepted": 18655,
+      "elapsed_ns": 382061230
+    },
+    {
+      "pair": 4,
+      "method": "integer_clear",
+      "accepted": 18655,
+      "elapsed_ns": 102419252
+    },
+    {
+      "pair": 5,
+      "method": "integer_clear",
+      "accepted": 18655,
+      "elapsed_ns": 100694523
+    },
+    {
+      "pair": 5,
+      "method": "rational_cross",
+      "accepted": 18655,
+      "elapsed_ns": 322488583
+    },
+    {
+      "pair": 5,
+      "method": "rational_reference",
+      "accepted": 18655,
+      "elapsed_ns": 239998022
+    },
+    {
+      "pair": 6,
+      "method": "rational_reference",
+      "accepted": 18655,
+      "elapsed_ns": 245759369
+    },
+    {
+      "pair": 6,
+      "method": "rational_cross",
+      "accepted": 18655,
+      "elapsed_ns": 278714465
+    },
+    {
+      "pair": 6,
+      "method": "integer_clear",
+      "accepted": 18655,
+      "elapsed_ns": 93861505
+    }
+  ],
+  "checker_integrated_trials": [
+    {
+      "pair": 0,
+      "method": "rational_reference",
+      "accepted": 18655,
+      "elapsed_ns": 176846135
+    },
+    {
+      "pair": 0,
+      "method": "rational_cross",
+      "accepted": 18655,
+      "elapsed_ns": 444516698
+    },
+    {
+      "pair": 0,
+      "method": "integer_clear",
+      "accepted": 18655,
+      "elapsed_ns": 119275880
+    },
+    {
+      "pair": 1,
+      "method": "integer_clear",
+      "accepted": 18655,
+      "elapsed_ns": 113116641
+    },
+    {
+      "pair": 1,
+      "method": "rational_cross",
+      "accepted": 18655,
+      "elapsed_ns": 337076956
+    },
+    {
+      "pair": 1,
+      "method": "rational_reference",
+      "accepted": 18655,
+      "elapsed_ns": 255557968
+    },
+    {
+      "pair": 2,
+      "method": "rational_reference",
+      "accepted": 18655,
+      "elapsed_ns": 245521382
+    },
+    {
+      "pair": 2,
+      "method": "rational_cross",
+      "accepted": 18655,
+      "elapsed_ns": 370404113
+    },
+    {
+      "pair": 2,
+      "method": "integer_clear",
+      "accepted": 18655,
+      "elapsed_ns": 117744460
+    },
+    {
+      "pair": 3,
+      "method": "integer_clear",
+      "accepted": 18655,
+      "elapsed_ns": 90714035
+    },
+    {
+      "pair": 3,
+      "method": "rational_cross",
+      "accepted": 18655,
+      "elapsed_ns": 308748478
+    },
+    {
+      "pair": 3,
+      "method": "rational_reference",
+      "accepted": 18655,
+      "elapsed_ns": 240077866
+    },
+    {
+      "pair": 4,
+      "method": "rational_reference",
+      "accepted": 18655,
+      "elapsed_ns": 193451949
+    },
+    {
+      "pair": 4,
+      "method": "rational_cross",
+      "accepted": 18655,
+      "elapsed_ns": 278470947
+    },
+    {
+      "pair": 4,
+      "method": "integer_clear",
+      "accepted": 18655,
+      "elapsed_ns": 105790296
+    },
+    {
+      "pair": 5,
+      "method": "integer_clear",
+      "accepted": 18655,
+      "elapsed_ns": 97645227
+    },
+    {
+      "pair": 5,
+      "method": "rational_cross",
+      "accepted": 18655,
+      "elapsed_ns": 273774117
+    },
+    {
+      "pair": 5,
+      "method": "rational_reference",
+      "accepted": 18655,
+      "elapsed_ns": 175208552
+    },
+    {
+      "pair": 6,
+      "method": "rational_reference",
+      "accepted": 18655,
+      "elapsed_ns": 248535316
+    },
+    {
+      "pair": 6,
+      "method": "rational_cross",
+      "accepted": 18655,
+      "elapsed_ns": 524744958
+    },
+    {
+      "pair": 6,
+      "method": "integer_clear",
+      "accepted": 18655,
+      "elapsed_ns": 111588698
+    }
+  ]
+}

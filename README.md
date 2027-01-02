@@ -36,7 +36,7 @@ For the alternating finite circles of sizes $2m,2n$, winding $k$ gives one class
 
 [![TriangleData](https://github.com/Masahiro705/lean-problems/actions/workflows/triangle-data.yml/badge.svg?branch=main)](https://github.com/Masahiro705/lean-problems/actions/workflows/triangle-data.yml)
 
-Which six numbers are the sides and angles of a triangle? Five numerical tests characterize existence. Under the sine ratios and the symmetric quadratic equality, the three weak triangle inequalities are equivalent to the angle sum. The proof constructs the triangle and proves uniqueness of both its congruence class and the plane isometry matching any two labelled realizations.
+Which six numbers are the sides and angles of a triangle? Six equivalent geometric and numerical conditions characterize existence. Under the sine ratios and the symmetric quadratic equality, the three weak triangle inequalities are equivalent to the angle sum. The proof constructs the triangle and proves uniqueness of both its congruence class and the plane isometry matching any two labelled realizations. The exact extension determines rational coordinate realizability, constructs a positively oriented representative, and checks rational sides and angle cosines by integer arithmetic alone. [LP-003](TriangleData/EXACT-JA.md).
 
 [Theorem](TriangleData/TriangleData.lean) · [Proof in Japanese](TriangleData/PROOF-JA.md) · [Verification](TriangleData/VERIFICATION.md) · [Catalogue](PROBLEM.md#triangledata)
 

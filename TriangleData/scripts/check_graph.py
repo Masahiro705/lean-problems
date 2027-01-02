@@ -92,3 +92,39 @@ while todo:
     todo.extend(dependencies[node] - closure)
 print(f"Direct weak-triangle proof: {len(closure)} declarations, no angle-sum predicate, "
       "previous triangle results or Euclidean geometry dependencies")
+
+# Exact algorithm proofs must follow the actual arithmetic and determinant paths.
+for start, end in (
+    ("Exact.checkInt_unique_class", "Exact.checkInt_realizable"),
+    ("Exact.checkInt_unique_class", "unique_class_iff"),
+    ("Exact.checkInt_realizable", "Exact.checkInt_eq_check"),
+    ("Exact.checkInt_realizable", "Exact.check_realizable"),
+    ("Exact.check_realizable", "realizable_iff_valid_second"),
+    ("Exact.realization_iff_square", "Exact.det_sq"),
+    ("Exact.realization_iff_square", "Exact.canonical_coordinates"),
+    ("Exact.rationalCoords_realizes", "Exact.rationalCoords_spec"),
+    ("Exact.rationalCoords_realizes", "recover_angle"),
+    ("Exact.rationalCoords_complete", "Exact.rationalCheck_iff"),
+    ("Exact.normalized_radius_sq", "Exact.det_sq"),
+    ("Exact.normalized_radius_sq", "Exact.radius_identity"),
+    ("Exact.center_exists_unique", "Exact.center_unique"),
+):
+    require(start, "TriangleData." + end)
+
+# Traversing every type and body of these purely algebraic endpoints must not
+# use any pre-existing triangle theorem or Euclidean-angle declaration.
+for name in ("Exact.realization_iff_square", "Exact.checkInt_eq_check",
+             "Exact.rationalCoords_spec", "Exact.normalized_radius_sq"):
+    closure = set()
+    todo = ["TriangleData." + name]
+    while todo:
+        node = todo.pop()
+        if node in closure:
+            continue
+        closure.add(node)
+        module = origin[node]
+        if (module.startswith("Mathlib.Geometry.Euclidean.")
+                or (module.startswith("TriangleData") and module != "TriangleData.Exact")):
+            raise ValueError(f"Unexpected dependency of {name}: {node} from {module}")
+        todo.extend(dependencies[node] - closure)
+    print(f"{name}: {len(closure)} declarations, purely algebraic closure")

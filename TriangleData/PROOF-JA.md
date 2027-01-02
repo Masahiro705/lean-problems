@@ -27,7 +27,7 @@ $$
 E \iff (\Sigma\land S) \iff P \iff L \iff (\Sigma\land Q) \iff (S\land Q\land\Delta).
 $$
 
-外接円半径による共通比の表示は範囲に含めていない。一松信「[三角比の基本定理群は同値である](https://www.su-gaku.net/common/same/pdfjs/web/pdf/sankakudouchi.pdf)」『学習数学研究紀要』第3巻・第4巻（2022年）、49–52頁の三つの定理群から出発した。
+元の六条件の定理には外接円半径による共通比の表示を含めていない。追加した [LP-003 の厳密座標と外接円の証明](EXACT-JA.md) では、外接円中心・半径二乗を直接計算する。一松信「[三角比の基本定理群は同値である](https://www.su-gaku.net/common/same/pdfjs/web/pdf/sankakudouchi.pdf)」『学習数学研究紀要』第3巻・第4巻（2022年）、49–52頁の三つの定理群から出発した。
 
 ## 数値条件から内角和が出る理由
 

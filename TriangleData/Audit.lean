@@ -115,3 +115,36 @@ example : (Data.mk 3 5 7 (arccos (13/14)) (arccos (11/14)) (arccos (-(1/2)))).Re
 #print axioms TriangleData.strict_inequalities
 #print axioms TriangleData.matches_iff
 #print axioms TriangleData.full
+
+-- Exact algorithm endpoints and concrete fixtures.
+#print axioms TriangleData.Exact.heron
+#print axioms TriangleData.Exact.heron_pos
+#print axioms TriangleData.Exact.det_sq
+#print axioms TriangleData.Exact.canonical_coordinates
+#print axioms TriangleData.Exact.canonical
+#print axioms TriangleData.Exact.realization_iff_square
+#print axioms TriangleData.Exact.center_unique
+#print axioms TriangleData.Exact.center_exists_unique
+#print axioms TriangleData.Exact.radius_identity
+#print axioms TriangleData.Exact.normalized_radius_sq
+#print axioms TriangleData.Exact.check_eq_reference
+#print axioms TriangleData.Exact.checkInt_eq_check
+#print axioms TriangleData.Exact.rationalCheck_iff
+#print axioms TriangleData.Exact.rationalCoords_spec
+#print axioms TriangleData.Exact.rationalCoords_complete
+#print axioms TriangleData.Exact.cosine_bounds
+#print axioms TriangleData.Exact.H_cyclic
+#print axioms TriangleData.Exact.check_realizable
+#print axioms TriangleData.Exact.checkInt_realizable
+#print axioms TriangleData.Exact.rationalCoords_realizes
+#print axioms TriangleData.Exact.equilateral_no_rational
+#print axioms TriangleData.Exact.triangle_556
+#print axioms TriangleData.Exact.triangle_234
+#print axioms TriangleData.Exact.flat_112
+#print axioms TriangleData.Exact.invalid_113
+#print axioms TriangleData.Exact.valid_556_cos
+#print axioms TriangleData.Exact.invalid_556_cos
+#print axioms TriangleData.Exact.negative_side
+#print axioms TriangleData.Exact.equilateral_valid_cos
+#print axioms TriangleData.Exact.triangle_556_realizes
+#print axioms TriangleData.Exact.checkInt_unique_class

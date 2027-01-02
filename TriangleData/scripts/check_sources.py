@@ -15,16 +15,21 @@ for path in files:
     if re.search(r"\b(sorry|admit|axiom|opaque|native_decide|unsafe|extern|implemented_by|"
                  r"run_tac|run_cmd|ofReduceBool|ofReduceNat|sorryAx|trustCompiler)\b", s):
         raise ValueError(f"Unexpected declaration or escape in {path}")
-    if re.findall(r"^namespace\s+(\S+)", s, re.M) != ["TriangleData"]:
+    namespace = "TriangleData.Exact" if path.name in {"Exact.lean", "ExactBridge.lean", "ExactExamples.lean"} else "TriangleData"
+    if re.findall(r"^namespace\s+(\S+)", s, re.M) != [namespace]:
         raise ValueError(f"Check coverage for the namespace in {path}")
-    declared.extend("TriangleData." + t for t in re.findall(
+    declared.extend(namespace + "." + t for t in re.findall(
         r"^\s*(?:public +)?(?:theorem|lemma) +([\w.']+)", s, re.M))
 if sorted(declared) != sorted(expected):
     raise ValueError(f"Coverage mismatch: {set(declared) ^ set(expected)}")
 if not {"TriangleData.full", "TriangleData.quad_iff_unique_class",
         "TriangleData.unique_isometry", "TriangleData.sum_iff_weak",
         "TriangleData.sine_quad_weak_iff_unique_class", "TriangleData.strict_of_sine_quad_weak",
-        "TriangleData.second_of_sine_quad_weak"} <= set(expected):
+        "TriangleData.second_of_sine_quad_weak",
+        "TriangleData.Exact.checkInt_unique_class",
+        "TriangleData.Exact.rationalCoords_realizes",
+        "TriangleData.Exact.realization_iff_square",
+        "TriangleData.Exact.normalized_radius_sq"} <= set(expected):
     raise ValueError("Main theorem missing")
 
 lock = json.loads(Path("lake-manifest.json").read_text())

@@ -4,6 +4,7 @@ public import TriangleData.Analytic
 public import TriangleData.Congruence
 public import TriangleData.Nondegenerate
 public import TriangleData.WeakTriangle
+public import TriangleData.ExactExamples
 
 /-! # Characterization of labelled Euclidean triangle data
 
@@ -163,5 +164,12 @@ theorem full (a b c A B C : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
     exact characterization d hv
   · intro x y z x' y' z' h h'
     exact unique_isometry ((matches_iff ..).mp h) ((matches_iff ..).mp h')
+
+/-- The executable integer predicate also decides unique realizability in
+the original quotient by labelled whole-plane isometry. -/
+theorem Exact.checkInt_unique_class (a b c p q r : ℚ) :
+    Exact.checkInt a b c p q r = true ↔
+      ∃! q' : Quotient congruence, (Exact.arccosData a b c p q r).RepresentedBy q' :=
+  (Exact.checkInt_realizable a b c p q r).trans (unique_class_iff _).symm
 
 end TriangleData

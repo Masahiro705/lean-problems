@@ -2,6 +2,60 @@
 
 [Reproduction commands](README.md#reproduce-on-x86-64-linux) · [Entry points](Audit.lean) · [Workflow](../.github/workflows/triangle-data.yml)
 
+## LP-003, January 2, 2027 (JST)
+
+Base commit [c6e6c5cd](https://github.com/Masahiro705/lean-problems/commit/c6e6c5cd487eb71f13168755cdd7e01a132ee04b). Lean 4.37.1, Mathlib and all eight inherited package revisions unchanged. Linux x86-64, cached pinned Mathlib objects; same pinned con-leche v4.38.0-rc2 binary (SHA-256 below). The full `audit.sh` passed locally.
+
+| Check | Integrated result |
+|---|---|
+| Build | 4,609 jobs, 10 project modules; all built |
+| Named roots | 65 Lean proofs and tests, 34 previous + 31 additional |
+| Axiom reports | All 65 pass; only `propext`, `Classical.choice`, `Quot.sound`; no proof escape |
+| Imports | 4,055 modules; all 20 forbidden law names absent |
+| Actual dependencies | 23,000 named-root declarations; 23,056 after the full 218-project-declaration scan; 567,612 edges; zero violations |
+| Proof paths | Original 20 and 13 additional required paths; the 4 exact arithmetic closures contain no previous triangle results or Euclidean geometry constants |
+| Independent replay | All 65 requested proof roots found in export; 22,101 declarations accepted by con-leche in verified mode |
+| Exact regression | All 46,656 ordered triples and 10,000 varied rational records verified by independent Python; 18,655 accepted six-input records in the main workload; 249 of the 23,346 strict cases have rational coordinates |
+| Kernel fixtures | A true equilateral has no rational-coordinate realization; (5,5,6) gives (3,4); the other non-square, flat, impossible, altered cosine and negative-side examples return the specified results |
+
+The previous 34-root proof exports (each exported from a freshly built old/new project) are **byte-identical**, 113,915,600 bytes each, SHA-256 `fbf708d32cb76b35d908a4b235b02d0c3e999e0979e2e3510f5ddfac3588a1b3`. This is more direct evidence of preserving the previous proofs than merely checking that the imports compile.
+
+### Matched executable checker and build measurements
+
+All timings use the same Linux host, Lean 4.37.1, dependency pins, and actual input set. Raw per-trial data: [benchmark-exact.json](benchmark-exact.json). For the new exact checker, [scripts/BenchExact.lean](scripts/BenchExact.lean) constructs the same 46,656 rational inputs once, including a common rational scale and an intentionally incorrect cosine on every fifth record, checks every Boolean for equality **outside** the timer, then times only the checks, seven alternating runs of the three methods. All three return 18,655 true. The old formal angle statement is not an executable baseline.
+
+| Workload (same 46,656 inputs) | Initial private trial median | Integrated audit median |
+|---|---:|---:|
+| Direct rational division reference | 233.904 ms | 240.078 ms |
+| Rational cross multiplication + H test | 304.980 ms | 337.077 ms |
+| Integer-only denominator-cleared check | 100.695 ms | 111.589 ms |
+
+The integer checker is 2.32× faster in the initial run and 2.15× in the integrated run. Cross multiplication on rationals by itself is slower. The measurements are in-process elapsed times; per-method CPU/RSS is not isolated by this benchmark. Reproduce with `lake env lean --run scripts/BenchExact.lean`.
+
+For full **project** builds, remove only the project build directory (not dependency objects), restore the chosen source version, and run `LEAN_NUM_THREADS=3 lake build TriangleData`. Each pair alternates the old and new project targets, using cached identical dependency objects, unflushed OS cache, and three pairs. Wall time and process-tree CPU and peak RSS are measured by `os.wait4`; olean bytes refer to project .olean files, not dependencies or the entire repository.
+
+| Full project build, expanded scope | Old median | New median |
+|---|---:|---:|
+| Elapsed seconds | 10.795 | 21.299 |
+| CPU seconds | 27.884 | 58.581 |
+| Peak RSS KiB | 1,392,972 | 1,416,240 |
+| Project .olean bytes | 240,984 | 402,152 |
+
+The expanded build is approximately 97.3% slower in wall time and uses more proof artifacts. It proves 31 more public facts; it is not a same-root speed regression claim. The same-root proof replay comparison is separate below.
+
+For the matched old 34-root export workload, run `con-leche --verified --jobs=3` on the old/new exports with three alternating pairs. Both check 21,831 declarations.
+
+| Same 34 old roots | Old median | New median |
+|---|---:|---:|
+| Elapsed seconds | 5.343 | 5.370 |
+| CPU seconds | 15.386 | 15.453 |
+| Peak RSS KiB | 229,996 | 244,136 |
+| Export bytes | 113,915,600 | 113,915,600 |
+
+The exports are identical; the elapsed difference is about 0.5%, within run variation. There is no meaningful speed improvement or regression in the old proof replay. The expanded 65-root con-leche run checked 22,101 declarations and reported 5.5 seconds including parsing; this is a separate, larger workload.
+
+## Earlier verification (January 1, 2027)
+
 Local checks on January 1, 2027 (JST), Linux x86-64. The second run started without a project build directory and used a separate checkout of the same nine pinned dependencies and cached Mathlib objects. Both proof runs produced identical axiom reports and dependency TSVs.
 
 | Check | Observed result |
