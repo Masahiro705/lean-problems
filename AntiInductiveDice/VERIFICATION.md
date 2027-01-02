@@ -1,6 +1,8 @@
 # Verification
 
-## Local verification (2027-01-02 JST)
+See [the extended audit](VERIFY-ASYMPTOTICS.md) for the current asymptotic and lattice theorems. The figures below describe the original all-roll result.
+
+## Original verification (2027-01-02 JST)
 
 - Lean 4.37.1, Mathlib `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`, exact package lock. Build completed: 7,339 jobs; 11 project modules (1,422 physical lines including the 152 KB generated row table) and umbrella root.
 - 84 public theorems enumerated from source. All `#print axioms` reports checked at trust level 0. The endpoint `only_four`, converse strict result `all_other` and exact counts use only `propext`, `Classical.choice`, `Quot.sound`. Row transition certificate `row_succ` uses only `propext`. No additional assumptions, `sorry`, native evaluation assumption, or trusted external numerical certificate.

@@ -11,6 +11,29 @@ Let the equally likely labelled faces of A and B be (1,1,4,4,5,6) and (0,1,2,6,6
 - [Fourier identity](AntiInductiveDice/Fourier.lean): continuous trigonometric polynomial kernel, avoiding a singular integrand at the endpoints. [Bounds](AntiInductiveDice/PolynomialBounds.lean) are rational Bernstein certificates. [Local/far estimates](AntiInductiveDice/Tail.lean), [integration and positivity](AntiInductiveDice/Integral.lean): all n≥32.
 - [Japanese derivation](PROOF-JA.md) · [Verification](VERIFICATION.md) · [Benchmarks](benchmarks/lean.csv).
 
+## Asymptotic win gap
+
+[Japanese proof and scope](ASYMPTOTICS-JA.md) · [Reproduction](VERIFY-ASYMPTOTICS.md)
+
+For the original strict win probabilities, [Limit.lean](AntiInductiveDice/Limit.lean) proves the leading limit directly. [DiceExpansion.lean](AntiInductiveDice/DiceExpansion.lean) proves the second limit and a uniform remainder in `win_gap_second_limit` and `win_gap_remainder`.
+
+$$
+P(B\text{ wins})-P(A\text{ wins})
+=\frac{1}{6\sqrt{2\pi}(61/6)^{3/2}\sqrt{n}}
+\left(1+\frac{1666737}{1815848n}\right)+O(n^{-5/2}).
+$$
+
+For a centered, nondegenerate probability law on a maximal lattice $a+h\mathbb Z$, [Span.lean](AntiInductiveDice/Span.lean) provides the following theorems in `AntiInductiveDice.Edge.Lattice`. The support may be infinite. The win gap is the difference of the two open half-line probabilities of the convolution power.
+
+| Absolute moment | Theorem | Conclusion for the gap multiplied by $\sqrt n$ |
+|---|---|---|
+| 3 | `leading` | Leading term with moving lattice correction, error $o(1)$ |
+| 3 | `convergence` | A finite limit exists exactly when $2a/h\in\mathbb Z$ |
+| 5 | `second` | Two terms, error $o(n^{-1})$ |
+| 7 | `two_terms` | Two terms, error $O(n^{-2})$ |
+
+[Inversion](AntiInductiveDice/Inversion.lean) proves the Fourier identity by Fubini. [Profile](AntiInductiveDice/Profile.lean) proves the Taylor estimate uniformly in the shift and scaled frequency. [Domination](AntiInductiveDice/Domination.lean) and [FourierDCT](AntiInductiveDice/FourierDCT.lean) control the full integral. [Period](AntiInductiveDice/Period.lean) proves the convergence criterion.
+
 ## Earlier work
 
 Eldridge, de Oliveira and Shpilman, [The Paradox of Anti-Inductive Dice](https://arxiv.org/abs/2503.16306), 2025, study precisely these dice. Their Appendix B uses an explicit lattice Edgeworth estimate for n≥58117 and reports computer verification through 58116. This development is a direct Fourier proof without that asymptotic theorem or reliance on its finite verification. A prior November 2026 informal ChatGPT discussion of this pair used angular, Wallis and Gaussian bounds for n≥8. The present Lean proof uses rational Bernstein certificates and deliberately loose analytic constants; the 32-roll threshold is not claimed optimal. No priority or peer-review claim.
@@ -21,7 +44,7 @@ Lean v4.37.1 and the locked Mathlib revision in `lake-manifest.json`.
 
 ```sh
 lake exe cache get $(awk '/^import Mathlib\./ {print $2}' AntiInductiveDice/*.lean | sort -u)
-lake build
+lake --log-level=error build
 lake env lean --trust=0 Audit.lean
 ```
 

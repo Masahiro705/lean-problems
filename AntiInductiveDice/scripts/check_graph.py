@@ -14,7 +14,7 @@ for line in Path(sys.argv[1]).read_text().splitlines():
         paths.append(fields[0])
     else:
         raise SystemExit(f"Unexpected entry: {line}")
-assert len(paths) == 8 and len(decls) > 1000
+assert len(paths) == 33 and len(decls) > 1000
 assert all("sorryAx" not in name and "ofReduceBool" not in name and "ofReduceNat" not in name for _, name in decls)
 assert all(mod.startswith(("Init", "Lean", "Std", "Mathlib", "AntiInductiveDice", "Batteries", "Aesop", "Qq", "ProofWidgets", "Plausible", "LeanSearchClient", "ImportGraph", "Cli")) for mod, _ in decls)
 print(f"Checked {len(imports)} imports, {len(decls)} reachable declarations, {len(paths)} proof-body paths.")

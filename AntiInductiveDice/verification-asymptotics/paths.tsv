@@ -1,0 +1,33 @@
+proof-path	AntiInductiveDice.win_gap_remainder → AntiInductiveDice.win_gap_two_terms → _private.AntiInductiveDice.DiceExpansion.0.AntiInductiveDice.dice_order → AntiInductiveDice.Edge.fourier_asymptotics → AntiInductiveDice.Edge.domination → AntiInductiveDice.Edge.uniform_taylor
+proof-path	AntiInductiveDice.win_gap_remainder → AntiInductiveDice.win_gap_two_terms → _private.AntiInductiveDice.DiceExpansion.0.AntiInductiveDice.dice_order → AntiInductiveDice.Edge.char_expansion
+proof-path	AntiInductiveDice.win_gap_remainder → AntiInductiveDice.win_gap_two_terms → _private.AntiInductiveDice.DiceExpansion.0.AntiInductiveDice.dice_order → AntiInductiveDice.Edge.Expansion.log
+proof-path	AntiInductiveDice.win_gap_remainder → AntiInductiveDice.win_gap_two_terms → _private.AntiInductiveDice.DiceExpansion.0.AntiInductiveDice.dice_order → AntiInductiveDice.dice_coeff → AntiInductiveDice.dice_moment
+proof-path	AntiInductiveDice.win_gap_remainder → AntiInductiveDice.win_gap_two_terms → _private.AntiInductiveDice.DiceExpansion.0.AntiInductiveDice.dice_order → _private.AntiInductiveDice.DiceExpansion.0.AntiInductiveDice.dice_inversion → AntiInductiveDice.H_integral
+proof-path	AntiInductiveDice.win_gap_second_limit → _private.AntiInductiveDice.DiceExpansion.0.AntiInductiveDice.dice_order → AntiInductiveDice.Edge.fourier_asymptotics → AntiInductiveDice.Edge.profile_integral
+proof-path	AntiInductiveDice.Edge.Lattice.two_terms → AntiInductiveDice.Edge.seventh_order → AntiInductiveDice.Edge.all_orders → AntiInductiveDice.Edge.fourier_asymptotics → AntiInductiveDice.Edge.domination → AntiInductiveDice.Edge.uniform_taylor
+proof-path	AntiInductiveDice.Edge.Lattice.two_terms → AntiInductiveDice.Edge.seventh_order → AntiInductiveDice.Edge.all_orders → AntiInductiveDice.Edge.inversion
+proof-path	AntiInductiveDice.Edge.Lattice.two_terms → AntiInductiveDice.Edge.seventh_order → AntiInductiveDice.Edge.all_orders → AntiInductiveDice.Edge.maximal_strict
+proof-path	AntiInductiveDice.Edge.Lattice.two_terms → AntiInductiveDice.Edge.units_gap
+proof-path	AntiInductiveDice.Edge.Lattice.second → AntiInductiveDice.Edge.fifth_order → AntiInductiveDice.Edge.all_orders → AntiInductiveDice.Edge.fourier_asymptotics
+proof-path	AntiInductiveDice.Edge.Lattice.leading → AntiInductiveDice.Edge.third_order
+proof-path	AntiInductiveDice.Edge.Lattice.convergence → AntiInductiveDice.Edge.convergence_iff → AntiInductiveDice.Edge.saw_criterion
+proof-path	AntiInductiveDice.Edge.inversion → _private.AntiInductiveDice.Inversion.0.AntiInductiveDice.Edge.osc_sign → AntiInductiveDice.shifted_integral
+proof-path	AntiInductiveDice.Edge.inversion → _private.AntiInductiveDice.Inversion.0.AntiInductiveDice.Edge.osc_sign → AntiInductiveDice.shifted_identity
+proof-path	AntiInductiveDice.Edge.inversion → AntiInductiveDice.Edge.sum_char
+proof-path	AntiInductiveDice.Edge.uniform_taylor → _private.AntiInductiveDice.Profile.0.AntiInductiveDice.Edge.localJet → AntiInductiveDice.Edge.Jet.exp
+proof-path	AntiInductiveDice.Edge.uniform_taylor → _private.AntiInductiveDice.Profile.0.AntiInductiveDice.Edge.localJet → AntiInductiveDice.Edge.weight_jet
+proof-path	AntiInductiveDice.win_gap_limit → AntiInductiveDice.fourier_limit → _private.AntiInductiveDice.Limit.0.AntiInductiveDice.window_integral → AntiInductiveDice.H_integral
+proof-path	AntiInductiveDice.win_gap_limit → AntiInductiveDice.difference_eq_wins
+proof-path	AntiInductiveDice.win_gap_limit → AntiInductiveDice.fourier_limit → AntiInductiveDice.scaled_H_limit → _private.AntiInductiveDice.Scaling.0.AntiInductiveDice.local_squeeze → AntiInductiveDice.im_pow_lower
+proof-path	AntiInductiveDice.win_gap_limit → AntiInductiveDice.fourier_limit → _private.AntiInductiveDice.Limit.0.AntiInductiveDice.H_dom → AntiInductiveDice.far_bounds
+proof-path	AntiInductiveDice.win_gap_limit → AntiInductiveDice.gauss2
+proof-path	AntiInductiveDice.dice_correction_integral → AntiInductiveDice.correction_integral
+proof-path	AntiInductiveDice.shifted_integral → AntiInductiveDice.kernel_integral
+proof-path	AntiInductiveDice.only_four → AntiInductiveDice.all_rolls → AntiInductiveDice.large
+proof-path	AntiInductiveDice.only_four → AntiInductiveDice.all_rolls → AntiInductiveDice.small
+proof-path	AntiInductiveDice.large → AntiInductiveDice.H_integral
+proof-path	AntiInductiveDice.large → AntiInductiveDice.combined_integral → AntiInductiveDice.local_H
+proof-path	AntiInductiveDice.large → AntiInductiveDice.combined_integral → AntiInductiveDice.far_H → AntiInductiveDice.far_bounds → AntiInductiveDice.N_far
+proof-path	AntiInductiveDice.small → AntiInductiveDice.fastTable_eq_row → AntiInductiveDice.row_succ
+proof-path	AntiInductiveDice.small → AntiInductiveDice.fasterDifference_eq → AntiInductiveDice.fastDifference_eq → AntiInductiveDice.mass_eq
+proof-path	AntiInductiveDice.only_four → AntiInductiveDice.all_rolls → AntiInductiveDice.difference_eq_wins → AntiInductiveDice.total_shift
